@@ -186,57 +186,53 @@ class Strings {
     writingTitle: 'Writing and community',
     contactTitle: 'Contact',
     heroEyebrow: 'Sena Çelik · Flutter Developer',
-    heroHeadline: 'I build Flutter apps that patients, kiosks and healthcare staff use every day.',
-    heroSubtext: 'Mathematician by training, four years into Flutter. These days I write rules for AI before I let it write code.',
+    heroHeadline:
+        'I build Flutter apps that doctors, nurses and patients use every day.',
+    heroSubtext: 'Mathematician by training, building with Flutter since 2022. These days I write rules for AI before I let it write code.',
     downloadCv: 'Download CV',
     getInTouch: 'Get in touch',
     photoAlt: 'Portrait of Sena Çelik',
     photoNote: '[kısa notun, örn. hi, that’s me]',
     stats: [
-      Stat('4 years', 'building with Flutter'),
-      Stat('3 healthcare apps', 'in production'),
+      Stat('Since 2022', 'building with Flutter'),
+      Stat('200,000+ downloads', 'healthcare apps I worked on'),
       Stat('BSc Mathematics', 'MSc Software Engineering (in progress)'),
     ],
     aboutParagraphs: [
       'I didn’t like math until one teacher changed that. I went on to study it at Hacettepe University and fell for problem solving. At university I found software, which is problem solving you can ship.',
-      'Since then I’ve spent four years building mobile apps with Flutter, mentored women starting out in tech at UpSchool, and kept learning: a master’s in Software Engineering at Hacettepe University and a degree in Business at Anadolu University.',
+      'Since 2022 I’ve been building mobile apps with Flutter. Along the way I volunteered as a mentor for women starting out in tech at UpSchool, and I kept learning: I’m doing a master’s in Software Engineering at Hacettepe University.',
       'I like work that is clear before it is clever: written rules, small steps, code that the next person can read.',
     ],
     journey: [
       JourneyEntry(
         '2026–now',
         'MSc Software Engineering, Hacettepe University',
-        'Non-thesis program, focus on AI and mobile architecture.',
+        'Graduate School of Informatics.',
       ),
       JourneyEntry(
         '2025–now',
-        'Flutter Developer, SoSmart Teknoloji',
-        'Production mobile apps with Flutter and Dart.',
+        'Flutter Developer, Sosmart Teknoloji',
+        'New features, performance work and refactors in production Flutter apps.',
       ),
       JourneyEntry(
         '2022–2025',
         'Flutter Developer, MİA Teknoloji',
-        'Development and architecture of three actively used mobile apps.',
+        'Mobile apps for doctors, nurses and patients: appointments, video calls, and a move to Clean Architecture and MVVM.',
       ),
       JourneyEntry(
-        '[yıl]–now',
-        'Business, Anadolu University',
-        'Open education, alongside work.',
+        '2023',
+        'Volunteer mentor, UpSchool',
+        'Helped women joining a tech program with onboarding, motivation and career guidance.',
       ),
       JourneyEntry(
         '2023',
         'Teaching assistant, Academy Club',
-        'Mentored Game and App Academy scholars during their bootcamp.',
+        'Supported teams with Agile/Scrum, sprint planning and project coordination.',
       ),
       JourneyEntry(
-        _y,
-        'Career-path mentor, UpSchool',
-        'Mentoring women moving into tech.',
-      ),
-      JourneyEntry(
-        _y,
-        'Android and Flutter bootcamps',
-        'UpSchool Android bootcamp and a Flutter bootcamp.',
+        '2022',
+        'Google Game and App Academy, UpSchool Android program',
+        'Flutter with the Google Game and App Academy, Android with Kotlin at UpSchool.',
       ),
       JourneyEntry(
         '2015–2020',
@@ -247,7 +243,7 @@ class Strings {
     skills: [
       Skill(
         'Mobile apps with Flutter.',
-        'Production apps in Flutter and Dart, through App Store and Google Play releases.',
+        'Production apps in Flutter and Dart for iOS and Android, through App Store and Google Play releases.',
       ),
       Skill(
         'Architecture.',
@@ -275,7 +271,7 @@ class Strings {
         year: _y,
         kind: 'Work',
         title: 'API migration, rules first',
-        description: 'Moved three healthcare apps (patient, kiosk and staff) from an old API to a new one in 15 days, [kesin sayı] endpoints, by writing architecture rules and contracts before letting AI write code.',
+        description: 'Moved healthcare apps from an old API to a new one by writing architecture rules and contracts before letting AI write code.',
         tech: 'Flutter, Cursor, Codex, Claude',
         linkLabel: 'Read the article',
         linkUrl: Links.medium,
@@ -291,7 +287,7 @@ class Strings {
         linkUrl: Links.github,
       ),
       WorkItem(
-        year: _y,
+        year: '2022',
         kind: 'UpSchool capstone',
         title: 'Course marketplace app',
         description: 'An app for selling online courses.',
@@ -323,8 +319,7 @@ class Strings {
       WritingItem(
         title: 'Yapay Zekâya Kod Değil, Kural Yazdım',
         meta: 'Turkish, Medium',
-        description:
-            'How I used written rules to migrate three apps with AI tools.',
+        description: 'How I used written rules to migrate apps with AI tools.',
         linkLabel: 'Read',
         linkUrl: Links.medium,
       ),
@@ -339,10 +334,7 @@ class Strings {
     ],
     writingNext: '[Sonraki yazılar buraya eklenir]',
     communityHeading: 'Community',
-    community: [
-      'Career-path mentor at UpSchool, for women entering tech.',
-      '2026: YGA Summit, DevFest İstanbul.',
-    ],
+    community: ['Volunteer mentor at UpSchool, for women entering tech.'],
     contactHeadline: 'Hiring for a Flutter role? I’d like to hear about it.',
     footer: '© 2027 Sena Çelik · Built with Flutter',
   );
@@ -367,60 +359,58 @@ class Strings {
     writingTitle: 'Yazılar ve topluluk',
     contactTitle: 'İletişim',
     heroEyebrow: 'Sena Çelik · Flutter Geliştirici',
-    heroHeadline: 'Hastaların, kiosk kullanıcılarının ve sağlık çalışanlarının her gün kullandığı Flutter uygulamaları geliştiriyorum.',
-    heroSubtext: 'Eğitimle matematikçiyim, dört yıldır Flutter yazıyorum. Bugünlerde yapay zekâya kod yazdırmadan önce ona kurallar yazıyorum.',
+    heroHeadline: 'Doktorların, hemşirelerin ve hastaların her gün kullandığı Flutter uygulamaları geliştiriyorum.',
+    heroSubtext: 'Matematik okudum, 2022’den beri Flutter ile uygulama geliştiriyorum. Bugünlerde yapay zekâya kod yazdırmadan önce ona kurallar yazıyorum.',
     downloadCv: 'CV indir',
     getInTouch: 'İletişime geç',
     photoAlt: 'Sena Çelik’in portre fotoğrafı',
     photoNote: '[kısa notun, örn. merhaba, bu benim]',
     stats: [
-      Stat('4 yıl', 'Flutter ile geliştirme'),
-      Stat('3 sağlık uygulaması', 'canlıda'),
+      Stat('2022’den beri', 'Flutter ile geliştirme'),
+      Stat(
+        '200.000+ indirme',
+        'geliştirmesinde yer aldığım sağlık uygulamaları',
+      ),
       Stat(
         'Matematik lisansı',
         'Yazılım Mühendisliği yüksek lisansı (devam ediyor)',
       ),
     ],
     aboutParagraphs: [
-      'Bir öğretmen sevdirene kadar matematiği sevmezdim. Sonra Hacettepe Üniversitesi’nde okudum ve problem çözmeye âşık oldum. Üniversitede yazılımı keşfettim; yazılım, yayına alabildiğin problem çözmedir.',
-      'O günden beri dört yıldır Flutter ile mobil uygulamalar geliştiriyorum, UpSchool’da teknolojiye yeni başlayan kadınlara mentorluk yaptım ve öğrenmeye devam ettim: Hacettepe Üniversitesi’nde Yazılım Mühendisliği yüksek lisansı, Anadolu Üniversitesi’nde İşletme.',
-      'Zekice olmadan önce net olan işleri severim: yazılı kurallar, küçük adımlar, bir sonraki kişinin okuyabileceği kod.',
+      'Matematiği, bir öğretmen sevdirene kadar sevmezdim. Sonra Hacettepe Üniversitesi’nde matematik okudum ve problem çözmeye âşık oldum. Üniversitede yazılımı keşfettim: yazılım, çözümünü yayına alabildiğin problem çözmedir.',
+      '2022’den beri Flutter ile mobil uygulama geliştiriyorum. Bu sürede UpSchool’da teknolojiye yeni başlayan kadınlara gönüllü mentorluk yaptım, öğrenmeye de ara vermedim: Hacettepe Üniversitesi’nde Yazılım Mühendisliği yüksek lisansı yapıyorum.',
+      'Zekice olmadan önce anlaşılır olan işi severim: yazılı kurallar, küçük adımlar, bir sonraki kişinin rahatça okuyabileceği kod.',
     ],
     journey: [
       JourneyEntry(
         '2026–günümüz',
         'Yazılım Mühendisliği yüksek lisansı, Hacettepe Üniversitesi',
-        'Tezsiz program, yapay zekâ ve mobil mimari odaklı.',
+        'Bilişim Enstitüsü.',
       ),
       JourneyEntry(
         '2025–günümüz',
-        'Flutter Geliştirici, SoSmart Teknoloji',
-        'Flutter ve Dart ile canlıda çalışan mobil uygulamalar.',
+        'Flutter Geliştirici, Sosmart Teknoloji',
+        'Canlıdaki Flutter uygulamalarında yeni özellik, performans iyileştirme ve refactor çalışmaları.',
       ),
       JourneyEntry(
         '2022–2025',
         'Flutter Geliştirici, MİA Teknoloji',
-        'Aktif kullanılan üç mobil uygulamanın geliştirilmesi ve mimarisi.',
+        'Doktor, hemşire ve hastalar için mobil uygulamalar: randevu, görüntülü görüşme ve Clean Architecture ile MVVM’e geçiş.',
       ),
       JourneyEntry(
-        '[yıl]–günümüz',
-        'İşletme, Anadolu Üniversitesi',
-        'Açıköğretim, çalışırken.',
+        '2023',
+        'Gönüllü mentor, UpSchool',
+        'Teknolojiye yeni başlayan kadınlara uyum, motivasyon ve kariyer konusunda destek.',
       ),
       JourneyEntry(
         '2023',
         'Eğitim asistanı, Academy Club',
-        'Game and App Academy bursiyerlerine bootcamp boyunca mentorluk.',
+        'Ekiplere Agile/Scrum, sprint planlama ve proje koordinasyonunda destek.',
       ),
       JourneyEntry(
-        _y,
-        'Kariyer yolu mentoru, UpSchool',
-        'Teknolojiye geçen kadınlara mentorluk.',
-      ),
-      JourneyEntry(
-        _y,
-        'Android ve Flutter bootcamp’leri',
-        'UpSchool Android bootcamp’i ve bir Flutter bootcamp’i.',
+        '2022',
+        'Google Oyun ve Uygulama Akademisi, UpSchool Android programı',
+        'Flutter eğitimi Google Oyun ve Uygulama Akademisi’nde, Kotlin ile Android UpSchool’da.',
       ),
       JourneyEntry(
         '2015–2020',
@@ -430,28 +420,28 @@ class Strings {
     ],
     skills: [
       Skill(
-        'Flutter ile mobil uygulamalar.',
-        'Flutter ve Dart ile App Store ve Google Play yayınlarına kadar canlı uygulamalar.',
+        'Flutter ile mobil uygulama.',
+        'Flutter ve Dart ile iOS ve Android için yazdığım uygulamalar App Store ve Google Play’de yayında.',
       ),
       Skill(
         'Mimari.',
-        'Modüler ve test edilebilir kod için Clean Architecture, MVVM ve DDD; durum yönetimi BLoC ve Cubit ile.',
+        'Modüler ve test edilebilir kod için Clean Architecture, MVVM ve DDD kullanıyorum; durum yönetimini BLoC ve Cubit ile yapıyorum.',
       ),
       Skill(
         'White-label uygulamalar.',
-        'Tek kod tabanı, birden çok marka; Flutter flavor’larıyla.',
+        'Flutter flavor’larıyla tek kod tabanından birden çok marka yayınlıyorum.',
       ),
       Skill(
-        'API’ler ve gerçek zamanlı iletişim.',
-        'RESTful API’ler, gerçek zamanlı iletişim ve eski projelerin modern mimariye taşınması.',
+        'API ve gerçek zamanlı iletişim.',
+        'RESTful API, gerçek zamanlı iletişim ve eski projeleri modern mimariye taşıma.',
       ),
       Skill(
         'Yapay zekâ destekli geliştirme.',
-        'Cursor, Codex ve Claude; yazılı mimari kurallar ve sözleşmelerle yönlendirilir, böylece çıktı gözden geçirilebilir kalır.',
+        'Cursor, Codex ve Claude’u yazılı mimari kurallar ve sözleşmelerle yönlendiriyorum; böylece çıktı gözden geçirilebilir kalıyor.',
       ),
       Skill(
         'Bilgisayarlı görü temelleri.',
-        'Yüksek lisans derslerimden, Python ile YOLO tabanlı nesne tespiti.',
+        'Yüksek lisans derslerimde Python ile YOLO tabanlı nesne tespiti yaptım.',
       ),
     ],
     work: [
@@ -459,7 +449,7 @@ class Strings {
         year: _y,
         kind: 'İş',
         title: 'API geçişi, önce kurallar',
-        description: 'Üç sağlık uygulamasını (hasta, kiosk ve personel) eski API’den yenisine 15 günde taşıdım, [kesin sayı] endpoint; yapay zekâya kod yazdırmadan önce mimari kurallar ve sözleşmeler yazarak.',
+        description: 'Sağlık uygulamalarını eski API’den yenisine taşıdım. Yapay zekâya kod yazdırmadan önce mimari kurallar ve sözleşmeler yazdım.',
         tech: 'Flutter, Cursor, Codex, Claude',
         linkLabel: 'Yazıyı oku',
         linkUrl: Links.medium,
@@ -475,10 +465,10 @@ class Strings {
         linkUrl: Links.github,
       ),
       WorkItem(
-        year: _y,
+        year: '2022',
         kind: 'UpSchool bitirme projesi',
         title: 'Kurs pazaryeri uygulaması',
-        description: 'Online kurs satışı için bir uygulama.',
+        description: 'Online kurs satan bir uygulama.',
         tech: 'Kotlin, MVVM, Room, Retrofit, Navigation',
         linkLabel: 'GitHub',
         linkUrl: Links.github,
@@ -487,7 +477,7 @@ class Strings {
         year: _y,
         kind: 'Kişisel',
         title: 'Film uygulaması',
-        description: 'TMDB’den filmlere göz at ve ara.',
+        description: 'TMDB üzerinden film listeleme ve arama.',
         tech: 'Flutter, TMDB API',
         linkLabel: 'GitHub',
         linkUrl: Links.github,
@@ -507,14 +497,14 @@ class Strings {
       WritingItem(
         title: 'Yapay Zekâya Kod Değil, Kural Yazdım',
         meta: 'Türkçe, Medium',
-        description: 'Üç uygulamayı yapay zekâ araçlarıyla taşırken yazılı kuralları nasıl kullandım.',
+        description: 'Uygulamaları yapay zekâ araçlarıyla taşırken yazılı kuralları nasıl kullandığımı anlattım.',
         linkLabel: 'Oku',
         linkUrl: Links.medium,
       ),
       WritingItem(
         title: 'Flutter Flavor ile White-Label Deneyimim: Tek Kod Tabanından Çoklu Marka Yönetimi',
         meta: 'Türkçe',
-        description: 'Birden çok markayı tek Flutter kod tabanından flavor’larla yönetmek.',
+        description: 'Flavor’larla birden çok markayı tek Flutter kod tabanından yönetmek.',
         linkLabel: 'Oku',
         linkUrl: Links.flavorArticle,
       ),
@@ -522,10 +512,9 @@ class Strings {
     writingNext: '[Sonraki yazılar buraya eklenir]',
     communityHeading: 'Topluluk',
     community: [
-      'UpSchool’da teknolojiye geçen kadınlar için kariyer yolu mentoru.',
-      '2026: YGA Zirvesi, DevFest İstanbul.',
+      'UpSchool’da teknolojiye yeni başlayan kadınlara gönüllü mentorluk.',
     ],
-    contactHeadline: 'Flutter pozisyonu için mi arıyorsun? Duymak isterim.',
+    contactHeadline: 'Flutter geliştirici arıyorsanız, sizi dinlemek isterim.',
     footer: '© 2027 Sena Çelik · Flutter ile yapıldı',
   );
 }
