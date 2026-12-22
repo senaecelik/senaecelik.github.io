@@ -271,7 +271,7 @@ class Strings {
         year: _y,
         kind: 'Work',
         title: 'API migration, rules first',
-        description: 'Moved three healthcare apps (patient, kiosk and staff) from an old API to a new one in 15 days, [kesin sayı] endpoints, by writing architecture rules and contracts before letting AI write code.',
+        description: 'Moved healthcare apps from an old API to a new one by writing architecture rules and contracts before letting AI write code.',
         tech: 'Flutter, Cursor, Codex, Claude',
         linkLabel: 'Read the article',
         linkUrl: Links.medium,
@@ -319,8 +319,7 @@ class Strings {
       WritingItem(
         title: 'Yapay Zekâya Kod Değil, Kural Yazdım',
         meta: 'Turkish, Medium',
-        description:
-            'How I used written rules to migrate three apps with AI tools.',
+        description: 'How I used written rules to migrate apps with AI tools.',
         linkLabel: 'Read',
         linkUrl: Links.medium,
       ),
@@ -450,7 +449,7 @@ class Strings {
         year: _y,
         kind: 'İş',
         title: 'API geçişi, önce kurallar',
-        description: 'Hasta, kiosk ve personel uygulamalarından oluşan üç sağlık uygulamasını eski API’den yenisine 15 günde taşıdım ([kesin sayı] endpoint). Yapay zekâya kod yazdırmadan önce mimari kurallar ve sözleşmeler yazdım.',
+        description: 'Sağlık uygulamalarını eski API’den yenisine taşıdım. Yapay zekâya kod yazdırmadan önce mimari kurallar ve sözleşmeler yazdım.',
         tech: 'Flutter, Cursor, Codex, Claude',
         linkLabel: 'Yazıyı oku',
         linkUrl: Links.medium,
@@ -498,7 +497,7 @@ class Strings {
       WritingItem(
         title: 'Yapay Zekâya Kod Değil, Kural Yazdım',
         meta: 'Türkçe, Medium',
-        description: 'Üç uygulamayı yapay zekâ araçlarıyla taşırken yazılı kuralları nasıl kullandığımı anlattım.',
+        description: 'Uygulamaları yapay zekâ araçlarıyla taşırken yazılı kuralları nasıl kullandığımı anlattım.',
         linkLabel: 'Oku',
         linkUrl: Links.medium,
       ),
