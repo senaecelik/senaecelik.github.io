@@ -10,24 +10,26 @@ abstract final class AppFonts {
 }
 
 abstract final class AppText {
-  static TextStyle display({required bool phone, Color color = AppColors.navy}) =>
-      TextStyle(
-        fontFamily: AppFonts.heading,
-        fontSize: phone ? 34 : 52,
-        height: 1.05,
-        fontWeight: FontWeight.w500,
-        fontVariations: const [FontVariation('wght', 500)],
-        color: color,
-      );
+  static TextStyle display({
+    required bool phone,
+    Color color = AppColors.navy,
+  }) => TextStyle(
+    fontFamily: AppFonts.heading,
+    fontSize: phone ? 34 : 52,
+    height: 1.05,
+    fontWeight: FontWeight.w500,
+    fontVariations: const [FontVariation('wght', 500)],
+    color: color,
+  );
 
   static TextStyle heading({Color color = AppColors.navy}) => TextStyle(
-        fontFamily: AppFonts.heading,
-        fontSize: 28,
-        height: 1.15,
-        fontWeight: FontWeight.w500,
-        fontVariations: const [FontVariation('wght', 500)],
-        color: color,
-      );
+    fontFamily: AppFonts.heading,
+    fontSize: 28,
+    height: 1.15,
+    fontWeight: FontWeight.w500,
+    fontVariations: const [FontVariation('wght', 500)],
+    color: color,
+  );
 
   static TextStyle body({Color color = AppColors.navy, bool bold = false}) =>
       TextStyle(
@@ -50,9 +52,9 @@ abstract final class AppText {
       );
 
   static TextStyle hand({Color color = AppColors.white}) => TextStyle(
-        fontFamily: AppFonts.hand,
-        fontSize: 24,
-        height: 1.2,
-        color: color,
-      );
+    fontFamily: AppFonts.hand,
+    fontSize: 24,
+    height: 1.2,
+    color: color,
+  );
 }

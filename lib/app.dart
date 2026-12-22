@@ -19,30 +19,63 @@ class PortfolioApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return WidgetsApp(
-      title: '${Content.siteName} · Flutter Developer',
+      title: '${Content.siteName} · ${Content.role}',
       color: AppColors.navy,
       debugShowCheckedModeBanner: false,
-      pageRouteBuilder: <T>(settings, builder) =>
-          PageRouteBuilder<T>(settings: settings, pageBuilder: (c, _, _) => builder(c)),
-      home: const SelectionArea(
-        child: ColoredBox(
-          color: AppColors.white,
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                NavBar(),
-                HeroSection(),
-                AboutSection(),
-                JourneySection(),
-                WhatIDoSection(),
-                WorkSection(),
-                WritingSection(),
-                ContactSection(),
-              ],
+      pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+        settings: settings,
+        pageBuilder: (c, _, _) => builder(c),
+      ),
+      home: const _Home(),
+    );
+  }
+}
+
+class _Home extends StatefulWidget {
+  const _Home();
+
+  @override
+  State<_Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<_Home> {
+  final _keys = {for (final t in NavTarget.values) t: GlobalKey()};
+
+  void _scrollTo(NavTarget target) {
+    final ctx = _keys[target]!.currentContext;
+    if (ctx == null) return;
+    Scrollable.ensureVisible(ctx, duration: Duration.zero);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: AppColors.white,
+      child: Column(
+        children: [
+          NavBar(onNavigate: _scrollTo),
+          Expanded(
+            child: SelectionArea(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    HeroSection(
+                      key: _keys[NavTarget.hero],
+                      onContact: () => _scrollTo(NavTarget.contact),
+                    ),
+                    AboutSection(key: _keys[NavTarget.about]),
+                    JourneySection(key: _keys[NavTarget.journey]),
+                    const WhatIDoSection(),
+                    WorkSection(key: _keys[NavTarget.work]),
+                    WritingSection(key: _keys[NavTarget.writing]),
+                    ContactSection(key: _keys[NavTarget.contact]),
+                  ],
+                ),
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

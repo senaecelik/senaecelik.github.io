@@ -19,7 +19,9 @@ class SectionHeader extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: Text(
           title,
-          style: AppText.heading(color: dark ? AppColors.white : AppColors.navy),
+          style: AppText.heading(
+            color: dark ? AppColors.white : AppColors.navy,
+          ),
         ),
       ),
     );

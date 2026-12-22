@@ -68,6 +68,8 @@ abstract final class Content {
   static const navWriting = 'Writing';
   static const navContact = 'Contact';
   static const navResume = 'Resume';
+  static const menuOpen = 'Menu';
+  static const menuClose = 'Close';
 
   // Section titles
   static const heroTitle = 'Hero';
@@ -88,7 +90,9 @@ abstract final class Content {
   static const getInTouch = 'Get in touch';
   static const photoAlt = '[fotoğrafın açıklama metni]';
   static const photoNote = '[kısa notun, örn. hi, that’s me]';
-  static const cvPath = 'assets/cv/Sena_Celik_CV.pdf';
+  static const cvPath = 'assets/assets/cv/Sena_Celik_CV.pdf';
+  static const photoPath = 'assets/images/photo.jpg';
+  static const photoArrow = '↑';
 
   static const stats = [
     Stat('4 years', 'building with Flutter'),
@@ -105,38 +109,74 @@ abstract final class Content {
 
   // Journey (newest first)
   static const journey = [
-    JourneyEntry('2026–now', 'MSc Software Engineering, Hacettepe University',
-        'Non-thesis program, focus on AI and mobile architecture.'),
-    JourneyEntry('2025–now', 'Flutter Developer, SoSmart Teknoloji',
-        'Production mobile apps with Flutter and Dart.'),
-    JourneyEntry('2022–2025', 'Flutter Developer, MİA Teknoloji',
-        'Development and architecture of three actively used mobile apps.'),
-    JourneyEntry('[yıl]–now', 'Business, Anadolu University',
-        'Open education, alongside work.'),
-    JourneyEntry('2023', 'Teaching assistant, Academy Club',
-        'Mentored Game and App Academy scholars during their bootcamp.'),
-    JourneyEntry('[yıl]', 'Career-path mentor, UpSchool',
-        'Mentoring women moving into tech.'),
-    JourneyEntry('[yıl]', 'Android and Flutter bootcamps',
-        'UpSchool Android bootcamp and a Flutter bootcamp.'),
-    JourneyEntry('2015–2020', 'BSc Mathematics, Hacettepe University',
-        'Where problem solving started.'),
+    JourneyEntry(
+      '2026–now',
+      'MSc Software Engineering, Hacettepe University',
+      'Non-thesis program, focus on AI and mobile architecture.',
+    ),
+    JourneyEntry(
+      '2025–now',
+      'Flutter Developer, SoSmart Teknoloji',
+      'Production mobile apps with Flutter and Dart.',
+    ),
+    JourneyEntry(
+      '2022–2025',
+      'Flutter Developer, MİA Teknoloji',
+      'Development and architecture of three actively used mobile apps.',
+    ),
+    JourneyEntry(
+      '[yıl]–now',
+      'Business, Anadolu University',
+      'Open education, alongside work.',
+    ),
+    JourneyEntry(
+      '2023',
+      'Teaching assistant, Academy Club',
+      'Mentored Game and App Academy scholars during their bootcamp.',
+    ),
+    JourneyEntry(
+      '[yıl]',
+      'Career-path mentor, UpSchool',
+      'Mentoring women moving into tech.',
+    ),
+    JourneyEntry(
+      '[yıl]',
+      'Android and Flutter bootcamps',
+      'UpSchool Android bootcamp and a Flutter bootcamp.',
+    ),
+    JourneyEntry(
+      '2015–2020',
+      'BSc Mathematics, Hacettepe University',
+      'Where problem solving started.',
+    ),
   ];
 
   // What I do
   static const skills = [
-    Skill('Mobile apps with Flutter.',
-        'Production apps in Flutter and Dart, through App Store and Google Play releases.'),
-    Skill('Architecture.',
-        'Clean Architecture, MVVM and DDD for modular, testable code, with state managed in BLoC and Cubit.'),
-    Skill('White-label apps.',
-        'One codebase, several brands, built with Flutter flavors.'),
-    Skill('APIs and real-time.',
-        'RESTful APIs, real-time communication, and moving legacy projects to modern architecture.'),
-    Skill('AI-assisted development.',
-        'Cursor, Codex and Claude, guided by written architecture rules and contracts, so the output stays reviewable.'),
-    Skill('Computer vision basics.',
-        'YOLO-based object detection in Python, from my master’s coursework.'),
+    Skill(
+      'Mobile apps with Flutter.',
+      'Production apps in Flutter and Dart, through App Store and Google Play releases.',
+    ),
+    Skill(
+      'Architecture.',
+      'Clean Architecture, MVVM and DDD for modular, testable code, with state managed in BLoC and Cubit.',
+    ),
+    Skill(
+      'White-label apps.',
+      'One codebase, several brands, built with Flutter flavors.',
+    ),
+    Skill(
+      'APIs and real-time.',
+      'RESTful APIs, real-time communication, and moving legacy projects to modern architecture.',
+    ),
+    Skill(
+      'AI-assisted development.',
+      'Cursor, Codex and Claude, guided by written architecture rules and contracts, so the output stays reviewable.',
+    ),
+    Skill(
+      'Computer vision basics.',
+      'YOLO-based object detection in Python, from my master’s coursework.',
+    ),
   ];
 
   // Work
@@ -145,8 +185,7 @@ abstract final class Content {
       year: '[yıl]',
       kind: 'Work',
       title: 'API migration, rules first',
-      description:
-          'Moved three healthcare apps (patient, kiosk and staff) from an old API to a new one in 15 days, [kesin sayı] endpoints, by writing architecture rules and contracts before letting AI write code.',
+      description: 'Moved three healthcare apps (patient, kiosk and staff) from an old API to a new one in 15 days, [kesin sayı] endpoints, by writing architecture rules and contracts before letting AI write code.',
       tech: 'Flutter, Cursor, Codex, Claude',
       linkLabel: 'Read the article',
       linkUrl: '[Medium bağlantısı]',
@@ -202,8 +241,7 @@ abstract final class Content {
       linkUrl: '[Medium bağlantısı]',
     ),
     WritingItem(
-      title:
-          'Flutter Flavor ile White-Label Deneyimim: Tek Kod Tabanından Çoklu Marka Yönetimi',
+      title: 'Flutter Flavor ile White-Label Deneyimim: Tek Kod Tabanından Çoklu Marka Yönetimi',
       meta: 'Turkish',
       description:
           'Managing several brands from one Flutter codebase with flavors.',

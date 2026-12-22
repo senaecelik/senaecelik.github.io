@@ -2,16 +2,134 @@ import 'package:flutter/widgets.dart';
 
 import '../data/content.dart';
 import '../theme/colors.dart';
-import '../widgets/section_header.dart';
+import '../theme/spacing.dart';
+import '../theme/typography.dart';
+import '../widgets/link_text.dart';
+import '../widgets/responsive.dart';
 
 class HeroSection extends StatelessWidget {
-  const HeroSection({super.key});
+  const HeroSection({super.key, required this.onContact});
+
+  final VoidCallback onContact;
 
   @override
   Widget build(BuildContext context) {
+    final phone = isPhone(context);
+
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(Content.heroEyebrow, style: AppText.mono(color: AppColors.accent)),
+        const SizedBox(height: AppSpacing.md),
+        Text(
+          Content.heroHeadline,
+          style: AppText.display(phone: phone, color: AppColors.white),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppSpacing.maxTextWidth),
+          child: Text(
+            Content.heroSubtext,
+            style: AppText.body(color: AppColors.white),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            AppButton(
+              label: Content.downloadCv,
+              filled: true,
+              onDark: true,
+              onTap: () => openUrl(Content.cvPath),
+            ),
+            AppButton(
+              label: Content.getInTouch,
+              onDark: true,
+              onTap: onContact,
+            ),
+          ],
+        ),
+      ],
+    );
+
+    final photo = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: AspectRatio(
+            aspectRatio: 4 / 5,
+            child: Semantics(
+              image: true,
+              label: Content.photoAlt,
+              child: Image.asset(
+                Content.photoPath,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) =>
+                    const ColoredBox(color: AppColors.muted),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(Content.photoArrow, style: AppText.body(color: AppColors.accent)),
+        Text(Content.photoNote, style: AppText.hand()),
+      ],
+    );
+
+    final stats = Wrap(
+      spacing: AppSpacing.xl,
+      runSpacing: AppSpacing.md,
+      children: [
+        for (final s in Content.stats)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                s.value,
+                style: AppText.mono(color: AppColors.accent, size: 20),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                s.label,
+                style: AppText.body(color: AppColors.white)
+                    .copyWith(fontSize: 15),
+              ),
+            ],
+          ),
+      ],
+    );
+
     return ColoredBox(
       color: AppColors.navy,
-      child: const SectionHeader(title: Content.heroTitle, dark: true),
+      child: ContentWidth(
+        vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (phone) ...[
+              text,
+              const SizedBox(height: AppSpacing.lg),
+              SizedBox(width: 240, child: photo),
+            ] else
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 7, child: text),
+                  const SizedBox(width: AppSpacing.xl),
+                  Expanded(flex: 3, child: photo),
+                ],
+              ),
+            const SizedBox(height: AppSpacing.xl),
+            Container(height: 1, color: AppColors.muted),
+            const SizedBox(height: AppSpacing.lg),
+            stats,
+          ],
+        ),
+      ),
     );
   }
 }

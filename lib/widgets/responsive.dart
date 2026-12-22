@@ -11,8 +11,7 @@ ScreenSize screenSizeOf(BuildContext context) {
   return ScreenSize.desktop;
 }
 
-bool isPhone(BuildContext context) =>
-    screenSizeOf(context) == ScreenSize.phone;
+bool isPhone(BuildContext context) => screenSizeOf(context) == ScreenSize.phone;
 
 bool isDesktop(BuildContext context) =>
     screenSizeOf(context) == ScreenSize.desktop;
