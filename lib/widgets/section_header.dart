@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../theme/app_settings.dart';
 import '../theme/colors.dart';
 import '../theme/typography.dart';
 
@@ -17,6 +18,7 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.baseline,
       textBaseline: TextBaseline.alphabetic,
@@ -24,15 +26,13 @@ class SectionHeader extends StatelessWidget {
       children: [
         Text(
           number,
-          style: AppText.mono(color: dark ? AppColors.accent : AppColors.muted),
+          style: AppText.mono(color: dark ? AppColors.accent : p.muted),
         ),
         const SizedBox(width: 12),
         Flexible(
           child: Text(
             title,
-            style: AppText.heading(
-              color: dark ? AppColors.white : AppColors.navy,
-            ),
+            style: AppText.heading(color: dark ? AppColors.white : p.text),
           ),
         ),
       ],

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/content.dart';
-import '../theme/colors.dart';
+import '../theme/app_settings.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
 import '../widgets/link_text.dart';
@@ -13,22 +13,21 @@ class WorkSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final p = context.palette;
     final phone = isPhone(context);
 
     return ColoredBox(
-      color: AppColors.white,
+      color: p.bg,
       child: ContentWidth(
         vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeader(
-              number: Content.workNumber,
-              title: Content.workTitle,
-            ),
+            SectionHeader(number: Content.workNumber, title: t.workTitle),
             const SizedBox(height: AppSpacing.lg),
-            Container(height: 1, color: AppColors.line),
-            for (final item in Content.work) _WorkRow(item: item),
+            Container(height: 1, color: p.line),
+            for (final item in t.work) _WorkRow(item: item),
           ],
         ),
       ),
@@ -43,11 +42,12 @@ class _WorkRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final wide = isDesktop(context);
 
     final meta = Text(
       '${item.year} · ${item.kind}',
-      style: AppText.mono(size: 14),
+      style: AppText.mono(color: context.palette.muted, size: 14),
     );
     final main = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +63,10 @@ class _WorkRow extends StatelessWidget {
     final side = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(item.tech, style: AppText.mono(size: 14)),
+        Text(
+          item.tech,
+          style: AppText.mono(color: context.palette.muted, size: 14),
+        ),
         const SizedBox(height: AppSpacing.xs),
         LinkText(
           text: '→ ${item.linkLabel}',
@@ -74,8 +77,8 @@ class _WorkRow extends StatelessWidget {
     );
 
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.line)),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: p.line)),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),

@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' show SelectionArea;
 
-import 'data/content.dart';
 import 'sections/about_section.dart';
 import 'sections/contact_section.dart';
 import 'sections/hero_section.dart';
@@ -11,22 +10,39 @@ import 'sections/nav_bar.dart';
 import 'sections/what_i_do_section.dart';
 import 'sections/work_section.dart';
 import 'sections/writing_section.dart';
+import 'theme/app_settings.dart';
 import 'theme/colors.dart';
 
-class PortfolioApp extends StatelessWidget {
+class PortfolioApp extends StatefulWidget {
   const PortfolioApp({super.key});
 
   @override
+  State<PortfolioApp> createState() => _PortfolioAppState();
+}
+
+class _PortfolioAppState extends State<PortfolioApp> {
+  final _settings = AppSettings();
+
+  @override
+  void dispose() {
+    _settings.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return WidgetsApp(
-      title: '${Content.siteName} · ${Content.role}',
-      color: AppColors.navy,
-      debugShowCheckedModeBanner: false,
-      pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
-        settings: settings,
-        pageBuilder: (c, _, _) => builder(c),
+    return AppScope(
+      settings: _settings,
+      child: WidgetsApp(
+        onGenerateTitle: (context) => context.t.pageTitle,
+        color: AppColors.navy,
+        debugShowCheckedModeBanner: false,
+        pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+          settings: settings,
+          pageBuilder: (c, _, _) => builder(c),
+        ),
+        home: const _Home(),
       ),
-      home: const _Home(),
     );
   }
 }
@@ -49,33 +65,37 @@ class _HomeState extends State<_Home> {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return ColoredBox(
-      color: AppColors.white,
-      child: Column(
-        children: [
-          NavBar(onNavigate: _scrollTo),
-          Expanded(
-            child: SelectionArea(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    HeroSection(
-                      key: _keys[NavTarget.hero],
-                      onContact: () => _scrollTo(NavTarget.contact),
-                    ),
-                    AboutSection(key: _keys[NavTarget.about]),
-                    JourneySection(key: _keys[NavTarget.journey]),
-                    const WhatIDoSection(),
-                    WorkSection(key: _keys[NavTarget.work]),
-                    WritingSection(key: _keys[NavTarget.writing]),
-                    ContactSection(key: _keys[NavTarget.contact]),
-                  ],
+      color: p.bg,
+      child: DefaultTextStyle(
+        style: TextStyle(color: p.text),
+        child: Column(
+          children: [
+            NavBar(onNavigate: _scrollTo),
+            Expanded(
+              child: SelectionArea(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      HeroSection(
+                        key: _keys[NavTarget.hero],
+                        onContact: () => _scrollTo(NavTarget.contact),
+                      ),
+                      AboutSection(key: _keys[NavTarget.about]),
+                      JourneySection(key: _keys[NavTarget.journey]),
+                      const WhatIDoSection(),
+                      WorkSection(key: _keys[NavTarget.work]),
+                      WritingSection(key: _keys[NavTarget.writing]),
+                      ContactSection(key: _keys[NavTarget.contact]),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

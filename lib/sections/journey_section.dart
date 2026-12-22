@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/content.dart';
+import '../theme/app_settings.dart';
 import '../theme/colors.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
@@ -12,20 +13,19 @@ class JourneySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final p = context.palette;
     final phone = isPhone(context);
-    final entries = Content.journey;
+    final entries = t.journey;
 
     return ColoredBox(
-      color: AppColors.white,
+      color: p.bg,
       child: ContentWidth(
         vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeader(
-              number: Content.journeyNumber,
-              title: Content.journeyTitle,
-            ),
+            SectionHeader(number: Content.journeyNumber, title: t.journeyTitle),
             const SizedBox(height: AppSpacing.lg),
             for (var i = 0; i < entries.length; i++)
               _TimelineRow(
@@ -53,6 +53,7 @@ class _TimelineRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -63,7 +64,10 @@ class _TimelineRow extends StatelessWidget {
               padding: const EdgeInsets.only(top: 3),
               child: Text(
                 entry.year,
-                style: AppText.mono(size: phone ? 13 : 15),
+                style: AppText.mono(
+                  color: context.palette.muted,
+                  size: phone ? 13 : 15,
+                ),
               ),
             ),
           ),
@@ -81,7 +85,7 @@ class _TimelineRow extends StatelessWidget {
                   ),
                 ),
                 if (!isLast)
-                  Expanded(child: Container(width: 1, color: AppColors.line)),
+                  Expanded(child: Container(width: 1, color: p.line)),
               ],
             ),
           ),
@@ -92,7 +96,7 @@ class _TimelineRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(entry.title, style: AppText.body(bold: true)),
-                  Text(entry.line, style: AppText.body(color: AppColors.muted)),
+                  Text(entry.line, style: AppText.body(color: p.muted)),
                 ],
               ),
             ),

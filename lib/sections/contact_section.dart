@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/content.dart';
+import '../theme/app_settings.dart';
 import '../theme/colors.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
@@ -18,6 +19,7 @@ class ContactSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
     final phone = isPhone(context);
 
     return ColoredBox(
@@ -27,16 +29,16 @@ class ContactSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeader(
+            SectionHeader(
               number: Content.contactNumber,
-              title: Content.contactTitle,
+              title: t.contactTitle,
               dark: true,
             ),
             const SizedBox(height: AppSpacing.lg),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 900),
               child: Text(
-                Content.contactHeadline,
+                t.contactHeadline,
                 style: AppText.display(phone: phone, color: AppColors.white),
               ),
             ),
@@ -62,7 +64,7 @@ class ContactSection extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xxl),
             Text(
-              Content.footer,
+              t.footer,
               style: AppText.body(color: AppColors.white.withValues(alpha: 0.7))
                   .copyWith(fontSize: 14),
             ),

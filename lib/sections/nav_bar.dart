@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/content.dart';
-import '../theme/colors.dart';
+import '../theme/app_settings.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
 import '../widgets/link_text.dart';
@@ -21,14 +21,6 @@ class NavBar extends StatefulWidget {
 class _NavBarState extends State<NavBar> {
   bool _open = false;
 
-  static const _links = [
-    (Content.navAbout, NavTarget.about),
-    (Content.navJourney, NavTarget.journey),
-    (Content.navWork, NavTarget.work),
-    (Content.navWriting, NavTarget.writing),
-    (Content.navContact, NavTarget.contact),
-  ];
-
   void _go(NavTarget target) {
     setState(() => _open = false);
     widget.onNavigate(target);
@@ -38,17 +30,34 @@ class _NavBarState extends State<NavBar> {
 
   @override
   Widget build(BuildContext context) {
-    final phone = isPhone(context);
-    final brand = LinkText(
-      text: Content.siteName,
-      onTap: () => _go(NavTarget.hero),
-      style: AppText.heading().copyWith(fontSize: 20),
+    final t = context.t;
+    final p = context.palette;
+    final settings = context.settings;
+    final compact = !isDesktop(context);
+
+    final links = [
+      (t.navAbout, NavTarget.about),
+      (t.navJourney, NavTarget.journey),
+      (t.navWork, NavTarget.work),
+      (t.navWriting, NavTarget.writing),
+      (t.navContact, NavTarget.contact),
+    ];
+    final small = AppText.body().copyWith(fontSize: 15);
+    final langToggle = LinkText(
+      text: t.otherLanguage,
+      onTap: settings.toggleLang,
+      style: small,
+    );
+    final themeToggle = LinkText(
+      text: settings.dark ? t.switchToLight : t.switchToDark,
+      onTap: settings.toggleDark,
+      style: small,
     );
 
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: AppColors.white,
-        border: Border(bottom: BorderSide(color: AppColors.line)),
+      decoration: BoxDecoration(
+        color: p.bg,
+        border: Border(bottom: BorderSide(color: p.line)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -58,26 +67,34 @@ class _NavBarState extends State<NavBar> {
             vertical: AppSpacing.sm,
             child: Row(
               children: [
-                brand,
+                LinkText(
+                  text: Content.siteName,
+                  onTap: () => _go(NavTarget.hero),
+                  style: AppText.heading().copyWith(fontSize: 20),
+                ),
                 const Spacer(),
-                if (phone)
+                if (compact)
                   AppButton(
-                    label: _open ? Content.menuClose : Content.menuOpen,
+                    label: _open ? t.menuClose : t.menuOpen,
                     onTap: () => setState(() => _open = !_open),
                   )
                 else ...[
-                  for (final (label, target) in _links)
+                  for (final (label, target) in links)
                     Padding(
                       padding: const EdgeInsets.only(left: AppSpacing.sm),
                       child: LinkText(text: label, onTap: () => _go(target)),
                     ),
                   const SizedBox(width: AppSpacing.md),
-                  AppButton(label: Content.navResume, onTap: _resume),
+                  langToggle,
+                  const SizedBox(width: AppSpacing.xs),
+                  themeToggle,
+                  const SizedBox(width: AppSpacing.md),
+                  AppButton(label: t.navResume, onTap: _resume),
                 ],
               ],
             ),
           ),
-          if (phone && _open)
+          if (compact && _open)
             ContentWidth(
               vertical: AppSpacing.sm,
               child: SizedBox(
@@ -85,13 +102,21 @@ class _NavBarState extends State<NavBar> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final (label, target) in _links)
+                    for (final (label, target) in links)
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 6),
                         child: LinkText(text: label, onTap: () => _go(target)),
                       ),
                     const SizedBox(height: AppSpacing.xs),
-                    AppButton(label: Content.navResume, onTap: _resume),
+                    Row(
+                      children: [
+                        langToggle,
+                        const SizedBox(width: AppSpacing.sm),
+                        themeToggle,
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    AppButton(label: t.navResume, onTap: _resume),
                   ],
                 ),
               ),
