@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../theme/app_settings.dart';
 import '../theme/colors.dart';
 import '../theme/typography.dart';
 
@@ -79,10 +80,11 @@ class LinkText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = onDark ? AppColors.white : AppColors.navy;
+    final p = context.palette;
+    final color = onDark ? AppColors.white : p.text;
     return _Pressable(
       onTap: onTap,
-      focusColor: onDark ? AppColors.accent : AppColors.navy,
+      focusColor: onDark ? AppColors.accent : p.text,
       builder: (hovered, _) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
         child: Text(
@@ -91,7 +93,7 @@ class LinkText extends StatelessWidget {
             decoration: hovered
                 ? TextDecoration.underline
                 : TextDecoration.none,
-            decorationColor: onDark ? AppColors.accent : AppColors.navy,
+            decorationColor: onDark ? AppColors.accent : p.text,
           ),
         ),
       ),
@@ -115,13 +117,12 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = filled
-        ? AppColors.navy
-        : (onDark ? AppColors.white : AppColors.navy);
-    final border = onDark ? AppColors.white : AppColors.navy;
+    final p = context.palette;
+    final fg = filled ? AppColors.navy : (onDark ? AppColors.white : p.text);
+    final border = onDark ? AppColors.white : p.text;
     return _Pressable(
       onTap: onTap,
-      focusColor: onDark ? AppColors.white : AppColors.navy,
+      focusColor: onDark ? AppColors.white : p.text,
       builder: (hovered, _) => Container(
         margin: const EdgeInsets.all(2),
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),

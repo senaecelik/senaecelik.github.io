@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/content.dart';
+import '../theme/app_settings.dart';
 import '../theme/colors.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
@@ -14,22 +15,23 @@ class HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
     final phone = isPhone(context);
 
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(Content.heroEyebrow, style: AppText.mono(color: AppColors.accent)),
+        Text(t.heroEyebrow, style: AppText.mono(color: AppColors.accent)),
         const SizedBox(height: AppSpacing.md),
         Text(
-          Content.heroHeadline,
+          t.heroHeadline,
           style: AppText.display(phone: phone, color: AppColors.white),
         ),
         const SizedBox(height: AppSpacing.md),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: AppSpacing.maxTextWidth),
           child: Text(
-            Content.heroSubtext,
+            t.heroSubtext,
             style: AppText.body(color: AppColors.white),
           ),
         ),
@@ -39,16 +41,12 @@ class HeroSection extends StatelessWidget {
           runSpacing: AppSpacing.sm,
           children: [
             AppButton(
-              label: Content.downloadCv,
+              label: t.downloadCv,
               filled: true,
               onDark: true,
               onTap: () => openUrl(Content.cvPath),
             ),
-            AppButton(
-              label: Content.getInTouch,
-              onDark: true,
-              onTap: onContact,
-            ),
+            AppButton(label: t.getInTouch, onDark: true, onTap: onContact),
           ],
         ),
       ],
@@ -63,7 +61,7 @@ class HeroSection extends StatelessWidget {
             aspectRatio: 4 / 5,
             child: Semantics(
               image: true,
-              label: Content.photoAlt,
+              label: t.photoAlt,
               child: Image.asset(
                 Content.photoPath,
                 fit: BoxFit.cover,
@@ -75,7 +73,7 @@ class HeroSection extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(Content.photoArrow, style: AppText.body(color: AppColors.accent)),
-        Text(Content.photoNote, style: AppText.hand()),
+        Text(t.photoNote, style: AppText.hand()),
       ],
     );
 
@@ -83,7 +81,7 @@ class HeroSection extends StatelessWidget {
       spacing: AppSpacing.xl,
       runSpacing: AppSpacing.md,
       children: [
-        for (final s in Content.stats)
+        for (final s in t.stats)
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,

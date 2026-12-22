@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/content.dart';
-import '../theme/colors.dart';
+import '../theme/app_settings.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
 import '../widgets/responsive.dart';
@@ -12,27 +12,29 @@ class AboutSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final p = context.palette;
     final phone = isPhone(context);
-    const header = SectionHeader(
+    final header = SectionHeader(
       number: Content.aboutNumber,
-      title: Content.aboutTitle,
+      title: t.aboutTitle,
     );
     final paragraphs = ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: AppSpacing.maxTextWidth),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final p in Content.aboutParagraphs)
+          for (final para in t.aboutParagraphs)
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-              child: Text(p, style: AppText.body()),
+              child: Text(para, style: AppText.body()),
             ),
         ],
       ),
     );
 
     return ColoredBox(
-      color: AppColors.white,
+      color: p.bg,
       child: ContentWidth(
         vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
         child: phone
@@ -47,7 +49,7 @@ class AboutSection extends StatelessWidget {
             : Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Expanded(flex: 4, child: header),
+                  Expanded(flex: 4, child: header),
                   Expanded(flex: 8, child: paragraphs),
                 ],
               ),

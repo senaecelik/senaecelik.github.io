@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/content.dart';
-import '../theme/colors.dart';
+import '../theme/app_settings.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
 import '../widgets/link_text.dart';
@@ -13,20 +13,25 @@ class WritingSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final p = context.palette;
     final phone = isPhone(context);
 
     final writing = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _SubHeading(Content.writingHeading),
-        for (final w in Content.writing)
+        _SubHeading(t.writingHeading),
+        for (final w in t.writing)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(w.title, style: AppText.body(bold: true)),
-                Text(w.meta, style: AppText.mono(size: 14)),
+                Text(
+                  w.meta,
+                  style: AppText.mono(color: context.palette.muted, size: 14),
+                ),
                 const SizedBox(height: 4),
                 Text(w.description, style: AppText.body()),
                 LinkText(
@@ -37,15 +42,15 @@ class WritingSection extends StatelessWidget {
               ],
             ),
           ),
-        Text(Content.writingNext, style: AppText.body(color: AppColors.muted)),
+        Text(t.writingNext, style: AppText.body(color: p.muted)),
       ],
     );
 
     final community = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _SubHeading(Content.communityHeading),
-        for (final line in Content.community)
+        _SubHeading(t.communityHeading),
+        for (final line in t.community)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
             child: Text(line, style: AppText.body()),
@@ -54,16 +59,13 @@ class WritingSection extends StatelessWidget {
     );
 
     return ColoredBox(
-      color: AppColors.white,
+      color: p.bg,
       child: ContentWidth(
         vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeader(
-              number: Content.writingNumber,
-              title: Content.writingTitle,
-            ),
+            SectionHeader(number: Content.writingNumber, title: t.writingTitle),
             const SizedBox(height: AppSpacing.lg),
             if (phone) ...[
               writing,
@@ -92,15 +94,16 @@ class _SubHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-        decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: AppColors.line)),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: p.line)),
         ),
-        child: Text(text, style: AppText.mono()),
+        child: Text(text, style: AppText.mono(color: context.palette.muted)),
       ),
     );
   }
