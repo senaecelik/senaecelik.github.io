@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart';
 import '../data/content.dart';
 import '../theme/colors.dart';
 import '../theme/spacing.dart';
+import '../theme/typography.dart';
+import '../widgets/link_text.dart';
 import '../widgets/responsive.dart';
 import '../widgets/section_header.dart';
 
@@ -11,18 +13,92 @@ class WorkSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final phone = isPhone(context);
+
     return ColoredBox(
       color: AppColors.white,
-      child: const ContentWidth(
-        vertical: AppSpacing.xl,
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: SectionHeader(
-            number: Content.workNumber,
-            title: Content.workTitle,
-            dark: false,
-          ),
+      child: ContentWidth(
+        vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SectionHeader(
+              number: Content.workNumber,
+              title: Content.workTitle,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Container(height: 1, color: AppColors.line),
+            for (final item in Content.work) _WorkRow(item: item),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+class _WorkRow extends StatelessWidget {
+  const _WorkRow({required this.item});
+
+  final WorkItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final wide = isDesktop(context);
+
+    final meta = Text(
+      '${item.year} · ${item.kind}',
+      style: AppText.mono(size: 14),
+    );
+    final main = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(item.title, style: AppText.heading().copyWith(fontSize: 22)),
+        const SizedBox(height: AppSpacing.xs),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppSpacing.maxTextWidth),
+          child: Text(item.description, style: AppText.body()),
+        ),
+      ],
+    );
+    final side = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(item.tech, style: AppText.mono(size: 14)),
+        const SizedBox(height: AppSpacing.xs),
+        LinkText(
+          text: '→ ${item.linkLabel}',
+          onTap: () => openUrl(item.linkUrl),
+          style: AppText.body(bold: true),
+        ),
+      ],
+    );
+
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: AppColors.line)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
+        child: wide
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(width: 290, child: meta),
+                  Expanded(child: main),
+                  const SizedBox(width: AppSpacing.lg),
+                  SizedBox(width: 280, child: side),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  meta,
+                  const SizedBox(height: AppSpacing.xs),
+                  main,
+                  const SizedBox(height: AppSpacing.sm),
+                  side,
+                ],
+              ),
       ),
     );
   }
