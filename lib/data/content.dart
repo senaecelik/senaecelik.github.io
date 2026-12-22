@@ -96,7 +96,7 @@ abstract final class Content {
       'Mathematician by training, four years into Flutter. These days I write rules for AI before I let it write code.';
   static const downloadCv = 'Download CV';
   static const getInTouch = 'Get in touch';
-  static const photoAlt = '[fotoğrafın açıklama metni]';
+  static const photoAlt = 'Portrait of Sena Çelik';
   static const photoNote = '[kısa notun, örn. hi, that’s me]';
   static const cvPath = 'assets/assets/cv/Sena_Celik_CV.pdf';
   static const photoPath = 'assets/images/photo.jpg';
