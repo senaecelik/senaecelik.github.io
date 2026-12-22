@@ -186,27 +186,28 @@ class Strings {
     writingTitle: 'Writing and community',
     contactTitle: 'Contact',
     heroEyebrow: 'Sena Çelik · Flutter Developer',
-    heroHeadline: 'I build Flutter apps that patients, kiosks and healthcare staff use every day.',
-    heroSubtext: 'Mathematician by training, four years into Flutter. These days I write rules for AI before I let it write code.',
+    heroHeadline:
+        'I build Flutter apps that doctors, nurses and patients use every day.',
+    heroSubtext: 'Mathematician by training, building with Flutter since 2022. These days I write rules for AI before I let it write code.',
     downloadCv: 'Download CV',
     getInTouch: 'Get in touch',
     photoAlt: 'Portrait of Sena Çelik',
     photoNote: '[kısa notun, örn. hi, that’s me]',
     stats: [
-      Stat('4 years', 'building with Flutter'),
-      Stat('3 healthcare apps', 'in production'),
+      Stat('Since 2022', 'building with Flutter'),
+      Stat('200,000+ downloads', 'healthcare apps I worked on'),
       Stat('BSc Mathematics', 'MSc Software Engineering (in progress)'),
     ],
     aboutParagraphs: [
       'I didn’t like math until one teacher changed that. I went on to study it at Hacettepe University and fell for problem solving. At university I found software, which is problem solving you can ship.',
-      'Since then I’ve spent four years building mobile apps with Flutter, mentored women starting out in tech at UpSchool, and kept learning: a master’s in Software Engineering at Hacettepe University and a degree in Business at Anadolu University.',
+      'Since 2022 I’ve been building mobile apps with Flutter. Along the way I volunteered as a mentor for women starting out in tech at UpSchool, and I kept learning: I’m doing a master’s in Software Engineering at Hacettepe University.',
       'I like work that is clear before it is clever: written rules, small steps, code that the next person can read.',
     ],
     journey: [
       JourneyEntry(
         '2026–now',
         'MSc Software Engineering, Hacettepe University',
-        'Non-thesis program, focus on AI and mobile architecture.',
+        'Graduate School of Informatics.',
       ),
       JourneyEntry(
         '2025–now',
@@ -217,11 +218,6 @@ class Strings {
         '2022–2025',
         'Flutter Developer, MİA Teknoloji',
         'Mobile apps for doctors, nurses and patients: appointments, video calls, and a move to Clean Architecture and MVVM.',
-      ),
-      JourneyEntry(
-        '[yıl]–now',
-        'Business, Anadolu University',
-        'Open education, alongside work.',
       ),
       JourneyEntry(
         '2023',
@@ -247,7 +243,7 @@ class Strings {
     skills: [
       Skill(
         'Mobile apps with Flutter.',
-        'Production apps in Flutter and Dart, through App Store and Google Play releases.',
+        'Production apps in Flutter and Dart for iOS and Android, through App Store and Google Play releases.',
       ),
       Skill(
         'Architecture.',
@@ -339,10 +335,7 @@ class Strings {
     ],
     writingNext: '[Sonraki yazılar buraya eklenir]',
     communityHeading: 'Community',
-    community: [
-      'Career-path mentor at UpSchool, for women entering tech.',
-      '2026: YGA Summit, DevFest İstanbul.',
-    ],
+    community: ['Volunteer mentor at UpSchool, for women entering tech.'],
     contactHeadline: 'Hiring for a Flutter role? I’d like to hear about it.',
     footer: '© 2027 Sena Çelik · Built with Flutter',
   );
@@ -367,15 +360,18 @@ class Strings {
     writingTitle: 'Yazılar ve topluluk',
     contactTitle: 'İletişim',
     heroEyebrow: 'Sena Çelik · Flutter Geliştirici',
-    heroHeadline: 'Hastaların, kiosk kullanıcılarının ve sağlık çalışanlarının her gün kullandığı Flutter uygulamaları yazıyorum.',
-    heroSubtext: 'Matematik okudum, dört yıldır Flutter yazıyorum. Bugünlerde yapay zekâya kod yazdırmadan önce ona kurallar yazıyorum.',
+    heroHeadline: 'Doktorların, hemşirelerin ve hastaların her gün kullandığı Flutter uygulamaları geliştiriyorum.',
+    heroSubtext: 'Matematik okudum, 2022’den beri Flutter ile uygulama geliştiriyorum. Bugünlerde yapay zekâya kod yazdırmadan önce ona kurallar yazıyorum.',
     downloadCv: 'CV indir',
     getInTouch: 'İletişime geç',
     photoAlt: 'Sena Çelik’in portre fotoğrafı',
     photoNote: '[kısa notun, örn. merhaba, bu benim]',
     stats: [
-      Stat('4 yıl', 'Flutter ile geliştirme'),
-      Stat('3 sağlık uygulaması', 'canlıda'),
+      Stat('2022’den beri', 'Flutter ile geliştirme'),
+      Stat(
+        '200.000+ indirme',
+        'geliştirmesinde yer aldığım sağlık uygulamaları',
+      ),
       Stat(
         'Matematik lisansı',
         'Yazılım Mühendisliği yüksek lisansı (devam ediyor)',
@@ -383,14 +379,14 @@ class Strings {
     ],
     aboutParagraphs: [
       'Matematiği, bir öğretmen sevdirene kadar sevmezdim. Sonra Hacettepe Üniversitesi’nde matematik okudum ve problem çözmeye âşık oldum. Üniversitede yazılımı keşfettim: yazılım, çözümünü yayına alabildiğin problem çözmedir.',
-      'Dört yıldır Flutter ile mobil uygulama geliştiriyorum. Bu sürede UpSchool’da teknolojiye yeni başlayan kadınlara gönüllü mentorluk yaptım, öğrenmeye de ara vermedim: Hacettepe Üniversitesi’nde Yazılım Mühendisliği yüksek lisansı ve Anadolu Üniversitesi’nde İşletme okuyorum.',
+      '2022’den beri Flutter ile mobil uygulama geliştiriyorum. Bu sürede UpSchool’da teknolojiye yeni başlayan kadınlara gönüllü mentorluk yaptım, öğrenmeye de ara vermedim: Hacettepe Üniversitesi’nde Yazılım Mühendisliği yüksek lisansı yapıyorum.',
       'Zekice olmadan önce anlaşılır olan işi severim: yazılı kurallar, küçük adımlar, bir sonraki kişinin rahatça okuyabileceği kod.',
     ],
     journey: [
       JourneyEntry(
         '2026–günümüz',
         'Yazılım Mühendisliği yüksek lisansı, Hacettepe Üniversitesi',
-        'Tezsiz program; yapay zekâ ve mobil mimari odaklı.',
+        'Bilişim Enstitüsü.',
       ),
       JourneyEntry(
         '2025–günümüz',
@@ -401,11 +397,6 @@ class Strings {
         '2022–2025',
         'Flutter Geliştirici, MİA Teknoloji',
         'Doktor, hemşire ve hastalar için mobil uygulamalar: randevu, görüntülü görüşme ve Clean Architecture ile MVVM’e geçiş.',
-      ),
-      JourneyEntry(
-        '[yıl]–günümüz',
-        'İşletme, Anadolu Üniversitesi',
-        'Açıköğretim, çalışırken.',
       ),
       JourneyEntry(
         '2023',
@@ -431,7 +422,7 @@ class Strings {
     skills: [
       Skill(
         'Flutter ile mobil uygulama.',
-        'Flutter ve Dart ile yazdığım uygulamalar App Store ve Google Play’de yayında.',
+        'Flutter ve Dart ile iOS ve Android için yazdığım uygulamalar App Store ve Google Play’de yayında.',
       ),
       Skill(
         'Mimari.',
@@ -523,7 +514,6 @@ class Strings {
     communityHeading: 'Topluluk',
     community: [
       'UpSchool’da teknolojiye yeni başlayan kadınlara gönüllü mentorluk.',
-      '2026: YGA Zirvesi, DevFest İstanbul.',
     ],
     contactHeadline: 'Flutter geliştirici arıyorsanız, sizi dinlemek isterim.',
     footer: '© 2027 Sena Çelik · Flutter ile yapıldı',
