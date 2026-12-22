@@ -31,9 +31,12 @@ class ContentWidth extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: side, vertical: vertical),
-          child: child,
+        child: SizedBox(
+          width: double.infinity,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: side, vertical: vertical),
+            child: child,
+          ),
         ),
       ),
     );
