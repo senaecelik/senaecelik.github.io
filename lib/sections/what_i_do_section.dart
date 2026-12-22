@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 
 import '../data/content.dart';
 import '../theme/colors.dart';
+import '../theme/spacing.dart';
+import '../widgets/responsive.dart';
 import '../widgets/section_header.dart';
 
 class WhatIDoSection extends StatelessWidget {
@@ -11,7 +13,17 @@ class WhatIDoSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return ColoredBox(
       color: AppColors.white,
-      child: const SectionHeader(title: Content.whatIDoTitle, dark: false),
+      child: const ContentWidth(
+        vertical: AppSpacing.xl,
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: SectionHeader(
+            number: Content.whatIDoNumber,
+            title: Content.whatIDoTitle,
+            dark: false,
+          ),
+        ),
+      ),
     );
   }
 }

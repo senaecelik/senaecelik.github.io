@@ -71,6 +71,14 @@ abstract final class Content {
   static const menuOpen = 'Menu';
   static const menuClose = 'Close';
 
+  // Section numbers
+  static const aboutNumber = '§1';
+  static const journeyNumber = '§2';
+  static const whatIDoNumber = '§3';
+  static const workNumber = '§4';
+  static const writingNumber = '§5';
+  static const contactNumber = '§6';
+
   // Section titles
   static const heroTitle = 'Hero';
   static const aboutTitle = 'About';
