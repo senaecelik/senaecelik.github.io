@@ -28,13 +28,16 @@ class HeroSection extends StatelessWidget {
           style: AppText.display(phone: phone, color: AppColors.white),
         ),
         const SizedBox(height: AppSpacing.md),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppSpacing.maxTextWidth),
-          child: Text(
-            t.heroSubtext,
-            style: AppText.body(color: AppColors.white),
+        for (final para in t.heroParagraphs)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppSpacing.maxTextWidth,
+              ),
+              child: Text(para, style: AppText.body(color: AppColors.white)),
+            ),
           ),
-        ),
         const SizedBox(height: AppSpacing.lg),
         Wrap(
           spacing: AppSpacing.sm,
@@ -82,27 +85,32 @@ class HeroSection extends StatelessWidget {
       ],
     );
 
+    Widget infoBlock(String label, List<String> lines) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(label, style: AppText.mono(color: AppColors.accent)),
+        const SizedBox(height: AppSpacing.xs),
+        for (final line in lines)
+          Text(
+            line,
+            style: AppText.body(color: AppColors.white).copyWith(fontSize: 15),
+          ),
+      ],
+    );
+
     final stats = Wrap(
       spacing: AppSpacing.xl,
       runSpacing: AppSpacing.md,
       children: [
-        for (final s in t.stats)
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                s.value,
-                style: AppText.mono(color: AppColors.accent, size: 20),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                s.label,
-                style: AppText.body(color: AppColors.white)
-                    .copyWith(fontSize: 15),
-              ),
-            ],
-          ),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: infoBlock(t.expertiseLabel, [t.expertise]),
+        ),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: infoBlock(t.educationLabel, t.education),
+        ),
       ],
     );
 

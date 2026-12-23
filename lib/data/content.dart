@@ -52,10 +52,10 @@ class CommunityItem {
   final String linkUrl;
 }
 
-class Stat {
-  const Stat(this.value, this.label);
-  final String value;
-  final String label;
+class ProjectGroup {
+  const ProjectGroup(this.title, this.items);
+  final String title;
+  final List<WorkItem> items;
 }
 
 class ContactLink {
@@ -135,16 +135,19 @@ class Strings {
     required this.contactTitle,
     required this.heroEyebrow,
     required this.heroHeadline,
-    required this.heroSubtext,
+    required this.heroParagraphs,
     required this.downloadCv,
     required this.getInTouch,
     required this.photoAlt,
     required this.photoNote,
-    required this.stats,
+    required this.expertiseLabel,
+    required this.expertise,
+    required this.educationLabel,
+    required this.education,
     required this.aboutParagraphs,
     required this.journey,
     required this.skills,
-    required this.work,
+    required this.projects,
     required this.writingHeading,
     required this.writing,
     required this.writingNext,
@@ -174,16 +177,19 @@ class Strings {
   final String contactTitle;
   final String heroEyebrow;
   final String heroHeadline;
-  final String heroSubtext;
+  final List<String> heroParagraphs;
   final String downloadCv;
   final String getInTouch;
   final String photoAlt;
   final String photoNote;
-  final List<Stat> stats;
+  final String expertiseLabel;
+  final String expertise;
+  final String educationLabel;
+  final List<String> education;
   final List<String> aboutParagraphs;
   final List<JourneyEntry> journey;
   final List<Skill> skills;
-  final List<WorkItem> work;
+  final List<ProjectGroup> projects;
   final String writingHeading;
   final List<WritingItem> writing;
   final String writingNext;
@@ -195,8 +201,8 @@ class Strings {
   static const en = Strings(
     pageTitle: 'Sena Çelik · Flutter Developer',
     navAbout: 'About',
-    navJourney: 'Journey',
-    navWork: 'Work',
+    navJourney: 'Experience',
+    navWork: 'Projects',
     navWriting: 'Writing',
     navContact: 'Contact',
     navResume: 'Resume',
@@ -206,138 +212,120 @@ class Strings {
     switchToDark: 'Dark',
     switchToLight: 'Light',
     aboutTitle: 'About',
-    journeyTitle: 'Journey',
-    whatIDoTitle: 'What I do',
-    workTitle: 'Work',
+    journeyTitle: 'Experience',
+    whatIDoTitle: 'Technical skills',
+    workTitle: 'Projects',
     writingTitle: 'Writing and community',
     contactTitle: 'Contact',
-    heroEyebrow: 'Sena Çelik · Flutter Developer',
-    heroHeadline:
-        'I build Flutter apps that doctors, nurses and patients use every day.',
-    heroSubtext: 'Mathematician by training, building with Flutter since 2022. These days I write rules for AI before I let it write code.',
+    heroEyebrow: 'Flutter Developer · Mobile Software Engineer',
+    heroHeadline: 'I build mobile apps with Flutter for iOS and Android, for the everyday needs of real users.',
+    heroParagraphs: [
+      'In production apps I work on new features, API integration, performance improvements and architectural change.',
+      'I build sustainable software on clean code, sound architectural decisions, testability and technical standards the whole team can understand.',
+    ],
     downloadCv: 'Download CV',
     getInTouch: 'Get in touch',
     photoAlt: 'Portrait of Sena Çelik',
     photoNote: '',
-    stats: [
-      Stat('Since 2022', 'building with Flutter'),
-      Stat('200,000+ downloads', 'healthcare apps I worked on'),
-      Stat('BSc Mathematics', 'MSc Software Engineering (in progress)'),
+    expertiseLabel: 'Expertise',
+    expertise: 'Flutter · Dart · Clean Architecture · MVVM · BLoC · Cubit · REST API · White-label Development',
+    educationLabel: 'Education',
+    education: [
+      'Hacettepe University — BSc Mathematics',
+      'Hacettepe University — MSc Software Engineering (in progress)',
     ],
     aboutParagraphs: [
       'I didn’t like math until one teacher changed that. I went on to study it at Hacettepe University and fell for problem solving. At university I found software, which is problem solving you can ship.',
       'Since 2022 I’ve been building mobile apps with Flutter. Along the way I volunteered as a mentor for women starting out in tech at UpSchool, and I kept learning: I’m doing a master’s in Software Engineering at Hacettepe University.',
-      'I like work that is clear before it is clever: written rules, small steps, code that the next person can read.',
+      'I like work that is clear before it is clever: written rules, small steps, code that the next person can read. These days that includes writing rules for AI before I let it write code.',
     ],
     journey: [
       JourneyEntry(
-        '2026–now',
-        'MSc Software Engineering, Hacettepe University',
-        'Graduate School of Informatics.',
-      ),
-      JourneyEntry(
         '2025–now',
         'Flutter Developer, Sosmart Teknoloji',
-        'New features, performance work and refactors in production Flutter apps.',
+        'New features, bug fixing, performance work and refactors in production Flutter apps, built on Clean Architecture.',
       ),
       JourneyEntry(
         '2022–2025',
         'Flutter Developer, MİA Teknoloji',
-        'Mobile apps for doctors, nurses and patients: appointments, video calls, and a move to Clean Architecture and MVVM.',
-      ),
-      JourneyEntry(
-        '2023',
-        'Volunteer mentor, UpSchool',
-        'Helped women joining a tech program with onboarding, motivation and career guidance.',
-      ),
-      JourneyEntry(
-        '2023',
-        'Teaching assistant, Academy Club',
-        'Supported teams with Agile/Scrum, sprint planning and project coordination.',
-      ),
-      JourneyEntry(
-        '2022',
-        'Google Game and App Academy, UpSchool Android program',
-        'Flutter with the Google Game and App Academy, Android with Kotlin at UpSchool.',
-      ),
-      JourneyEntry(
-        '2015–2020',
-        'BSc Mathematics, Hacettepe University',
-        'Where problem solving started.',
+        'Mobile apps for doctors, nurses, patients and operations teams, integrated with hospital information systems: appointments, video calls, barcode and inventory modules, and a move to Clean Architecture and MVVM.',
       ),
     ],
     skills: [
       Skill(
-        'Mobile apps with Flutter.',
-        'Production apps in Flutter and Dart for iOS and Android, through App Store and Google Play releases.',
+        'Mobile development.',
+        'Flutter, Dart, Kotlin, Swift, Android SDK.',
       ),
       Skill(
-        'Architecture.',
-        'Clean Architecture, MVVM and DDD for modular, testable code, with state managed in BLoC and Cubit.',
+        'Architecture and state management.',
+        'Clean Architecture, MVVM, DDD, BLoC, Cubit, Provider, GetX.',
       ),
       Skill(
-        'White-label apps.',
-        'One codebase, several brands, built with Flutter flavors.',
+        'API and backend.',
+        'RESTful API, Dio, SignalR, Firebase Firestore, Authentication and Cloud Messaging.',
       ),
+      Skill('Data.', 'Hive, SQLite, local storage and caching.'),
       Skill(
-        'APIs and real-time.',
-        'RESTful APIs, real-time communication, and moving legacy projects to modern architecture.',
+        'Tools and platforms.',
+        'Git, FVM, App Store and Google Play publishing, Figma, Sentry.',
       ),
       Skill(
         'AI-assisted development.',
-        'Cursor, Codex and Claude, guided by written architecture rules and contracts, so the output stays reviewable.',
-      ),
-      Skill(
-        'Computer vision basics.',
-        'YOLO-based object detection in Python, from my master’s coursework.',
+        'Cursor, Codex and Claude, guided by written architecture rules and contracts.',
       ),
     ],
-    work: [
-      WorkItem(
-        year: '',
-        kind: 'Work',
-        title: 'API migration, rules first',
-        description: 'Moved healthcare apps from an old API to a new one by writing architecture rules and contracts before letting AI write code.',
-        tech: 'Flutter, Cursor, Codex, Claude',
-        linkLabel: 'Read the article',
-        linkUrl: Links.articleApi,
-      ),
-      WorkItem(
-        year: '2026',
-        kind: 'Master’s team project',
-        title: 'RoadScan',
-        description: 'Road damage detection from images.',
-        tech: 'Python, YOLOv8s',
-        linkLabel: 'GitHub',
-        linkUrl: Links.github,
-      ),
-      WorkItem(
-        year: '2022',
-        kind: 'UpSchool capstone',
-        title: 'Course marketplace app',
-        description: 'An app for selling online courses.',
-        tech: 'Kotlin, MVVM, Room, Retrofit, Navigation',
-        linkLabel: 'GitHub',
-        linkUrl: Links.github,
-      ),
-      WorkItem(
-        year: '',
-        kind: 'Personal',
-        title: 'Movie app',
-        description: 'Browse and search films from TMDB.',
-        tech: 'Flutter, TMDB API',
-        linkLabel: 'GitHub',
-        linkUrl: Links.github,
-      ),
-      WorkItem(
-        year: '',
-        kind: 'Flutter bootcamp',
-        title: 'Why Not 143',
-        description: '',
-        tech: 'Flutter',
-        linkLabel: 'GitHub',
-        linkUrl: Links.github,
-      ),
+    projects: [
+      ProjectGroup('Professional', [
+        WorkItem(
+          year: '',
+          kind: '',
+          title: 'API migration, rules first',
+          description: 'Moved healthcare apps from an old API to a new one by writing architecture rules and contracts before letting AI write code.',
+          tech: 'Flutter, Cursor, Codex, Claude',
+          linkLabel: 'Read the article',
+          linkUrl: Links.articleApi,
+        ),
+      ]),
+      ProjectGroup('Personal', [
+        WorkItem(
+          year: '',
+          kind: '',
+          title: 'Movie app',
+          description: 'Browse and search films from TMDB.',
+          tech: 'Flutter, TMDB API',
+          linkLabel: 'GitHub',
+          linkUrl: Links.github,
+        ),
+      ]),
+      ProjectGroup('Academic', [
+        WorkItem(
+          year: '2026',
+          kind: 'Master’s team project',
+          title: 'RoadScan',
+          description: 'Road damage detection from images.',
+          tech: 'Python, YOLOv8s',
+          linkLabel: 'GitHub',
+          linkUrl: Links.github,
+        ),
+        WorkItem(
+          year: '2022',
+          kind: 'UpSchool capstone',
+          title: 'Course marketplace app',
+          description: 'An app for selling online courses.',
+          tech: 'Kotlin, MVVM, Room, Retrofit, Navigation',
+          linkLabel: 'GitHub',
+          linkUrl: Links.github,
+        ),
+        WorkItem(
+          year: '',
+          kind: 'Flutter bootcamp',
+          title: 'Why Not 143',
+          description: '',
+          tech: 'Flutter',
+          linkLabel: 'GitHub',
+          linkUrl: Links.github,
+        ),
+      ]),
     ],
     writingHeading: 'Writing',
     writing: [
@@ -359,35 +347,35 @@ class Strings {
       WritingItem(
         title: 'Test Piramidi ve Flutter’da Test Yazmak: Unit Test, Widget Test, Integration Test',
         meta: 'Turkish, Medium',
-        description: '',
+        description: 'Unit, widget and integration tests in Flutter, and the test pyramid.',
         linkLabel: 'Read',
         linkUrl: Links.articleTests,
       ),
       WritingItem(
         title: 'Clean Architecture & Flutter',
         meta: 'Turkish, Medium',
-        description: '',
+        description: 'Clean Architecture in Flutter projects.',
         linkLabel: 'Read',
         linkUrl: Links.articleClean,
       ),
       WritingItem(
         title: 'Flutter Projeleri için Klasör Yapısı',
         meta: 'Turkish, Medium',
-        description: '',
+        description: 'Folder structure in Flutter projects.',
         linkLabel: 'Read',
         linkUrl: Links.articleFolders,
       ),
       WritingItem(
         title: 'Flutter State Management',
         meta: 'Turkish, Medium',
-        description: '',
+        description: 'State management in Flutter.',
         linkLabel: 'Read',
         linkUrl: Links.articleState,
       ),
       WritingItem(
         title: 'Feedback mi? Feedforward ile Geleceği Keşfet',
         meta: 'Turkish, Medium',
-        description: '',
+        description: 'Looking ahead with feedforward instead of feedback.',
         linkLabel: 'Read',
         linkUrl: Links.articleFeedforward,
       ),
@@ -415,8 +403,8 @@ class Strings {
   static const tr = Strings(
     pageTitle: 'Sena Çelik · Flutter Geliştirici',
     navAbout: 'Biraz benden',
-    navJourney: 'Yolculuk',
-    navWork: 'İşler',
+    navJourney: 'Deneyim',
+    navWork: 'Projeler',
     navWriting: 'Yazılar',
     navContact: 'İletişim',
     navResume: 'Özgeçmiş',
@@ -426,143 +414,117 @@ class Strings {
     switchToDark: 'Koyu',
     switchToLight: 'Açık',
     aboutTitle: 'Biraz benden',
-    journeyTitle: 'Yolculuk',
-    whatIDoTitle: 'Neler yapıyorum',
-    workTitle: 'İşler',
+    journeyTitle: 'Deneyim',
+    whatIDoTitle: 'Teknik yetkinlikler',
+    workTitle: 'Projeler',
     writingTitle: 'Yazılar ve topluluk',
     contactTitle: 'İletişim',
-    heroEyebrow: 'Sena Çelik · Flutter Geliştirici',
-    heroHeadline: 'Doktorların, hemşirelerin ve hastaların her gün kullandığı Flutter uygulamaları geliştiriyorum.',
-    heroSubtext: 'Matematik okudum, 2022’den beri Flutter ile uygulama geliştiriyorum. Bugünlerde yapay zekâya kod yazdırmadan önce ona kurallar yazıyorum.',
+    heroEyebrow: 'Flutter Developer · Mobile Software Engineer',
+    heroHeadline: 'Flutter ile iOS ve Android platformlarında, gerçek kullanıcıların günlük ihtiyaçlarına yönelik mobil uygulamalar geliştiriyorum.',
+    heroParagraphs: [
+      'Üretim ortamındaki uygulamalarda yeni özellik geliştirme, API entegrasyonu, performans iyileştirme ve mimari dönüşüm süreçlerinde çalışıyorum.',
+      'Sürdürülebilir yazılım geliştirmeyi; temiz kod, doğru mimari kararlar, test edilebilirlik ve ekip içinde anlaşılabilir teknik standartlar üzerine kuruyorum.',
+    ],
     downloadCv: 'CV indir',
     getInTouch: 'İletişime geç',
     photoAlt: 'Sena Çelik’in portre fotoğrafı',
     photoNote: '',
-    stats: [
-      Stat('2022’den beri', 'Flutter ile geliştirme'),
-      Stat(
-        '200.000+ indirme',
-        'geliştirmesinde yer aldığım sağlık uygulamaları',
-      ),
-      Stat(
-        'Matematik lisansı',
-        'Yazılım Mühendisliği yüksek lisansı (devam ediyor)',
-      ),
+    expertiseLabel: 'Uzmanlık alanları',
+    expertise: 'Flutter · Dart · Clean Architecture · MVVM · BLoC · Cubit · REST API · White-label Development',
+    educationLabel: 'Eğitim',
+    education: [
+      'Hacettepe Üniversitesi — Matematik Lisans',
+      'Hacettepe Üniversitesi — Yazılım Mühendisliği Yüksek Lisans (devam ediyor)',
     ],
     aboutParagraphs: [
       'Matematiği, bir öğretmen sevdirene kadar sevmezdim. Sonra Hacettepe Üniversitesi’nde matematik okudum ve problem çözmeye âşık oldum. Üniversitede yazılımı keşfettim: yazılım, çözümünü yayına alabildiğin problem çözmedir.',
       '2022’den beri Flutter ile mobil uygulama geliştiriyorum. Bu sürede UpSchool’da teknolojiye yeni başlayan kadınlara gönüllü mentorluk yaptım, öğrenmeye de ara vermedim: Hacettepe Üniversitesi’nde Yazılım Mühendisliği yüksek lisansı yapıyorum.',
-      'Zekice olmadan önce anlaşılır olan işi severim: yazılı kurallar, küçük adımlar, bir sonraki kişinin rahatça okuyabileceği kod.',
+      'Zekice olmadan önce anlaşılır olan işi severim: yazılı kurallar, küçük adımlar, bir sonraki kişinin rahatça okuyabileceği kod. Bugünlerde buna, yapay zekâya kod yazdırmadan önce ona kurallar yazmak da giriyor.',
     ],
     journey: [
       JourneyEntry(
-        '2026–günümüz',
-        'Yazılım Mühendisliği yüksek lisansı, Hacettepe Üniversitesi',
-        'Bilişim Enstitüsü.',
-      ),
-      JourneyEntry(
         '2025–günümüz',
         'Flutter Geliştirici, Sosmart Teknoloji',
-        'Canlıdaki Flutter uygulamalarında yeni özellik, performans iyileştirme ve refactor çalışmaları.',
+        'Canlıdaki Flutter uygulamalarında yeni özellik, hata ayıklama, performans iyileştirme ve Clean Architecture’a uygun refactor çalışmaları.',
       ),
       JourneyEntry(
         '2022–2025',
         'Flutter Geliştirici, MİA Teknoloji',
-        'Doktor, hemşire ve hastalar için mobil uygulamalar: randevu, görüntülü görüşme ve Clean Architecture ile MVVM’e geçiş.',
-      ),
-      JourneyEntry(
-        '2023',
-        'Gönüllü mentor, UpSchool',
-        'Teknolojiye yeni başlayan kadınlara uyum, motivasyon ve kariyer konusunda destek.',
-      ),
-      JourneyEntry(
-        '2023',
-        'Eğitim asistanı, Academy Club',
-        'Ekiplere Agile/Scrum, sprint planlama ve proje koordinasyonunda destek.',
-      ),
-      JourneyEntry(
-        '2022',
-        'Google Oyun ve Uygulama Akademisi, UpSchool Android programı',
-        'Flutter eğitimi Google Oyun ve Uygulama Akademisi’nde, Kotlin ile Android UpSchool’da.',
-      ),
-      JourneyEntry(
-        '2015–2020',
-        'Matematik lisansı, Hacettepe Üniversitesi',
-        'Problem çözmenin başladığı yer.',
+        'Hastane bilgi sistemleriyle entegre; doktor, hemşire, hasta ve operasyon ekipleri için mobil uygulamalar: randevu, görüntülü görüşme, barkod ve envanter modülleri, Clean Architecture ve MVVM’e geçiş.',
       ),
     ],
     skills: [
+      Skill('Mobil geliştirme.', 'Flutter, Dart, Kotlin, Swift, Android SDK.'),
       Skill(
-        'Flutter ile mobil uygulama.',
-        'Flutter ve Dart ile iOS ve Android için yazdığım uygulamalar App Store ve Google Play’de yayında.',
+        'Mimari ve state management.',
+        'Clean Architecture, MVVM, DDD, BLoC, Cubit, Provider, GetX.',
       ),
       Skill(
-        'Mimari.',
-        'Modüler ve test edilebilir kod için Clean Architecture, MVVM ve DDD kullanıyorum; durum yönetimini BLoC ve Cubit ile yapıyorum.',
+        'API ve backend entegrasyonu.',
+        'RESTful API, Dio, SignalR, Firebase Firestore, Authentication ve Cloud Messaging.',
       ),
+      Skill('Veri yönetimi.', 'Hive, SQLite, lokal veri saklama ve caching.'),
       Skill(
-        'White-label uygulamalar.',
-        'Flutter flavor’larıyla tek kod tabanından birden çok marka yayınlıyorum.',
-      ),
-      Skill(
-        'API ve gerçek zamanlı iletişim.',
-        'RESTful API, gerçek zamanlı iletişim ve eski projeleri modern mimariye taşıma.',
+        'Araçlar ve platformlar.',
+        'Git, FVM, App Store ve Google Play yayını, Figma, Sentry.',
       ),
       Skill(
         'Yapay zekâ destekli geliştirme.',
-        'Cursor, Codex ve Claude’u yazılı mimari kurallar ve sözleşmelerle yönlendiriyorum; böylece çıktı gözden geçirilebilir kalıyor.',
-      ),
-      Skill(
-        'Bilgisayarlı görü temelleri.',
-        'Yüksek lisans derslerimde Python ile YOLO tabanlı nesne tespiti yaptım.',
+        'Cursor, Codex ve Claude; yazılı mimari kurallar ve sözleşmelerle yönlendiriyorum.',
       ),
     ],
-    work: [
-      WorkItem(
-        year: '',
-        kind: 'İş',
-        title: 'API geçişi, önce kurallar',
-        description: 'Sağlık uygulamalarını eski API’den yenisine taşıdım. Yapay zekâya kod yazdırmadan önce mimari kurallar ve sözleşmeler yazdım.',
-        tech: 'Flutter, Cursor, Codex, Claude',
-        linkLabel: 'Yazıyı oku',
-        linkUrl: Links.articleApi,
-      ),
-      WorkItem(
-        year: '2026',
-        kind: 'Yüksek lisans ekip projesi',
-        title: 'RoadScan',
-        description: 'Görüntülerden yol hasarı tespiti.',
-        tech: 'Python, YOLOv8s',
-        linkLabel: 'GitHub',
-        linkUrl: Links.github,
-      ),
-      WorkItem(
-        year: '2022',
-        kind: 'UpSchool bitirme projesi',
-        title: 'Kurs pazaryeri uygulaması',
-        description: 'Online kurs satan bir uygulama.',
-        tech: 'Kotlin, MVVM, Room, Retrofit, Navigation',
-        linkLabel: 'GitHub',
-        linkUrl: Links.github,
-      ),
-      WorkItem(
-        year: '',
-        kind: 'Kişisel',
-        title: 'Film uygulaması',
-        description: 'TMDB üzerinden film listeleme ve arama.',
-        tech: 'Flutter, TMDB API',
-        linkLabel: 'GitHub',
-        linkUrl: Links.github,
-      ),
-      WorkItem(
-        year: '',
-        kind: 'Flutter bootcamp',
-        title: 'Why Not 143',
-        description: '',
-        tech: 'Flutter',
-        linkLabel: 'GitHub',
-        linkUrl: Links.github,
-      ),
+    projects: [
+      ProjectGroup('Profesyonel', [
+        WorkItem(
+          year: '',
+          kind: '',
+          title: 'API geçişi, önce kurallar',
+          description: 'Sağlık uygulamalarını eski API’den yenisine taşıdım. Yapay zekâya kod yazdırmadan önce mimari kurallar ve sözleşmeler yazdım.',
+          tech: 'Flutter, Cursor, Codex, Claude',
+          linkLabel: 'Yazıyı oku',
+          linkUrl: Links.articleApi,
+        ),
+      ]),
+      ProjectGroup('Kişisel', [
+        WorkItem(
+          year: '',
+          kind: '',
+          title: 'Film uygulaması',
+          description: 'TMDB üzerinden film listeleme ve arama.',
+          tech: 'Flutter, TMDB API',
+          linkLabel: 'GitHub',
+          linkUrl: Links.github,
+        ),
+      ]),
+      ProjectGroup('Akademik', [
+        WorkItem(
+          year: '2026',
+          kind: 'Yüksek lisans ekip projesi',
+          title: 'RoadScan',
+          description: 'Görüntülerden yol hasarı tespiti.',
+          tech: 'Python, YOLOv8s',
+          linkLabel: 'GitHub',
+          linkUrl: Links.github,
+        ),
+        WorkItem(
+          year: '2022',
+          kind: 'UpSchool bitirme projesi',
+          title: 'Kurs pazaryeri uygulaması',
+          description: 'Online kurs satan bir uygulama.',
+          tech: 'Kotlin, MVVM, Room, Retrofit, Navigation',
+          linkLabel: 'GitHub',
+          linkUrl: Links.github,
+        ),
+        WorkItem(
+          year: '',
+          kind: 'Flutter bootcamp',
+          title: 'Why Not 143',
+          description: '',
+          tech: 'Flutter',
+          linkLabel: 'GitHub',
+          linkUrl: Links.github,
+        ),
+      ]),
     ],
     writingHeading: 'Yazılar',
     writing: [
@@ -583,35 +545,36 @@ class Strings {
       WritingItem(
         title: 'Test Piramidi ve Flutter’da Test Yazmak: Unit Test, Widget Test, Integration Test',
         meta: 'Türkçe, Medium',
-        description: '',
+        description:
+            'Flutter’da unit, widget ve integration testler ve test piramidi.',
         linkLabel: 'Oku',
         linkUrl: Links.articleTests,
       ),
       WritingItem(
         title: 'Clean Architecture & Flutter',
         meta: 'Türkçe, Medium',
-        description: '',
+        description: 'Flutter projelerinde Clean Architecture.',
         linkLabel: 'Oku',
         linkUrl: Links.articleClean,
       ),
       WritingItem(
         title: 'Flutter Projeleri için Klasör Yapısı',
         meta: 'Türkçe, Medium',
-        description: '',
+        description: 'Flutter projelerinde klasör yapısı.',
         linkLabel: 'Oku',
         linkUrl: Links.articleFolders,
       ),
       WritingItem(
         title: 'Flutter State Management',
         meta: 'Türkçe, Medium',
-        description: '',
+        description: 'Flutter’da state management.',
         linkLabel: 'Oku',
         linkUrl: Links.articleState,
       ),
       WritingItem(
         title: 'Feedback mi? Feedforward ile Geleceği Keşfet',
         meta: 'Türkçe, Medium',
-        description: '',
+        description: 'Feedback yerine feedforward ile geleceğe bakmak.',
         linkLabel: 'Oku',
         linkUrl: Links.articleFeedforward,
       ),
