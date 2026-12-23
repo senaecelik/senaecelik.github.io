@@ -94,6 +94,7 @@ abstract final class Links {
 
 abstract final class Content {
   static const siteName = 'Sena Çelik';
+  static const showCv = false;
   static const cvPath = 'assets/assets/cv/Sena_Celik_CV.pdf';
   static const photoPath = 'assets/images/photo.jpg';
   static const photoArrow = '↑';
@@ -195,7 +196,7 @@ class Strings {
   final String footer;
 
   static const en = Strings(
-    pageTitle: 'Sena Çelik · Flutter Developer | Mobile Software Engineer',
+    pageTitle: 'Sena Çelik | Flutter Developer',
     navAbout: 'About',
     navJourney: 'Experience',
     navWork: 'Projects',
@@ -396,7 +397,7 @@ class Strings {
   );
 
   static const tr = Strings(
-    pageTitle: 'Sena Çelik · Flutter Geliştirici | Mobil Yazılım Mühendisi',
+    pageTitle: 'Sena Çelik | Flutter Geliştirici',
     navAbout: 'Biraz benden',
     navJourney: 'Deneyim',
     navWork: 'Projeler',

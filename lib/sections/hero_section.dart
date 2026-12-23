@@ -43,13 +43,19 @@ class HeroSection extends StatelessWidget {
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
           children: [
+            if (Content.showCv)
+              AppButton(
+                label: t.downloadCv,
+                filled: true,
+                onDark: true,
+                onTap: () => openUrl(Content.cvPath),
+              ),
             AppButton(
-              label: t.downloadCv,
-              filled: true,
+              label: t.getInTouch,
+              filled: !Content.showCv,
               onDark: true,
-              onTap: () => openUrl(Content.cvPath),
+              onTap: onContact,
             ),
-            AppButton(label: t.getInTouch, onDark: true, onTap: onContact),
           ],
         ),
         const SizedBox(height: AppSpacing.md),
