@@ -221,7 +221,6 @@ class Strings {
     heroHeadline: 'Building reliable, maintainable, and user-focused mobile applications with Flutter.',
     heroParagraphs: [
       'In production apps I work on new features, API integration, performance improvements and architectural change.',
-      'I build sustainable software on clean code, sound architectural decisions, testability and technical standards the whole team can understand.',
     ],
     downloadCv: 'Download CV',
     getInTouch: 'Get in touch',
@@ -236,7 +235,6 @@ class Strings {
     ],
     aboutParagraphs: [
       'I’m a Flutter developer focused on building maintainable, scalable and production-ready mobile applications.',
-      'I have hands-on experience developing mobile solutions, integrating RESTful APIs, improving existing applications and contributing to the evolution of mobile software architectures.',
       'I value clean code, maintainable architecture and practical engineering solutions. My approach goes beyond implementing features: I aim to understand business requirements, improve development workflows and deliver reliable applications.',
       'Currently, I work on mobile solutions in the healthcare domain, where reliability, usability and integration with complex backend systems are essential.',
     ],
@@ -278,10 +276,7 @@ class Strings {
         'Software quality.',
         'Unit testing, widget testing, debugging, code quality.',
       ),
-      Skill(
-        'AI-assisted development.',
-        'Cursor, Codex and Claude, guided by written architecture rules and contracts.',
-      ),
+      Skill('AI-assisted development.', 'Cursor, Codex and Claude.'),
     ],
     projects: [
       ProjectGroup('Professional', [
@@ -432,7 +427,6 @@ class Strings {
     heroHeadline: 'Flutter ile güvenilir, sürdürülebilir ve kullanıcı odaklı mobil uygulamalar geliştiriyorum.',
     heroParagraphs: [
       'Üretim ortamındaki uygulamalarda yeni özellik geliştirme, API entegrasyonu, performans iyileştirme ve mimari dönüşüm süreçlerinde çalışıyorum.',
-      'Sürdürülebilir yazılım geliştirmeyi; temiz kod, doğru mimari kararlar, test edilebilirlik ve ekip içinde anlaşılabilir teknik standartlar üzerine kuruyorum.',
     ],
     downloadCv: 'CV indir',
     getInTouch: 'İletişime geç',
@@ -447,7 +441,6 @@ class Strings {
     ],
     aboutParagraphs: [
       'Flutter ve Dart ekosisteminde, sürdürülebilir ve üretim ortamında kullanılabilecek mobil uygulamalar geliştirmeye odaklanan bir yazılım geliştiricisiyim.',
-      'Mobil uygulama geliştirme, REST API entegrasyonları, mevcut uygulamaların iyileştirilmesi ve yazılım mimarisinin geliştirilmesi konularında deneyime sahibim.',
       'Kod kalitesini, temiz mimariyi ve uzun vadede sürdürülebilir yazılım çözümleri üretmeyi önemsiyorum. Geliştirme sürecine yalnızca özellik geliştirme açısından değil, iş gereksinimlerini anlama ve teknik problemleri çözme açısından da yaklaşıyorum.',
       'Sağlık teknolojileri alanında mobil uygulamalar üzerinde çalışıyorum. Bu alanda güvenilirlik, kullanılabilirlik ve karmaşık backend sistemleriyle entegrasyon önemli bir yer tutuyor.',
     ],
@@ -486,10 +479,7 @@ class Strings {
         'Yazılım kalitesi.',
         'Unit test, widget test, hata ayıklama, kod kalitesi.',
       ),
-      Skill(
-        'Yapay zekâ destekli geliştirme.',
-        'Cursor, Codex ve Claude; yazılı mimari kurallar ve sözleşmelerle yönlendiriyorum.',
-      ),
+      Skill('Yapay zekâ destekli geliştirme.', 'Cursor, Codex ve Claude.'),
     ],
     projects: [
       ProjectGroup('Profesyonel', [
