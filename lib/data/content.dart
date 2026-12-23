@@ -235,9 +235,10 @@ class Strings {
       'Hacettepe University — MSc Software Engineering (in progress)',
     ],
     aboutParagraphs: [
-      'I didn’t like math until one teacher changed that. I went on to study it at Hacettepe University and fell for problem solving. At university I found software, which is problem solving you can ship.',
-      'Since 2022 I’ve been building mobile apps with Flutter. Along the way I volunteered as a mentor for women starting out in tech at UpSchool, and I kept learning: I’m doing a master’s in Software Engineering at Hacettepe University.',
-      'I like work that is clear before it is clever: written rules, small steps, code that the next person can read. These days that includes writing rules for AI before I let it write code.',
+      'I’ve been building iOS and Android apps with Flutter and Dart for about four years. Throughout my career I’ve focused not only on new features but on improving existing systems, reducing technical debt and building sustainable software architectures.',
+      'I use approaches such as Clean Architecture, MVVM and BLoC according to what each project needs, and I care about writing code that is readable, testable and easy to maintain.',
+      'I believe technical decisions should support not only today’s needs but also the future development of the app.',
+      'I’m currently continuing my graduate studies in Software Engineering, deepening what I know through academic work as well.',
     ],
     journey: [
       JourneyEntry(
@@ -437,9 +438,10 @@ class Strings {
       'Hacettepe Üniversitesi — Yazılım Mühendisliği Yüksek Lisans (devam ediyor)',
     ],
     aboutParagraphs: [
-      'Matematiği, bir öğretmen sevdirene kadar sevmezdim. Sonra Hacettepe Üniversitesi’nde matematik okudum ve problem çözmeye âşık oldum. Üniversitede yazılımı keşfettim: yazılım, çözümünü yayına alabildiğin problem çözmedir.',
-      '2022’den beri Flutter ile mobil uygulama geliştiriyorum. Bu sürede UpSchool’da teknolojiye yeni başlayan kadınlara gönüllü mentorluk yaptım, öğrenmeye de ara vermedim: Hacettepe Üniversitesi’nde Yazılım Mühendisliği yüksek lisansı yapıyorum.',
-      'Zekice olmadan önce anlaşılır olan işi severim: yazılı kurallar, küçük adımlar, bir sonraki kişinin rahatça okuyabileceği kod. Bugünlerde buna, yapay zekâya kod yazdırmadan önce ona kurallar yazmak da giriyor.',
+      'Yaklaşık dört yıldır Flutter ve Dart ile iOS ve Android uygulamaları geliştiriyorum. Kariyerim boyunca yalnızca yeni özellikler geliştirmeye değil, mevcut sistemleri iyileştirmeye, teknik borçları azaltmaya ve sürdürülebilir yazılım mimarileri oluşturmaya odaklandım.',
+      'Clean Architecture, MVVM ve BLoC gibi yaklaşımları projelerin ihtiyaçlarına göre kullanıyor; okunabilir, test edilebilir ve bakımı kolay kod yazmaya önem veriyorum.',
+      'Geliştirme sürecinde teknik kararların yalnızca bugünkü ihtiyacı değil, uygulamanın gelecekteki gelişimini de desteklemesi gerektiğine inanıyorum.',
+      'Şu anda Yazılım Mühendisliği alanındaki lisansüstü eğitimime devam ederek teknik bilgi birikimimi akademik çalışmalarla da derinleştiriyorum.',
     ],
     journey: [
       JourneyEntry(
