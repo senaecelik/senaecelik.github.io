@@ -94,6 +94,7 @@ abstract final class Links {
 
 abstract final class Content {
   static const siteName = 'Sena Çelik';
+  static const showCv = false;
   static const cvPath = 'assets/assets/cv/Sena_Celik_CV.pdf';
   static const photoPath = 'assets/images/photo.jpg';
   static const photoArrow = '↑';
@@ -140,8 +141,6 @@ class Strings {
     required this.getInTouch,
     required this.photoAlt,
     required this.photoNote,
-    required this.expertiseLabel,
-    required this.expertise,
     required this.educationLabel,
     required this.education,
     required this.aboutParagraphs,
@@ -182,8 +181,6 @@ class Strings {
   final String getInTouch;
   final String photoAlt;
   final String photoNote;
-  final String expertiseLabel;
-  final String expertise;
   final String educationLabel;
   final List<String> education;
   final List<String> aboutParagraphs;
@@ -199,7 +196,7 @@ class Strings {
   final String footer;
 
   static const en = Strings(
-    pageTitle: 'Sena Çelik · Flutter Developer | Mobile Software Engineer',
+    pageTitle: 'Sena Çelik | Flutter Developer',
     navAbout: 'About',
     navJourney: 'Experience',
     navWork: 'Projects',
@@ -219,22 +216,18 @@ class Strings {
     contactTitle: 'Contact',
     heroEyebrow: 'Flutter Developer | Mobile Software Engineer',
     heroHeadline: 'Building reliable, maintainable, and user-focused mobile applications with Flutter.',
-    heroParagraphs: [
-      'In production apps I work on new features, API integration, performance improvements and architectural change.',
-    ],
+    heroParagraphs: [],
     downloadCv: 'Download CV',
     getInTouch: 'Get in touch',
     photoAlt: 'Portrait of Sena Çelik',
     photoNote: '',
-    expertiseLabel: 'Expertise',
-    expertise: 'Flutter · Dart · Clean Architecture · MVVM · BLoC · Cubit · REST API · White-label Development',
     educationLabel: 'Education',
     education: [
       'Hacettepe University — BSc Mathematics',
       'Hacettepe University — MSc Software Engineering (in progress)',
     ],
     aboutParagraphs: [
-      'I’m a Flutter developer focused on building maintainable, scalable and production-ready mobile applications.',
+      'I’m a Flutter developer building mobile applications that run in production.',
       'I value clean code, maintainable architecture and practical engineering solutions. My approach goes beyond implementing features: I aim to understand business requirements, improve development workflows and deliver reliable applications.',
       'Currently, I work on mobile solutions in the healthcare domain, where reliability, usability and integration with complex backend systems are essential.',
     ],
@@ -336,50 +329,49 @@ class Strings {
       WritingItem(
         title: 'Yapay Zekâya Kod Değil, Kural Yazdım: 3 Mobil Uygulamada 716 Endpoint’lik API Geçişi',
         meta: 'Turkish, Medium',
-        description: 'How I used written rules to migrate apps with AI tools.',
+        description: '',
         linkLabel: 'Read',
         linkUrl: Links.articleApi,
       ),
       WritingItem(
         title: 'Flutter Flavor ile White-Label Deneyimim: Tek Kod Tabanından Çoklu Marka Yönetimi',
         meta: 'Turkish, Medium',
-        description:
-            'Managing several brands from one Flutter codebase with flavors.',
+        description: '',
         linkLabel: 'Read',
         linkUrl: Links.articleFlavor,
       ),
       WritingItem(
         title: 'Test Piramidi ve Flutter’da Test Yazmak: Unit Test, Widget Test, Integration Test',
         meta: 'Turkish, Medium',
-        description: 'Unit, widget and integration tests in Flutter, and the test pyramid.',
+        description: '',
         linkLabel: 'Read',
         linkUrl: Links.articleTests,
       ),
       WritingItem(
         title: 'Clean Architecture & Flutter',
         meta: 'Turkish, Medium',
-        description: 'Clean Architecture in Flutter projects.',
+        description: '',
         linkLabel: 'Read',
         linkUrl: Links.articleClean,
       ),
       WritingItem(
         title: 'Flutter Projeleri için Klasör Yapısı',
         meta: 'Turkish, Medium',
-        description: 'Folder structure in Flutter projects.',
+        description: '',
         linkLabel: 'Read',
         linkUrl: Links.articleFolders,
       ),
       WritingItem(
         title: 'Flutter State Management',
         meta: 'Turkish, Medium',
-        description: 'State management in Flutter.',
+        description: '',
         linkLabel: 'Read',
         linkUrl: Links.articleState,
       ),
       WritingItem(
         title: 'Feedback mi? Feedforward ile Geleceği Keşfet',
         meta: 'Turkish, Medium',
-        description: 'Looking ahead with feedforward instead of feedback.',
+        description: '',
         linkLabel: 'Read',
         linkUrl: Links.articleFeedforward,
       ),
@@ -405,7 +397,7 @@ class Strings {
   );
 
   static const tr = Strings(
-    pageTitle: 'Sena Çelik · Flutter Geliştirici | Mobil Yazılım Mühendisi',
+    pageTitle: 'Sena Çelik | Flutter Geliştirici',
     navAbout: 'Biraz benden',
     navJourney: 'Deneyim',
     navWork: 'Projeler',
@@ -425,22 +417,18 @@ class Strings {
     contactTitle: 'İletişim',
     heroEyebrow: 'Flutter Developer | Mobile Software Engineer',
     heroHeadline: 'Flutter ile güvenilir, sürdürülebilir ve kullanıcı odaklı mobil uygulamalar geliştiriyorum.',
-    heroParagraphs: [
-      'Üretim ortamındaki uygulamalarda yeni özellik geliştirme, API entegrasyonu, performans iyileştirme ve mimari dönüşüm süreçlerinde çalışıyorum.',
-    ],
+    heroParagraphs: [],
     downloadCv: 'CV indir',
     getInTouch: 'İletişime geç',
     photoAlt: 'Sena Çelik’in portre fotoğrafı',
     photoNote: '',
-    expertiseLabel: 'Uzmanlık alanları',
-    expertise: 'Flutter · Dart · Clean Architecture · MVVM · BLoC · Cubit · REST API · White-label Development',
     educationLabel: 'Eğitim',
     education: [
       'Hacettepe Üniversitesi — Matematik Lisans',
       'Hacettepe Üniversitesi — Yazılım Mühendisliği Yüksek Lisans (devam ediyor)',
     ],
     aboutParagraphs: [
-      'Flutter ve Dart ekosisteminde, sürdürülebilir ve üretim ortamında kullanılabilecek mobil uygulamalar geliştirmeye odaklanan bir yazılım geliştiricisiyim.',
+      'Flutter ve Dart ekosisteminde, üretim ortamında çalışan mobil uygulamalar geliştiren bir yazılım geliştiricisiyim.',
       'Kod kalitesini, temiz mimariyi ve uzun vadede sürdürülebilir yazılım çözümleri üretmeyi önemsiyorum. Geliştirme sürecine yalnızca özellik geliştirme açısından değil, iş gereksinimlerini anlama ve teknik problemleri çözme açısından da yaklaşıyorum.',
       'Sağlık teknolojileri alanında mobil uygulamalar üzerinde çalışıyorum. Bu alanda güvenilirlik, kullanılabilirlik ve karmaşık backend sistemleriyle entegrasyon önemli bir yer tutuyor.',
     ],
@@ -539,50 +527,49 @@ class Strings {
       WritingItem(
         title: 'Yapay Zekâya Kod Değil, Kural Yazdım: 3 Mobil Uygulamada 716 Endpoint’lik API Geçişi',
         meta: 'Türkçe, Medium',
-        description: 'Uygulamaları yapay zekâ araçlarıyla taşırken yazılı kuralları nasıl kullandığımı anlattım.',
+        description: '',
         linkLabel: 'Oku',
         linkUrl: Links.articleApi,
       ),
       WritingItem(
         title: 'Flutter Flavor ile White-Label Deneyimim: Tek Kod Tabanından Çoklu Marka Yönetimi',
         meta: 'Türkçe, Medium',
-        description: 'Flavor’larla birden çok markayı tek Flutter kod tabanından yönetmek.',
+        description: '',
         linkLabel: 'Oku',
         linkUrl: Links.articleFlavor,
       ),
       WritingItem(
         title: 'Test Piramidi ve Flutter’da Test Yazmak: Unit Test, Widget Test, Integration Test',
         meta: 'Türkçe, Medium',
-        description:
-            'Flutter’da unit, widget ve integration testler ve test piramidi.',
+        description: '',
         linkLabel: 'Oku',
         linkUrl: Links.articleTests,
       ),
       WritingItem(
         title: 'Clean Architecture & Flutter',
         meta: 'Türkçe, Medium',
-        description: 'Flutter projelerinde Clean Architecture.',
+        description: '',
         linkLabel: 'Oku',
         linkUrl: Links.articleClean,
       ),
       WritingItem(
         title: 'Flutter Projeleri için Klasör Yapısı',
         meta: 'Türkçe, Medium',
-        description: 'Flutter projelerinde klasör yapısı.',
+        description: '',
         linkLabel: 'Oku',
         linkUrl: Links.articleFolders,
       ),
       WritingItem(
         title: 'Flutter State Management',
         meta: 'Türkçe, Medium',
-        description: 'Flutter’da state management.',
+        description: '',
         linkLabel: 'Oku',
         linkUrl: Links.articleState,
       ),
       WritingItem(
         title: 'Feedback mi? Feedforward ile Geleceği Keşfet',
         meta: 'Türkçe, Medium',
-        description: 'Feedback yerine feedforward ile geleceğe bakmak.',
+        description: '',
         linkLabel: 'Oku',
         linkUrl: Links.articleFeedforward,
       ),
