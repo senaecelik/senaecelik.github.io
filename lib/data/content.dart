@@ -341,7 +341,7 @@ class Strings {
 
   static const tr = Strings(
     pageTitle: 'Sena Çelik · Flutter Geliştirici',
-    navAbout: 'Hakkımda',
+    navAbout: 'Biraz benden',
     navJourney: 'Yolculuk',
     navWork: 'İşler',
     navWriting: 'Yazılar',
@@ -352,7 +352,7 @@ class Strings {
     otherLanguage: 'English',
     switchToDark: 'Koyu',
     switchToLight: 'Açık',
-    aboutTitle: 'Hakkımda',
+    aboutTitle: 'Biraz benden',
     journeyTitle: 'Yolculuk',
     whatIDoTitle: 'Neler yapıyorum',
     workTitle: 'İşler',
