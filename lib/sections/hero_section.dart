@@ -124,10 +124,6 @@ class HeroSection extends StatelessWidget {
       children: [
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
-          child: infoBlock(t.expertiseLabel, [t.expertise]),
-        ),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
           child: infoBlock(t.educationLabel, t.education),
         ),
       ],
