@@ -235,10 +235,10 @@ class Strings {
       'Hacettepe University — MSc Software Engineering (in progress)',
     ],
     aboutParagraphs: [
-      'I’ve been building iOS and Android apps with Flutter and Dart for about four years. Throughout my career I’ve focused not only on new features but on improving existing systems, reducing technical debt and building sustainable software architectures.',
-      'I use approaches such as Clean Architecture, MVVM and BLoC according to what each project needs, and I care about writing code that is readable, testable and easy to maintain.',
-      'I believe technical decisions should support not only today’s needs but also the future development of the app.',
-      'I’m currently continuing my graduate studies in Software Engineering, deepening what I know through academic work as well.',
+      'I’m a Flutter developer focused on building maintainable, scalable and production-ready mobile applications.',
+      'I have hands-on experience developing mobile solutions, integrating RESTful APIs, improving existing applications and contributing to the evolution of mobile software architectures.',
+      'I value clean code, maintainable architecture and practical engineering solutions. My approach goes beyond implementing features: I aim to understand business requirements, improve development workflows and deliver reliable applications.',
+      'Currently, I work on mobile solutions in the healthcare domain, where reliability, usability and integration with complex backend systems are essential.',
     ],
     journey: [
       JourneyEntry(
@@ -258,17 +258,25 @@ class Strings {
         'Flutter, Dart, Kotlin, Swift, Android SDK.',
       ),
       Skill(
-        'Architecture and state management.',
-        'Clean Architecture, MVVM, DDD, BLoC, Cubit, Provider, GetX.',
+        'Architecture and engineering.',
+        'Clean Architecture, MVVM, DDD, SOLID, design patterns, maintainable code.',
+      ),
+      Skill('State management.', 'BLoC, Cubit, Provider, GetX.'),
+      Skill(
+        'Networking and data.',
+        'REST API, Dio, SignalR, JSON serialization, Hive, SQLite, local storage and caching.',
       ),
       Skill(
-        'API and backend.',
-        'RESTful API, Dio, SignalR, Firebase Firestore, Authentication and Cloud Messaging.',
+        'Backend and services.',
+        'Firebase (Firestore, Authentication, Cloud Messaging), push notifications.',
       ),
-      Skill('Data.', 'Hive, SQLite, local storage and caching.'),
       Skill(
-        'Tools and platforms.',
-        'Git, FVM, App Store and Google Play publishing, Figma, Sentry.',
+        'Development tools.',
+        'Git, Azure DevOps, CI/CD, FVM, Figma, Sentry, App Store and Google Play publishing.',
+      ),
+      Skill(
+        'Software quality.',
+        'Unit testing, widget testing, debugging, code quality.',
       ),
       Skill(
         'AI-assisted development.',
@@ -438,10 +446,10 @@ class Strings {
       'Hacettepe Üniversitesi — Yazılım Mühendisliği Yüksek Lisans (devam ediyor)',
     ],
     aboutParagraphs: [
-      'Yaklaşık dört yıldır Flutter ve Dart ile iOS ve Android uygulamaları geliştiriyorum. Kariyerim boyunca yalnızca yeni özellikler geliştirmeye değil, mevcut sistemleri iyileştirmeye, teknik borçları azaltmaya ve sürdürülebilir yazılım mimarileri oluşturmaya odaklandım.',
-      'Clean Architecture, MVVM ve BLoC gibi yaklaşımları projelerin ihtiyaçlarına göre kullanıyor; okunabilir, test edilebilir ve bakımı kolay kod yazmaya önem veriyorum.',
-      'Geliştirme sürecinde teknik kararların yalnızca bugünkü ihtiyacı değil, uygulamanın gelecekteki gelişimini de desteklemesi gerektiğine inanıyorum.',
-      'Şu anda Yazılım Mühendisliği alanındaki lisansüstü eğitimime devam ederek teknik bilgi birikimimi akademik çalışmalarla da derinleştiriyorum.',
+      'Flutter ve Dart ekosisteminde, sürdürülebilir ve üretim ortamında kullanılabilecek mobil uygulamalar geliştirmeye odaklanan bir yazılım geliştiricisiyim.',
+      'Mobil uygulama geliştirme, REST API entegrasyonları, mevcut uygulamaların iyileştirilmesi ve yazılım mimarisinin geliştirilmesi konularında deneyime sahibim.',
+      'Kod kalitesini, temiz mimariyi ve uzun vadede sürdürülebilir yazılım çözümleri üretmeyi önemsiyorum. Geliştirme sürecine yalnızca özellik geliştirme açısından değil, iş gereksinimlerini anlama ve teknik problemleri çözme açısından da yaklaşıyorum.',
+      'Sağlık teknolojileri alanında mobil uygulamalar üzerinde çalışıyorum. Bu alanda güvenilirlik, kullanılabilirlik ve karmaşık backend sistemleriyle entegrasyon önemli bir yer tutuyor.',
     ],
     journey: [
       JourneyEntry(
@@ -458,17 +466,25 @@ class Strings {
     skills: [
       Skill('Mobil geliştirme.', 'Flutter, Dart, Kotlin, Swift, Android SDK.'),
       Skill(
-        'Mimari ve state management.',
-        'Clean Architecture, MVVM, DDD, BLoC, Cubit, Provider, GetX.',
+        'Mimari ve mühendislik.',
+        'Clean Architecture, MVVM, DDD, SOLID, tasarım kalıpları, sürdürülebilir kod.',
+      ),
+      Skill('State management.', 'BLoC, Cubit, Provider, GetX.'),
+      Skill(
+        'Ağ ve veri.',
+        'REST API, Dio, SignalR, JSON serileştirme, Hive, SQLite, lokal veri saklama ve caching.',
       ),
       Skill(
-        'API ve backend entegrasyonu.',
-        'RESTful API, Dio, SignalR, Firebase Firestore, Authentication ve Cloud Messaging.',
+        'Backend ve servisler.',
+        'Firebase (Firestore, Authentication, Cloud Messaging), push bildirimleri.',
       ),
-      Skill('Veri yönetimi.', 'Hive, SQLite, lokal veri saklama ve caching.'),
       Skill(
-        'Araçlar ve platformlar.',
-        'Git, FVM, App Store ve Google Play yayını, Figma, Sentry.',
+        'Geliştirme araçları.',
+        'Git, Azure DevOps, CI/CD, FVM, Figma, Sentry, App Store ve Google Play yayını.',
+      ),
+      Skill(
+        'Yazılım kalitesi.',
+        'Unit test, widget test, hata ayıklama, kod kalitesi.',
       ),
       Skill(
         'Yapay zekâ destekli geliştirme.',
