@@ -52,6 +52,25 @@ class HeroSection extends StatelessWidget {
             AppButton(label: t.getInTouch, onDark: true, onTap: onContact),
           ],
         ),
+        const SizedBox(height: AppSpacing.md),
+        Wrap(
+          spacing: AppSpacing.md,
+          children: [
+            for (final l in Content.contactLinks)
+              LinkText(
+                text: l.label,
+                onDark: true,
+                onTap: () => openUrl(l.url),
+                style: AppText.body(color: AppColors.white, bold: true),
+              ),
+            LinkText(
+              text: Content.email,
+              onDark: true,
+              onTap: () => openUrl('mailto:${Content.email}', sameTab: true),
+              style: AppText.body(color: AppColors.white, bold: true),
+            ),
+          ],
+        ),
       ],
     );
 

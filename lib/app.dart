@@ -24,6 +24,18 @@ class _PortfolioAppState extends State<PortfolioApp> {
   final _settings = AppSettings();
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _settings.reapplyDocument();
+      Future<void>.delayed(
+        const Duration(milliseconds: 500),
+        _settings.reapplyDocument,
+      );
+    });
+  }
+
+  @override
   void dispose() {
     _settings.dispose();
     super.dispose();

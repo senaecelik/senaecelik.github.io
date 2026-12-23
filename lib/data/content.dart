@@ -124,7 +124,7 @@ class Strings {
     required this.navResume,
     required this.menuOpen,
     required this.menuClose,
-    required this.otherLanguage,
+    required this.metaDescription,
     required this.switchToDark,
     required this.switchToLight,
     required this.aboutTitle,
@@ -166,7 +166,7 @@ class Strings {
   final String navResume;
   final String menuOpen;
   final String menuClose;
-  final String otherLanguage;
+  final String metaDescription;
   final String switchToDark;
   final String switchToLight;
   final String aboutTitle;
@@ -199,7 +199,7 @@ class Strings {
   final String footer;
 
   static const en = Strings(
-    pageTitle: 'Sena Çelik · Flutter Developer',
+    pageTitle: 'Sena Çelik · Flutter Developer | Mobile Software Engineer',
     navAbout: 'About',
     navJourney: 'Experience',
     navWork: 'Projects',
@@ -208,7 +208,7 @@ class Strings {
     navResume: 'Resume',
     menuOpen: 'Menu',
     menuClose: 'Close',
-    otherLanguage: 'Türkçe',
+    metaDescription: 'Flutter developer building reliable, maintainable and user-focused mobile apps for iOS and Android, including healthcare apps. Clean Architecture, MVVM and BLoC.',
     switchToDark: 'Dark',
     switchToLight: 'Light',
     aboutTitle: 'About',
@@ -217,8 +217,8 @@ class Strings {
     workTitle: 'Projects',
     writingTitle: 'Writing and community',
     contactTitle: 'Contact',
-    heroEyebrow: 'Flutter Developer · Mobile Software Engineer',
-    heroHeadline: 'I build mobile apps with Flutter for iOS and Android, for the everyday needs of real users.',
+    heroEyebrow: 'Flutter Developer | Mobile Software Engineer',
+    heroHeadline: 'Building reliable, maintainable, and user-focused mobile applications with Flutter.',
     heroParagraphs: [
       'In production apps I work on new features, API integration, performance improvements and architectural change.',
       'I build sustainable software on clean code, sound architectural decisions, testability and technical standards the whole team can understand.',
@@ -402,7 +402,7 @@ class Strings {
   );
 
   static const tr = Strings(
-    pageTitle: 'Sena Çelik · Flutter Geliştirici',
+    pageTitle: 'Sena Çelik · Flutter Geliştirici | Mobil Yazılım Mühendisi',
     navAbout: 'Biraz benden',
     navJourney: 'Deneyim',
     navWork: 'Projeler',
@@ -411,7 +411,7 @@ class Strings {
     navResume: 'Özgeçmiş',
     menuOpen: 'Menü',
     menuClose: 'Kapat',
-    otherLanguage: 'English',
+    metaDescription: 'iOS ve Android için güvenilir, sürdürülebilir ve kullanıcı odaklı mobil uygulamalar geliştiren Flutter geliştirici ve mobil yazılım mühendisi. Clean Architecture, MVVM ve BLoC.',
     switchToDark: 'Koyu',
     switchToLight: 'Açık',
     aboutTitle: 'Biraz benden',
@@ -420,8 +420,8 @@ class Strings {
     workTitle: 'Projeler',
     writingTitle: 'Yazılar ve topluluk',
     contactTitle: 'İletişim',
-    heroEyebrow: 'Flutter Developer · Mobile Software Engineer',
-    heroHeadline: 'Flutter ile iOS ve Android platformlarında, gerçek kullanıcıların günlük ihtiyaçlarına yönelik mobil uygulamalar geliştiriyorum.',
+    heroEyebrow: 'Flutter Developer | Mobile Software Engineer',
+    heroHeadline: 'Flutter ile güvenilir, sürdürülebilir ve kullanıcı odaklı mobil uygulamalar geliştiriyorum.',
     heroParagraphs: [
       'Üretim ortamındaki uygulamalarda yeni özellik geliştirme, API entegrasyonu, performans iyileştirme ve mimari dönüşüm süreçlerinde çalışıyorum.',
       'Sürdürülebilir yazılım geliştirmeyi; temiz kod, doğru mimari kararlar, test edilebilirlik ve ekip içinde anlaşılabilir teknik standartlar üzerine kuruyorum.',
