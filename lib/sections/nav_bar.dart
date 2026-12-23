@@ -43,10 +43,23 @@ class _NavBarState extends State<NavBar> {
       (t.navContact, NavTarget.contact),
     ];
     final small = AppText.body().copyWith(fontSize: 15);
-    final langToggle = LinkText(
-      text: t.otherLanguage,
-      onTap: settings.toggleLang,
-      style: small,
+    Widget langOption(Lang lang, String label) => LinkText(
+      text: label,
+      onTap: () => settings.setLang(lang),
+      style: small.copyWith(
+        fontWeight: settings.lang == lang ? FontWeight.w600 : FontWeight.w400,
+        fontVariations: [
+          FontVariation('wght', settings.lang == lang ? 600 : 400),
+        ],
+      ),
+    );
+    final langToggle = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        langOption(Lang.tr, 'TR'),
+        Text('/', style: small.copyWith(color: p.muted)),
+        langOption(Lang.en, 'EN'),
+      ],
     );
     final themeToggle = LinkText(
       text: settings.dark ? t.switchToLight : t.switchToDark,
