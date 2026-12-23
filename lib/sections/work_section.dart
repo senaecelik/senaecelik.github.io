@@ -46,18 +46,22 @@ class _WorkRow extends StatelessWidget {
     final wide = isDesktop(context);
 
     final meta = Text(
-      '${item.year} · ${item.kind}',
+      [item.year, item.kind].where((e) => e.isNotEmpty).join(' · '),
       style: AppText.mono(color: context.palette.muted, size: 14),
     );
     final main = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(item.title, style: AppText.heading().copyWith(fontSize: 22)),
-        const SizedBox(height: AppSpacing.xs),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppSpacing.maxTextWidth),
-          child: Text(item.description, style: AppText.body()),
-        ),
+        if (item.description.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.xs),
+          ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: AppSpacing.maxTextWidth,
+            ),
+            child: Text(item.description, style: AppText.body()),
+          ),
+        ],
       ],
     );
     final side = Column(
@@ -67,12 +71,14 @@ class _WorkRow extends StatelessWidget {
           item.tech,
           style: AppText.mono(color: context.palette.muted, size: 14),
         ),
-        const SizedBox(height: AppSpacing.xs),
-        LinkText(
-          text: '→ ${item.linkLabel}',
-          onTap: () => openUrl(item.linkUrl),
-          style: AppText.body(bold: true),
-        ),
+        if (!item.linkUrl.startsWith('[')) ...[
+          const SizedBox(height: AppSpacing.xs),
+          LinkText(
+            text: '→ ${item.linkLabel}',
+            onTap: () => openUrl(item.linkUrl),
+            style: AppText.body(bold: true),
+          ),
+        ],
       ],
     );
 

@@ -71,9 +71,14 @@ class HeroSection extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(Content.photoArrow, style: AppText.body(color: AppColors.accent)),
-        Text(t.photoNote, style: AppText.hand()),
+        if (t.photoNote.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            Content.photoArrow,
+            style: AppText.body(color: AppColors.accent),
+          ),
+          Text(t.photoNote, style: AppText.hand()),
+        ],
       ],
     );
 

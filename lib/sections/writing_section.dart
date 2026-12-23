@@ -34,15 +34,17 @@ class WritingSection extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(w.description, style: AppText.body()),
-                LinkText(
-                  text: '→ ${w.linkLabel}',
-                  onTap: () => openUrl(w.linkUrl),
-                  style: AppText.body(bold: true),
-                ),
+                if (!w.linkUrl.startsWith('['))
+                  LinkText(
+                    text: '→ ${w.linkLabel}',
+                    onTap: () => openUrl(w.linkUrl),
+                    style: AppText.body(bold: true),
+                  ),
               ],
             ),
           ),
-        Text(t.writingNext, style: AppText.body(color: p.muted)),
+        if (t.writingNext.isNotEmpty)
+          Text(t.writingNext, style: AppText.body(color: p.muted)),
       ],
     );
 

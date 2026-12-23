@@ -85,8 +85,6 @@ abstract final class Content {
   ];
 }
 
-const _y = '[yıl]';
-
 class Strings {
   const Strings({
     required this.pageTitle,
@@ -192,7 +190,7 @@ class Strings {
     downloadCv: 'Download CV',
     getInTouch: 'Get in touch',
     photoAlt: 'Portrait of Sena Çelik',
-    photoNote: '[kısa notun, örn. hi, that’s me]',
+    photoNote: '',
     stats: [
       Stat('Since 2022', 'building with Flutter'),
       Stat('200,000+ downloads', 'healthcare apps I worked on'),
@@ -268,7 +266,7 @@ class Strings {
     ],
     work: [
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'Work',
         title: 'API migration, rules first',
         description: 'Moved healthcare apps from an old API to a new one by writing architecture rules and contracts before letting AI write code.',
@@ -280,8 +278,7 @@ class Strings {
         year: '2026',
         kind: 'Master’s team project',
         title: 'RoadScan',
-        description:
-            'Road damage detection from images. [Senin katkın, tek cümle].',
+        description: 'Road damage detection from images.',
         tech: 'Python, YOLOv8s',
         linkLabel: 'GitHub',
         linkUrl: Links.github,
@@ -296,7 +293,7 @@ class Strings {
         linkUrl: Links.github,
       ),
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'Personal',
         title: 'Movie app',
         description: 'Browse and search films from TMDB.',
@@ -305,10 +302,10 @@ class Strings {
         linkUrl: Links.github,
       ),
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'Flutter bootcamp',
         title: 'Why Not 143',
-        description: '[Tek satır açıklama].',
+        description: '',
         tech: 'Flutter',
         linkLabel: 'GitHub',
         linkUrl: Links.github,
@@ -332,11 +329,11 @@ class Strings {
         linkUrl: Links.flavorArticle,
       ),
     ],
-    writingNext: '[Sonraki yazılar buraya eklenir]',
+    writingNext: '',
     communityHeading: 'Community',
     community: ['Volunteer mentor at UpSchool, for women entering tech.'],
     contactHeadline: 'Hiring for a Flutter role? I’d like to hear about it.',
-    footer: '© 2027 Sena Çelik · Built with Flutter',
+    footer: 'Sena Çelik · Built with Flutter',
   );
 
   static const tr = Strings(
@@ -364,7 +361,7 @@ class Strings {
     downloadCv: 'CV indir',
     getInTouch: 'İletişime geç',
     photoAlt: 'Sena Çelik’in portre fotoğrafı',
-    photoNote: '[kısa notun, örn. merhaba, bu benim]',
+    photoNote: '',
     stats: [
       Stat('2022’den beri', 'Flutter ile geliştirme'),
       Stat(
@@ -446,7 +443,7 @@ class Strings {
     ],
     work: [
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'İş',
         title: 'API geçişi, önce kurallar',
         description: 'Sağlık uygulamalarını eski API’den yenisine taşıdım. Yapay zekâya kod yazdırmadan önce mimari kurallar ve sözleşmeler yazdım.',
@@ -458,8 +455,7 @@ class Strings {
         year: '2026',
         kind: 'Yüksek lisans ekip projesi',
         title: 'RoadScan',
-        description:
-            'Görüntülerden yol hasarı tespiti. [Senin katkın, tek cümle].',
+        description: 'Görüntülerden yol hasarı tespiti.',
         tech: 'Python, YOLOv8s',
         linkLabel: 'GitHub',
         linkUrl: Links.github,
@@ -474,7 +470,7 @@ class Strings {
         linkUrl: Links.github,
       ),
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'Kişisel',
         title: 'Film uygulaması',
         description: 'TMDB üzerinden film listeleme ve arama.',
@@ -483,10 +479,10 @@ class Strings {
         linkUrl: Links.github,
       ),
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'Flutter bootcamp',
         title: 'Why Not 143',
-        description: '[Tek satır açıklama].',
+        description: '',
         tech: 'Flutter',
         linkLabel: 'GitHub',
         linkUrl: Links.github,
@@ -509,12 +505,12 @@ class Strings {
         linkUrl: Links.flavorArticle,
       ),
     ],
-    writingNext: '[Sonraki yazılar buraya eklenir]',
+    writingNext: '',
     communityHeading: 'Topluluk',
     community: [
       'UpSchool’da teknolojiye yeni başlayan kadınlara gönüllü mentorluk.',
     ],
     contactHeadline: 'Flutter geliştirici arıyorsanız, sizi dinlemek isterim.',
-    footer: '© 2027 Sena Çelik · Flutter ile yapıldı',
+    footer: 'Sena Çelik · Flutter ile yapıldı',
   );
 }
