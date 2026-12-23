@@ -45,6 +45,13 @@ class WritingItem {
   final String linkUrl;
 }
 
+class CommunityItem {
+  const CommunityItem(this.text, this.linkLabel, this.linkUrl);
+  final String text;
+  final String linkLabel;
+  final String linkUrl;
+}
+
 class Stat {
   const Stat(this.value, this.label);
   final String value;
@@ -61,7 +68,28 @@ abstract final class Links {
   static const linkedin = 'https://www.linkedin.com/in/senaecelik';
   static const github = 'https://github.com/senaecelik';
   static const medium = 'https://medium.com/@senaecelik';
-  static const flavorArticle = '[yazının bağlantısı]';
+  static const articleApi =
+      'https://medium.com/@senaecelik/yapay-zek%C3%A2ya-kod-de%C4%9Fil-kural-yazd%C4%B1m-3-mobil-uygulamada-716-endpointlik-api-ge%C3%A7i%C5%9Fi-da01f9d5b28d';
+  static const articleFlavor =
+      'https://medium.com/@senaecelik/flutter-flavor-ile-white-label-deneyimim-tek-kod-taban%C4%B1ndan-%C3%A7oklu-marka-y%C3%B6netimi-7d1908211826';
+  static const articleTests =
+      'https://medium.com/@senaecelik/test-piramidi-ve-flutterda-test-yazmak-unit-test-widget-test-integration-test-c91e538beb58';
+  static const articleFeedforward =
+      'https://medium.com/@senaecelik/feedback-mi-feedforward-ile-gelece%C4%9Fi-ke%C5%9Ffet-36a57710db56';
+  static const articleFolders =
+      'https://medium.com/@senaecelik/flutter-projeleri-i%C3%A7in-klas%C3%B6r-yap%C4%B1s%C4%B1-bf60b92253a3';
+  static const articleYga =
+      'https://medium.com/@senaecelik/yga-zirvesi-2024-con-science-d0dc2d416f16';
+  static const articleClean =
+      'https://medium.com/@senaecelik/clean-architecture-flutter-3f87115578fe';
+  static const articleState =
+      'https://medium.com/@senaecelik/flutter-state-management-d9aabe15dcca';
+  static const storyUpSchool =
+      'https://medium.com/@senaecelik/up-school-ser%C3%BCveni-41f6388d285f';
+  static const storyAcademy =
+      'https://medium.com/oyun-ve-uygulama-akademisi/oyun-ve-uygulama-akademisi-ser%C3%BCveni-8a7637df1b2a';
+  static const guideGit =
+      'https://medium.com/oyun-ve-uygulama-akademisi/versiyon-kontrolleri-git-github-kullan%C4%B1m%C4%B1-98ea82271199';
 }
 
 abstract final class Content {
@@ -84,8 +112,6 @@ abstract final class Content {
     ContactLink('Medium', Links.medium),
   ];
 }
-
-const _y = '[yıl]';
 
 class Strings {
   const Strings({
@@ -162,7 +188,7 @@ class Strings {
   final List<WritingItem> writing;
   final String writingNext;
   final String communityHeading;
-  final List<String> community;
+  final List<CommunityItem> community;
   final String contactHeadline;
   final String footer;
 
@@ -192,7 +218,7 @@ class Strings {
     downloadCv: 'Download CV',
     getInTouch: 'Get in touch',
     photoAlt: 'Portrait of Sena Çelik',
-    photoNote: '[kısa notun, örn. hi, that’s me]',
+    photoNote: '',
     stats: [
       Stat('Since 2022', 'building with Flutter'),
       Stat('200,000+ downloads', 'healthcare apps I worked on'),
@@ -268,20 +294,19 @@ class Strings {
     ],
     work: [
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'Work',
         title: 'API migration, rules first',
         description: 'Moved healthcare apps from an old API to a new one by writing architecture rules and contracts before letting AI write code.',
         tech: 'Flutter, Cursor, Codex, Claude',
         linkLabel: 'Read the article',
-        linkUrl: Links.medium,
+        linkUrl: Links.articleApi,
       ),
       WorkItem(
         year: '2026',
         kind: 'Master’s team project',
         title: 'RoadScan',
-        description:
-            'Road damage detection from images. [Senin katkın, tek cümle].',
+        description: 'Road damage detection from images.',
         tech: 'Python, YOLOv8s',
         linkLabel: 'GitHub',
         linkUrl: Links.github,
@@ -296,7 +321,7 @@ class Strings {
         linkUrl: Links.github,
       ),
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'Personal',
         title: 'Movie app',
         description: 'Browse and search films from TMDB.',
@@ -305,10 +330,10 @@ class Strings {
         linkUrl: Links.github,
       ),
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'Flutter bootcamp',
         title: 'Why Not 143',
-        description: '[Tek satır açıklama].',
+        description: '',
         tech: 'Flutter',
         linkLabel: 'GitHub',
         linkUrl: Links.github,
@@ -317,31 +342,79 @@ class Strings {
     writingHeading: 'Writing',
     writing: [
       WritingItem(
-        title: 'Yapay Zekâya Kod Değil, Kural Yazdım',
+        title: 'Yapay Zekâya Kod Değil, Kural Yazdım: 3 Mobil Uygulamada 716 Endpoint’lik API Geçişi',
         meta: 'Turkish, Medium',
         description: 'How I used written rules to migrate apps with AI tools.',
         linkLabel: 'Read',
-        linkUrl: Links.medium,
+        linkUrl: Links.articleApi,
       ),
       WritingItem(
         title: 'Flutter Flavor ile White-Label Deneyimim: Tek Kod Tabanından Çoklu Marka Yönetimi',
-        meta: 'Turkish',
+        meta: 'Turkish, Medium',
         description:
             'Managing several brands from one Flutter codebase with flavors.',
         linkLabel: 'Read',
-        linkUrl: Links.flavorArticle,
+        linkUrl: Links.articleFlavor,
+      ),
+      WritingItem(
+        title: 'Test Piramidi ve Flutter’da Test Yazmak: Unit Test, Widget Test, Integration Test',
+        meta: 'Turkish, Medium',
+        description: '',
+        linkLabel: 'Read',
+        linkUrl: Links.articleTests,
+      ),
+      WritingItem(
+        title: 'Clean Architecture & Flutter',
+        meta: 'Turkish, Medium',
+        description: '',
+        linkLabel: 'Read',
+        linkUrl: Links.articleClean,
+      ),
+      WritingItem(
+        title: 'Flutter Projeleri için Klasör Yapısı',
+        meta: 'Turkish, Medium',
+        description: '',
+        linkLabel: 'Read',
+        linkUrl: Links.articleFolders,
+      ),
+      WritingItem(
+        title: 'Flutter State Management',
+        meta: 'Turkish, Medium',
+        description: '',
+        linkLabel: 'Read',
+        linkUrl: Links.articleState,
+      ),
+      WritingItem(
+        title: 'Feedback mi? Feedforward ile Geleceği Keşfet',
+        meta: 'Turkish, Medium',
+        description: '',
+        linkLabel: 'Read',
+        linkUrl: Links.articleFeedforward,
       ),
     ],
-    writingNext: '[Sonraki yazılar buraya eklenir]',
+    writingNext: '',
     communityHeading: 'Community',
-    community: ['Volunteer mentor at UpSchool, for women entering tech.'],
+    community: [
+      CommunityItem(
+        'Volunteer mentor at UpSchool, for women entering tech.',
+        'My UpSchool story',
+        Links.storyUpSchool,
+      ),
+      CommunityItem('YGA Summit 2024.', 'My notes', Links.articleYga),
+      CommunityItem(
+        'Google Game and App Academy graduate.',
+        'My academy story',
+        Links.storyAcademy,
+      ),
+      CommunityItem('A guide to Git and GitHub.', 'Read', Links.guideGit),
+    ],
     contactHeadline: 'Hiring for a Flutter role? I’d like to hear about it.',
-    footer: '© 2027 Sena Çelik · Built with Flutter',
+    footer: 'Sena Çelik · Built with Flutter',
   );
 
   static const tr = Strings(
     pageTitle: 'Sena Çelik · Flutter Geliştirici',
-    navAbout: 'Hakkımda',
+    navAbout: 'Biraz benden',
     navJourney: 'Yolculuk',
     navWork: 'İşler',
     navWriting: 'Yazılar',
@@ -352,7 +425,7 @@ class Strings {
     otherLanguage: 'English',
     switchToDark: 'Koyu',
     switchToLight: 'Açık',
-    aboutTitle: 'Hakkımda',
+    aboutTitle: 'Biraz benden',
     journeyTitle: 'Yolculuk',
     whatIDoTitle: 'Neler yapıyorum',
     workTitle: 'İşler',
@@ -364,7 +437,7 @@ class Strings {
     downloadCv: 'CV indir',
     getInTouch: 'İletişime geç',
     photoAlt: 'Sena Çelik’in portre fotoğrafı',
-    photoNote: '[kısa notun, örn. merhaba, bu benim]',
+    photoNote: '',
     stats: [
       Stat('2022’den beri', 'Flutter ile geliştirme'),
       Stat(
@@ -446,20 +519,19 @@ class Strings {
     ],
     work: [
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'İş',
         title: 'API geçişi, önce kurallar',
         description: 'Sağlık uygulamalarını eski API’den yenisine taşıdım. Yapay zekâya kod yazdırmadan önce mimari kurallar ve sözleşmeler yazdım.',
         tech: 'Flutter, Cursor, Codex, Claude',
         linkLabel: 'Yazıyı oku',
-        linkUrl: Links.medium,
+        linkUrl: Links.articleApi,
       ),
       WorkItem(
         year: '2026',
         kind: 'Yüksek lisans ekip projesi',
         title: 'RoadScan',
-        description:
-            'Görüntülerden yol hasarı tespiti. [Senin katkın, tek cümle].',
+        description: 'Görüntülerden yol hasarı tespiti.',
         tech: 'Python, YOLOv8s',
         linkLabel: 'GitHub',
         linkUrl: Links.github,
@@ -474,7 +546,7 @@ class Strings {
         linkUrl: Links.github,
       ),
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'Kişisel',
         title: 'Film uygulaması',
         description: 'TMDB üzerinden film listeleme ve arama.',
@@ -483,10 +555,10 @@ class Strings {
         linkUrl: Links.github,
       ),
       WorkItem(
-        year: _y,
+        year: '',
         kind: 'Flutter bootcamp',
         title: 'Why Not 143',
-        description: '[Tek satır açıklama].',
+        description: '',
         tech: 'Flutter',
         linkLabel: 'GitHub',
         linkUrl: Links.github,
@@ -495,26 +567,76 @@ class Strings {
     writingHeading: 'Yazılar',
     writing: [
       WritingItem(
-        title: 'Yapay Zekâya Kod Değil, Kural Yazdım',
+        title: 'Yapay Zekâya Kod Değil, Kural Yazdım: 3 Mobil Uygulamada 716 Endpoint’lik API Geçişi',
         meta: 'Türkçe, Medium',
         description: 'Uygulamaları yapay zekâ araçlarıyla taşırken yazılı kuralları nasıl kullandığımı anlattım.',
         linkLabel: 'Oku',
-        linkUrl: Links.medium,
+        linkUrl: Links.articleApi,
       ),
       WritingItem(
         title: 'Flutter Flavor ile White-Label Deneyimim: Tek Kod Tabanından Çoklu Marka Yönetimi',
-        meta: 'Türkçe',
+        meta: 'Türkçe, Medium',
         description: 'Flavor’larla birden çok markayı tek Flutter kod tabanından yönetmek.',
         linkLabel: 'Oku',
-        linkUrl: Links.flavorArticle,
+        linkUrl: Links.articleFlavor,
+      ),
+      WritingItem(
+        title: 'Test Piramidi ve Flutter’da Test Yazmak: Unit Test, Widget Test, Integration Test',
+        meta: 'Türkçe, Medium',
+        description: '',
+        linkLabel: 'Oku',
+        linkUrl: Links.articleTests,
+      ),
+      WritingItem(
+        title: 'Clean Architecture & Flutter',
+        meta: 'Türkçe, Medium',
+        description: '',
+        linkLabel: 'Oku',
+        linkUrl: Links.articleClean,
+      ),
+      WritingItem(
+        title: 'Flutter Projeleri için Klasör Yapısı',
+        meta: 'Türkçe, Medium',
+        description: '',
+        linkLabel: 'Oku',
+        linkUrl: Links.articleFolders,
+      ),
+      WritingItem(
+        title: 'Flutter State Management',
+        meta: 'Türkçe, Medium',
+        description: '',
+        linkLabel: 'Oku',
+        linkUrl: Links.articleState,
+      ),
+      WritingItem(
+        title: 'Feedback mi? Feedforward ile Geleceği Keşfet',
+        meta: 'Türkçe, Medium',
+        description: '',
+        linkLabel: 'Oku',
+        linkUrl: Links.articleFeedforward,
       ),
     ],
-    writingNext: '[Sonraki yazılar buraya eklenir]',
+    writingNext: '',
     communityHeading: 'Topluluk',
     community: [
-      'UpSchool’da teknolojiye yeni başlayan kadınlara gönüllü mentorluk.',
+      CommunityItem(
+        'UpSchool’da teknolojiye yeni başlayan kadınlara gönüllü mentorluk.',
+        'UpSchool serüvenim',
+        Links.storyUpSchool,
+      ),
+      CommunityItem('YGA Zirvesi 2024.', 'Notlarım', Links.articleYga),
+      CommunityItem(
+        'Google Oyun ve Uygulama Akademisi mezunu.',
+        'Akademi serüvenim',
+        Links.storyAcademy,
+      ),
+      CommunityItem(
+        'Git ve GitHub kullanımı üzerine bir rehber.',
+        'Oku',
+        Links.guideGit,
+      ),
     ],
     contactHeadline: 'Flutter geliştirici arıyorsanız, sizi dinlemek isterim.',
-    footer: '© 2027 Sena Çelik · Flutter ile yapıldı',
+    footer: 'Sena Çelik · Flutter ile yapıldı',
   );
 }

@@ -33,16 +33,19 @@ class WritingSection extends StatelessWidget {
                   style: AppText.mono(color: context.palette.muted, size: 14),
                 ),
                 const SizedBox(height: 4),
-                Text(w.description, style: AppText.body()),
-                LinkText(
-                  text: '→ ${w.linkLabel}',
-                  onTap: () => openUrl(w.linkUrl),
-                  style: AppText.body(bold: true),
-                ),
+                if (w.description.isNotEmpty)
+                  Text(w.description, style: AppText.body()),
+                if (!w.linkUrl.startsWith('['))
+                  LinkText(
+                    text: '→ ${w.linkLabel}',
+                    onTap: () => openUrl(w.linkUrl),
+                    style: AppText.body(bold: true),
+                  ),
               ],
             ),
           ),
-        Text(t.writingNext, style: AppText.body(color: p.muted)),
+        if (t.writingNext.isNotEmpty)
+          Text(t.writingNext, style: AppText.body(color: p.muted)),
       ],
     );
 
@@ -50,10 +53,20 @@ class WritingSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _SubHeading(t.communityHeading),
-        for (final line in t.community)
+        for (final c in t.community)
           Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: Text(line, style: AppText.body()),
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(c.text, style: AppText.body()),
+                LinkText(
+                  text: '→ ${c.linkLabel}',
+                  onTap: () => openUrl(c.linkUrl),
+                  style: AppText.body(bold: true),
+                ),
+              ],
+            ),
           ),
       ],
     );

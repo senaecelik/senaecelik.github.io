@@ -64,7 +64,7 @@ class ContactSection extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xxl),
             Text(
-              t.footer,
+              '© ${DateTime.now().year} ${t.footer}',
               style: AppText.body(color: AppColors.white.withValues(alpha: 0.7))
                   .copyWith(fontSize: 14),
             ),
