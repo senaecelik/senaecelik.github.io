@@ -12,7 +12,7 @@ abstract final class AppFonts {
 abstract final class AppText {
   static TextStyle display({required bool phone, Color? color}) => TextStyle(
     fontFamily: AppFonts.heading,
-    fontSize: phone ? 34 : 52,
+    fontSize: phone ? 32 : 44,
     height: 1.05,
     fontWeight: FontWeight.w500,
     fontVariations: const [FontVariation('wght', 500)],
