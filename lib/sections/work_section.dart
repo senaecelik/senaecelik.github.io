@@ -26,8 +26,17 @@ class WorkSection extends StatelessWidget {
           children: [
             SectionHeader(number: Content.workNumber, title: t.workTitle),
             const SizedBox(height: AppSpacing.lg),
-            Container(height: 1, color: p.line),
-            for (final item in t.work) _WorkRow(item: item),
+            for (final group in t.projects) ...[
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: AppSpacing.md,
+                  bottom: AppSpacing.xs,
+                ),
+                child: Text(group.title, style: AppText.mono(color: p.muted)),
+              ),
+              Container(height: 1, color: p.line),
+              for (final item in group.items) _WorkRow(item: item),
+            ],
           ],
         ),
       ),
