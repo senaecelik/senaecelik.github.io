@@ -20,7 +20,7 @@ class WorkSection extends StatelessWidget {
     return ColoredBox(
       color: p.bg,
       child: ContentWidth(
-        vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
+        vertical: phone ? AppSpacing.sectionPhone : AppSpacing.xxl,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -54,8 +54,12 @@ class _WorkRow extends StatelessWidget {
     final p = context.palette;
     final wide = isDesktop(context);
 
+    final metaText = [
+      item.year,
+      item.kind,
+    ].where((e) => e.isNotEmpty).join(' · ');
     final meta = Text(
-      [item.year, item.kind].where((e) => e.isNotEmpty).join(' · '),
+      metaText,
       style: AppText.mono(color: context.palette.muted, size: 14),
     );
     final main = Column(
@@ -101,7 +105,7 @@ class _WorkRow extends StatelessWidget {
             ? Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(width: 290, child: meta),
+                  if (metaText.isNotEmpty) SizedBox(width: 290, child: meta),
                   Expanded(child: main),
                   const SizedBox(width: AppSpacing.lg),
                   SizedBox(width: 280, child: side),
@@ -110,8 +114,10 @@ class _WorkRow extends StatelessWidget {
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  meta,
-                  const SizedBox(height: AppSpacing.xs),
+                  if (metaText.isNotEmpty) ...[
+                    meta,
+                    const SizedBox(height: AppSpacing.xs),
+                  ],
                   main,
                   const SizedBox(height: AppSpacing.sm),
                   side,

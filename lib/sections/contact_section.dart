@@ -25,7 +25,7 @@ class ContactSection extends StatelessWidget {
     return ColoredBox(
       color: AppColors.navy,
       child: ContentWidth(
-        vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
+        vertical: phone ? AppSpacing.sectionPhone : AppSpacing.xxl,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

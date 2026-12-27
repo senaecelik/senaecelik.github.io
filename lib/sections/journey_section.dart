@@ -21,7 +21,7 @@ class JourneySection extends StatelessWidget {
     return ColoredBox(
       color: p.bg,
       child: ContentWidth(
-        vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
+        vertical: phone ? AppSpacing.sectionPhone : AppSpacing.xxl,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -59,7 +59,7 @@ class _TimelineRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            width: phone ? 92 : 140,
+            width: phone ? 108 : 140,
             child: Padding(
               padding: const EdgeInsets.only(top: 3),
               child: Text(

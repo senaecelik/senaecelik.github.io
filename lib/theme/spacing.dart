@@ -10,6 +10,7 @@ abstract final class AppSpacing {
   static const double lg = 40;
   static const double xl = 64;
   static const double xxl = 96;
+  static const double sectionPhone = 48;
 
   static const double pagePaddingPhone = 20;
   static const double pagePadding = 40;
