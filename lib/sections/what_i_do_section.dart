@@ -19,7 +19,7 @@ class WhatIDoSection extends StatelessWidget {
     return ColoredBox(
       color: p.bg,
       child: ContentWidth(
-        vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
+        vertical: phone ? AppSpacing.sectionPhone : AppSpacing.xxl,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

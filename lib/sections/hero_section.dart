@@ -137,7 +137,7 @@ class _HeroSectionState extends State<HeroSection> {
             Opacity(
               opacity: _revealed || !_intro ? 1 : 0,
               child: ContentWidth(
-                vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
+                vertical: phone ? AppSpacing.sectionPhone : AppSpacing.xxl,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
