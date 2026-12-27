@@ -6,6 +6,7 @@ import '../theme/colors.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
 import '../widgets/link_text.dart';
+import '../widgets/magic.dart';
 import '../widgets/responsive.dart';
 
 class HeroSection extends StatelessWidget {
@@ -23,9 +24,11 @@ class HeroSection extends StatelessWidget {
       children: [
         Text(t.heroEyebrow, style: AppText.mono(color: AppColors.accent)),
         const SizedBox(height: AppSpacing.md),
-        Text(
-          t.heroHeadline,
-          style: AppText.display(phone: phone, color: AppColors.white),
+        InkHeadline(
+          key: ValueKey(t.heroHeadline),
+          text: t.heroHeadline,
+          style: AppText.display(phone: phone),
+          color: AppColors.white,
         ),
         const SizedBox(height: AppSpacing.md),
         for (final para in t.heroParagraphs)
@@ -61,36 +64,6 @@ class HeroSection extends StatelessWidget {
       ],
     );
 
-    final photo = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: AspectRatio(
-            aspectRatio: 4 / 5,
-            child: Semantics(
-              image: true,
-              label: t.photoAlt,
-              child: Image.asset(
-                Content.photoPath,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) =>
-                    const ColoredBox(color: AppColors.muted),
-              ),
-            ),
-          ),
-        ),
-        if (t.photoNote.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            Content.photoArrow,
-            style: AppText.body(color: AppColors.accent),
-          ),
-          Text(t.photoNote, style: AppText.hand()),
-        ],
-      ],
-    );
-
     Widget infoBlock(String label, List<String> lines) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -118,29 +91,22 @@ class HeroSection extends StatelessWidget {
 
     return ColoredBox(
       color: AppColors.navy,
-      child: ContentWidth(
-        vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (phone) ...[
-              text,
-              const SizedBox(height: AppSpacing.lg),
-              SizedBox(width: 240, child: photo),
-            ] else
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(flex: 7, child: text),
-                  const SizedBox(width: AppSpacing.xl),
-                  Expanded(flex: 3, child: photo),
-                ],
+      child: MagicSparks(
+        child: ContentWidth(
+          vertical: phone ? AppSpacing.xl : AppSpacing.xxl,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 900),
+                child: text,
               ),
-            const SizedBox(height: AppSpacing.xl),
-            Container(height: 1, color: AppColors.muted),
-            const SizedBox(height: AppSpacing.lg),
-            stats,
-          ],
+              const SizedBox(height: AppSpacing.xl),
+              Container(height: 1, color: AppColors.muted),
+              const SizedBox(height: AppSpacing.lg),
+              stats,
+            ],
+          ),
         ),
       ),
     );
