@@ -14,11 +14,13 @@ class InkHeadline extends StatefulWidget {
     required this.text,
     required this.style,
     required this.color,
+    this.play = true,
   });
 
   final String text;
   final TextStyle style;
   final Color color;
+  final bool play;
 
   @override
   State<InkHeadline> createState() => _InkHeadlineState();
@@ -34,9 +36,21 @@ class _InkHeadlineState extends State<InkHeadline>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _maybeStart();
+  }
+
+  @override
+  void didUpdateWidget(InkHeadline oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _maybeStart();
+  }
+
+  void _maybeStart() {
     if (_reduceMotion(context)) {
       _controller.value = 1;
-    } else if (!_controller.isAnimating && _controller.value == 0) {
+    } else if (widget.play &&
+        !_controller.isAnimating &&
+        _controller.value == 0) {
       _controller.forward();
     }
   }
@@ -253,6 +267,78 @@ class _MagicSparksState extends State<MagicSparks>
           widget.child,
         ],
       ),
+    );
+  }
+}
+
+class FadeUp extends StatefulWidget {
+  const FadeUp({
+    super.key,
+    required this.play,
+    required this.delay,
+    required this.child,
+  });
+
+  final bool play;
+  final Duration delay;
+  final Widget child;
+
+  @override
+  State<FadeUp> createState() => _FadeUpState();
+}
+
+class _FadeUpState extends State<FadeUp> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 650),
+  );
+  bool _scheduled = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _maybeStart();
+  }
+
+  @override
+  void didUpdateWidget(FadeUp oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _maybeStart();
+  }
+
+  void _maybeStart() {
+    if (_reduceMotion(context)) {
+      _controller.value = 1;
+      return;
+    }
+    if (!widget.play || _scheduled) return;
+    _scheduled = true;
+    Future<void>.delayed(widget.delay, () {
+      if (mounted) _controller.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      child: widget.child,
+      builder: (context, child) {
+        final v = Curves.easeOutCubic.transform(_controller.value);
+        return Opacity(
+          opacity: v,
+          child: Transform.translate(
+            offset: Offset(0, (1 - v) * 16),
+            child: child,
+          ),
+        );
+      },
     );
   }
 }
