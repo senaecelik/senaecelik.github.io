@@ -96,8 +96,6 @@ abstract final class Content {
   static const siteName = 'Sena Çelik';
   static const showCv = false;
   static const cvPath = 'assets/assets/cv/Sena_Celik_CV.pdf';
-  static const photoPath = 'assets/images/photo.jpg';
-  static const photoArrow = '↑';
   static const email = 'senaecelik@gmail.com';
 
   static const aboutNumber = '§1';
@@ -139,8 +137,6 @@ class Strings {
     required this.heroParagraphs,
     required this.downloadCv,
     required this.getInTouch,
-    required this.photoAlt,
-    required this.photoNote,
     required this.educationLabel,
     required this.education,
     required this.aboutParagraphs,
@@ -179,8 +175,6 @@ class Strings {
   final List<String> heroParagraphs;
   final String downloadCv;
   final String getInTouch;
-  final String photoAlt;
-  final String photoNote;
   final String educationLabel;
   final List<String> education;
   final List<String> aboutParagraphs;
@@ -219,8 +213,6 @@ class Strings {
     heroParagraphs: [],
     downloadCv: 'Download CV',
     getInTouch: 'Get in touch',
-    photoAlt: 'Portrait of Sena Çelik',
-    photoNote: '',
     educationLabel: 'Education',
     education: [
       'Hacettepe University — BSc Mathematics',
@@ -420,8 +412,6 @@ class Strings {
     heroParagraphs: [],
     downloadCv: 'CV indir',
     getInTouch: 'İletişime geç',
-    photoAlt: 'Sena Çelik’in portre fotoğrafı',
-    photoNote: '',
     educationLabel: 'Eğitim',
     education: [
       'Hacettepe Üniversitesi — Matematik Lisans',
