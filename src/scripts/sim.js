@@ -84,6 +84,7 @@ function logLine(msg) {
 const CTX = JSON.parse(($('ctx-data') || { textContent: '{}' }).textContent);
 const ide = createBrowser(CTX.site, CTX, reduce);
 function ctxFor(id) { ide.show(locked && !id ? 'lock' : id || 'home'); }
+const fdate = (iso, o) => (iso ? new Intl.DateTimeFormat(CTX.locale, o).format(new Date(iso)) : '');
 const hoverPick = (e) => {
   const r = e.target.closest && e.target.closest('#app-projects [data-repo]');
   if (r) { ide.pick('repo', r.dataset.repo); return; }
@@ -692,7 +693,22 @@ if (!reduce && matchMedia('(hover: hover)').matches) {
   }
   fit();
   addEventListener('resize', fit);
-  $('nb').addEventListener('click', () => ide.medium());
+  const nbo = $('nbo');
+  const nbClose = () => { nbo.hidden = true; $('nb').focus({ preventScroll: true }); };
+  $('nb').addEventListener('click', () => {
+    $('nbl').innerHTML = (CTX.posts || []).map((x, i) => `<li><button type="button" data-p="${esc(x.id)}"><i>${i + 1}.</i><span>${esc(x.title)}</span><em>${esc(fdate(x.date, { month: 'short', year: 'numeric' }))}</em></button></li>`).join('');
+    nbo.hidden = false;
+    nbo.querySelector('button[data-p]')?.focus({ preventScroll: true });
+  });
+  $('nbl').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-p]');
+    if (!b) return;
+    ide.pick('post', b.dataset.p);
+    nbo.hidden = true;
+  });
+  $('nbx').addEventListener('click', nbClose);
+  nbo.addEventListener('click', (e) => { if (e.target === nbo) nbClose(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !nbo.hidden) { e.stopPropagation(); nbClose(); } }, true);
   $('fig').addEventListener('click', () => openFromCli('games'));
   $('lamp').addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
 })();

@@ -771,6 +771,8 @@
     "lamp": "Toggle the lamp (theme)",
     "back": "← About",
     "nb": "Notebook — Medium articles",
-    "fig": "Games"
+    "fig": "Games",
+    "nbh": "My articles",
+    "nbx": "Close"
   }
 }
