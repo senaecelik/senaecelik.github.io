@@ -1,6 +1,6 @@
 import sanitizeHtml from 'sanitize-html';
 
-export type MediumPost = { id: string; title: string; url: string; date: string; html: string };
+export type MediumPost = { id: string; title: string; url: string; date: string; html: string; cats: string[]; min: number };
 
 const FEED = 'https://medium.com/feed/@senaecelik';
 let cache: Promise<MediumPost[]> | null = null;
@@ -34,12 +34,17 @@ async function load(): Promise<MediumPost[]> {
         const url = pick(/<link>(.*?)<\/link>/).split('?')[0];
         const id = postId(url);
         if (!id) return null;
+        const html = clean(pick(/<content:encoded><!\[CDATA\[(.*?)\]\]><\/content:encoded>/s));
+        const cats = [...it.matchAll(/<category><!\[CDATA\[(.*?)\]\]><\/category>/g)].map((m) => m[1]);
+        const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
         return {
           id,
           title: pick(/<title><!\[CDATA\[(.*?)\]\]><\/title>/s),
           url,
           date: pick(/<pubDate>(.*?)<\/pubDate>/),
-          html: clean(pick(/<content:encoded><!\[CDATA\[(.*?)\]\]><\/content:encoded>/s)),
+          html,
+          cats,
+          min: Math.max(1, Math.round(words / 200)),
         };
       })
       .filter((p): p is MediumPost => !!p);

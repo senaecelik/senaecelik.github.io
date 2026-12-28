@@ -68,7 +68,7 @@ setInterval(tick, 15000);
 const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', games: 'GamesScreen', game: 'GameScreen', match: 'MatchScreen', settings: 'SettingsScreen' };
 const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing', github: 'projects', bulmaca: 'match', memory: 'match', arcade: 'games', oyunlar: 'games' };
 const appId = (h) => (screens[h] ? h : alias[h] || null);
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 function renderTree() {
   if (!$('tree')) return;
   let lines;
@@ -91,6 +91,76 @@ function logLine(msg) {
   logEl.appendChild(row);
   while (logEl.children.length > 8) logEl.removeChild(logEl.firstChild);
 }
+
+// context panel: shows details the phone does not
+const CTX = JSON.parse(($('ctx-data') || { textContent: '{}' }).textContent);
+const ctxTitle = $('ctx-title');
+const ctxBody = $('ctx-body');
+const fdate = (iso, opts) => (iso ? new Intl.DateTimeFormat(CTX.locale, opts).format(new Date(iso)) : '');
+const kv = (rows) => `<dl class="kv">${rows.map((r) => `<dt>${esc(r[0])}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
+function ctxHow() {
+  ctxTitle.textContent = CTX.how.title;
+  ctxBody.innerHTML = kv(CTX.how.rows.map((r) => [r[0], esc(r[1])]));
+}
+function ctxGh(name) {
+  const g = CTX.gh;
+  ctxTitle.textContent = g.title;
+  const r = (CTX.repos || []).find((x) => x.name === name);
+  if (r) {
+    ctxBody.innerHTML = `<b class="cn">${esc(r.name)}</b><p class="cd">${esc(r.desc || '')}</p>` + kv([[g.lang, esc(r.lang || '—')], [g.stars, String(r.stars)], [g.updated, esc(fdate(r.pushed, { day: 'numeric', month: 'long', year: 'numeric' }))]]) + `<a class="pchip cmd" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(g.open)}</a>`;
+    return;
+  }
+  const by = {};
+  (CTX.repos || []).forEach((x) => { const k = x.lang || '—'; by[k] = (by[k] || 0) + 1; });
+  const list = Object.entries(by).sort((a, b) => b[1] - a[1]);
+  const mx = list.length ? list[0][1] : 1;
+  ctxBody.innerHTML = `<p class="cd">${esc(g.count.replace('{n}', (CTX.repos || []).length))}</p><h5>${esc(g.langs)}</h5>` +
+    list.map(([k, n]) => `<div class="bar"><span><i class="dot l-${esc(k.toLowerCase())}"></i>${esc(k)}</span><u style="--w:${(n / mx) * 100}%"></u><em>${n}</em></div>`).join('') + `<p class="cd mute">${esc(g.pick)}</p>`;
+}
+function ctxMd(id) {
+  const m = CTX.md;
+  ctxTitle.textContent = m.title;
+  const p = (CTX.posts || []).find((x) => x.id === id);
+  if (p) {
+    ctxBody.innerHTML = `<b class="cn">${esc(p.title)}</b>` + kv([[m.date, esc(fdate(p.date, { day: 'numeric', month: 'long', year: 'numeric' }))], [m.read, `${p.min} ${esc(m.min)}`]]) +
+      (p.cats && p.cats.length ? `<h5>${esc(m.topics)}</h5><div class="pchips">${p.cats.map((c) => `<span class="pchip">${esc(c)}</span>`).join('')}</div>` : '') +
+      `<a class="pchip cmd" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(m.open)}</a>`;
+    return;
+  }
+  const by = {};
+  (CTX.posts || []).forEach((x) => (x.cats || []).forEach((k) => { by[k] = (by[k] || 0) + 1; }));
+  const tags = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 14);
+  ctxBody.innerHTML = `<p class="cd">${esc(m.count.replace('{n}', (CTX.posts || []).length))}</p>` +
+    (tags.length ? `<h5>${esc(m.tags)}</h5><div class="pchips">${tags.map(([k, n]) => `<span class="pchip">${esc(k)} · ${n}</span>`).join('')}</div>` : '') + `<p class="cd mute">${esc(m.pick)}</p>`;
+}
+function ctxGame() {
+  ctxTitle.textContent = CTX.game.title;
+  let v = 0;
+  try { v = Number(localStorage.getItem('bugbest') || 0); } catch (e) {}
+  ctxBody.innerHTML = kv(CTX.game.rows.map((r) => [r[0], esc(r[1])]).concat(v > 0 ? [[CTX.game.best, String(v)]] : []));
+}
+function ctxFor(id) {
+  if (!ctxBody) return;
+  if (id === 'projects') ctxGh();
+  else if (id === 'writing') ctxMd();
+  else if (id === 'games' || id === 'game' || id === 'match') ctxGame();
+  else ctxHow();
+}
+d.addEventListener('pointerover', (e) => {
+  if (!ctxBody) return;
+  const r = e.target.closest && e.target.closest('#app-projects [data-repo]');
+  if (r) { ctxGh(r.dataset.repo); return; }
+  const a = e.target.closest && e.target.closest('#app-writing [data-pid]');
+  if (a) ctxMd(a.dataset.pid);
+});
+d.addEventListener('focusin', (e) => {
+  if (!ctxBody) return;
+  const r = e.target.closest && e.target.closest('#app-projects [data-repo]');
+  if (r) { ctxGh(r.dataset.repo); return; }
+  const a = e.target.closest && e.target.closest('#app-writing [data-pid]');
+  if (a) ctxMd(a.dataset.pid);
+});
+ctxFor(null);
 
 // apps
 function openApp(id, from, popped) {
@@ -118,6 +188,7 @@ function openApp(id, from, popped) {
     if (history.state && history.state.app) history.replaceState({ app: id }, '', '#' + id);
     else history.pushState({ app: id }, '', '#' + id);
   }
+  ctxFor(id);
   logLine(`tap → ${names[id]}`);
   logLine(`push /${id}`);
   renderTree();
@@ -137,6 +208,7 @@ function closeApp(popped, silent) {
   if (was === 'match') { match.close(); phone.classList.remove('land'); }
   if (was === 'games') lcBest();
   current = null;
+  if (!silent) ctxFor(null);
   if (!silent) {
     logLine(`pop /${was}`);
     renderTree();

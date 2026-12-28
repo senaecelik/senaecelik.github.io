@@ -791,5 +791,79 @@
         ]
       ]
     }
+  },
+  "ctx": {
+    "how": {
+      "title": "Kullanım",
+      "rows": [
+        [
+          "Dokun",
+          "Uygulamayı aç"
+        ],
+        [
+          "Basılı tut",
+          "İkonları yer değiştir"
+        ],
+        [
+          "Yukarı kaydır",
+          "Kilit ekranını aç"
+        ],
+        [
+          "Yukarıdan çek",
+          "Kontrol Merkezi"
+        ],
+        [
+          "Alttaki çizgi",
+          "Ana ekrana dön"
+        ],
+        [
+          "Konsol",
+          "help yaz"
+        ]
+      ]
+    },
+    "gh": {
+      "title": "GitHub",
+      "count": "{n} açık depo",
+      "langs": "Diller",
+      "pick": "Bir depoya gel, ayrıntısı burada görünsün.",
+      "stars": "Yıldız",
+      "updated": "Son güncelleme",
+      "lang": "Dil",
+      "open": "Depoyu aç ↗"
+    },
+    "md": {
+      "title": "Medium",
+      "count": "{n} yazı",
+      "tags": "Konular",
+      "pick": "Bir yazıya gel, ayrıntısı burada görünsün.",
+      "date": "Tarih",
+      "read": "Okuma süresi",
+      "min": "dk",
+      "topics": "Konular",
+      "open": "Yazıyı aç ↗"
+    },
+    "game": {
+      "title": "Oyun kontrolleri",
+      "rows": [
+        [
+          "Boşluk · ↑ · dokun",
+          "Zıpla"
+        ],
+        [
+          "P",
+          "Duraklat"
+        ],
+        [
+          "Esc",
+          "Çık"
+        ],
+        [
+          "Bulmaca",
+          "Kartı çevirmek için dokun"
+        ]
+      ],
+      "best": "Rekor"
+    }
   }
 }
