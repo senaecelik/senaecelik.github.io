@@ -17,7 +17,7 @@ const repos = await getRepos();
 const mediumIndex = posts.map((p) => ({ id: p.id, title: p.title, date: p.date, url: p.url }));
 
 const appIcon: Record<string, string> = {
-  profile: 'user-round', projects: 'folder-code', writing: 'pen-line', contact: 'mail', game: 'gamepad-2',
+  profile: 'user-round', projects: 'folder-code', writing: 'pen-line', contact: 'mail', game: 'gamepad-2', settings: 'settings',
 };
 const dockIcon: Record<string, string> = { github: brand('github'), linkedin: linkedinMark };
 const dockHref: Record<string, string> = {
@@ -60,6 +60,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
         <div class="glass" id="glass" data-names={JSON.stringify({ ...names, home: lang === 'tr' ? 'Ana ekran' : 'Home' })}>
           <div class="statusbar" aria-hidden="true"><span id="clock-sb">9:41</span><span class="sbr">
             <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg id="bt-ic" width="9" height="13" viewBox="0 0 9 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3.5l7 6-3.5 3V1L8 4l-7 6"/></svg>
             <svg id="wifi-ic" width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9 9 0 0113 0M4 7a5.5 5.5 0 018 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
             <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".7" y=".7" width="22" height="11.6" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".6"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><rect x="24" y="4.3" width="2" height="4.4" rx="1" fill="currentColor" fill-opacity=".6"/></svg></span></div>
           <div class="island" aria-hidden="true"></div>
@@ -68,6 +69,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             <svg class="wall" viewBox="0 0 336 716" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-opacity=".08"><circle cx="300" cy="640" r="60"/><circle cx="300" cy="640" r="110"/><circle cx="300" cy="640" r="160"/><circle cx="300" cy="640" r="210"/><circle cx="300" cy="640" r="260"/><circle cx="300" cy="640" r="310"/></g><circle cx="222" cy="556" r="5" class="wdot"/></svg>
             <div class="glance"><span id="date">&nbsp;</span><b id="clock">9:41</b></div>
             <div class="widget"><small>{c.home.widget}</small><b>{widgetLines[0]}<br />{widgetLines[1]}</b><span>{exp0.period}</span></div>
+            <button class="editdone" id="edit-done" type="button" hidden>{c.home.done}</button>
             <div class="grid">
               {c.apps.map((a, i) => (
                 <button class={`app t${i + 1}`} type="button" data-open={a.id} style={`--i:${i}`}>
@@ -96,15 +98,23 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             <div class="body">
               <div class="who"><div class="av" aria-hidden="true">SÇ</div><div><b>Sena Çelik</b><span>{c.profile.role}</span></div></div>
               <p class="lead" set:html={mark(c.about.lead, 'em')} />
-              {c.about.paragraphs.map((t) => <p class="txt">{t}</p>)}
-              <h3 class="sec">{c.experience.title}</h3>
-              {c.experience.items.map((e) => (
-                <article class="card"><small>{e.period}</small><h4>{e.title}</h4><p>{e.text}</p></article>
-              ))}
-              <h3 class="sec">{c.profile.eduLabel}</h3>
-              <div class="card">{c.experience.education.items.map((t) => <p>{t}</p>)}</div>
-              <h3 class="sec">{c.skills.title}</h3>
-              <div class="card skl">{c.skills.items.map((s) => <div><b>{s.title}</b><p>{s.text}</p></div>)}</div>
+              <div class="tabs" role="tablist" aria-label={names.profile}>
+                {c.profile.tabs.map((t, i) => <button class="tab" type="button" role="tab" id={`tab-${i}`} aria-controls={`pan-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t}</button>)}
+              </div>
+              <div class="pan" id="pan-0" role="tabpanel" aria-labelledby="tab-0">
+                {c.about.paragraphs.map((t) => <p class="txt">{t}</p>)}
+                {c.experience.items.map((e) => (
+                  <article class="card"><small>{e.period}</small><h4>{e.title}</h4><p>{e.text}</p></article>
+                ))}
+              </div>
+              <div class="pan" id="pan-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+                {c.experience.education.items.map((t) => { const [a, b] = t.includes(' — ') ? t.split(' — ') : [t, '']; return <article class="card"><h4>{a}</h4>{b && <p>{b}</p>}</article>; })}
+              </div>
+              <div class="pan" id="pan-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+                {c.skills.items.map((g) => (
+                  <div class="grp"><h5>{g.title}</h5><ul class="chips">{g.text.split(/,\s*(?![^()]*\))/).map((x) => <li>{x}</li>)}</ul></div>
+                ))}
+              </div>
             </div>
           </section>
 
@@ -148,16 +158,55 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             </div>
           </section>
 
-          <section class="appscr" id="app-game" data-app="game" aria-label={names.game} inert data-t-start={c.game.start} data-t-title={c.game.title} data-t-hint={c.game.hint} data-t-over={c.game.over} data-t-score={c.game.score} data-t-best={c.game.best} data-t-again={c.game.again}>
-            <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{c.game.title}</h2></header>
-            <div class="body gbody">
-              <div class="hud"><span>{c.game.score} <b id="g-score">0</b></span><span>{c.game.best} <b id="g-best">0</b></span></div>
-              <div class="gwrap">
-                <canvas id="g-canvas" width="150" height="84" role="img" aria-label={c.game.aria}></canvas>
-                <div class="gmsg" id="g-msg"><b id="g-title"></b><span id="g-sub"></span><button class="cta" id="g-btn" type="button"></button></div>
+          <section class="appscr" id="app-game" data-app="game" aria-label={names.game} inert>
+            <canvas id="g-canvas" width="179" height="84" role="img" aria-label={c.game.aria}></canvas>
+            <div class="ghud">
+              <button class="gbtn back" type="button" aria-label={c.game.exit} title={c.game.exit}><span set:html={ic('x')} /></button>
+              <div class="gscore"><span>{c.game.score} <b id="g-score">0</b></span><span>{c.game.best} <b id="g-best">0</b></span></div>
+              <div class="gright">
+                <button class="gbtn" id="g-sound" type="button" aria-pressed="true" aria-label={c.game.sound} title={c.game.sound}><span class="son" set:html={ic('volume-2')} /><span class="soff" set:html={ic('volume-x')} /></button>
+                <button class="gbtn" id="g-pausebtn" type="button" aria-label={c.game.pause} title={c.game.pause}><span set:html={ic('pause')} /></button>
               </div>
-              <button class="jumpbtn" id="g-jump" type="button"><span set:html={ic('chevron-up')} />{c.game.jump}</button>
-              <p class="foot">{c.game.hint}</p>
+            </div>
+            <button class="gjump" id="g-jump" type="button" aria-label={c.game.jump}><span set:html={ic('chevron-up')} /></button>
+            <div class="gov" id="g-start">
+              <canvas id="g-hero" width="12" height="15" aria-hidden="true"></canvas>
+              <b class="gt">{c.game.title}</b><span class="gs">{c.game.tagline}</span>
+              <button class="gplay" id="g-play" type="button"><span set:html={ic('play')} />{c.game.start}</button>
+              <small>{c.game.hint}</small>
+            </div>
+            <div class="gov" id="g-pausemenu" hidden>
+              <b class="gt">{c.game.paused}</b>
+              <div class="grow">
+                <button class="gplay" id="g-resume" type="button"><span set:html={ic('play')} />{c.game.resume}</button>
+                <button class="gplay alt" id="g-restart" type="button"><span set:html={ic('rotate-ccw')} />{c.game.restart}</button>
+                <button class="gplay alt back" type="button"><span set:html={ic('house')} />{c.game.exit}</button>
+              </div>
+            </div>
+            <div class="gov" id="g-over" hidden>
+              <b class="gt">{c.game.over}</b><span class="gs" id="g-sub"></span><em id="g-rec">{c.game.record}</em>
+              <div class="grow">
+                <button class="gplay" id="g-again" type="button"><span set:html={ic('rotate-ccw')} />{c.game.again}</button>
+                <button class="gplay alt back" type="button"><span set:html={ic('house')} />{c.game.exit}</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="appscr" id="app-settings" data-app="settings" aria-label={names.settings} inert>
+            <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.settings}</h2></header>
+            <div class="body">
+              <h3 class="sec">{c.cc.appearance}</h3>
+              <div class="seg" role="group" aria-label={c.cc.appearance}>
+                <button type="button" data-theme-set="dark" aria-pressed="true">{c.cc.dark}</button>
+                <button type="button" data-theme-set="light" aria-pressed="false">{c.cc.light}</button>
+              </div>
+              <h3 class="sec">{c.cc.language}</h3>
+              <div class="seg" role="group" aria-label={c.cc.language}>
+                <a href="/" hreflang="tr" lang="tr" aria-current={lang === 'tr' ? 'true' : undefined}>Türkçe</a>
+                <a href="/en/" hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a>
+              </div>
+              <h3 class="sec">{c.settings.about}</h3>
+              <a class="row plain" href={sourceUrl} target="_blank" rel="noopener"><span class="rt"><b>{c.cc.source}</b></span><span class="ext" set:html={ic('arrow-up-right')} /></a>
             </div>
           </section>
 
@@ -165,10 +214,13 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
           <div class="ccscrim" id="ccscrim"></div>
           <section class="cc" id="cc" aria-label={c.cc.label} inert data-on={c.cc.on} data-off={c.cc.off} data-dark={c.cc.dark} data-light={c.cc.light}>
             <div class="tiles">
+              <button class="tile on" id="t-air" type="button" aria-pressed="false" data-flag="air"><span set:html={ic('plane')} /><b>{c.cc.airplane}</b><em>{c.cc.off}</em></button>
+              <button class="tile on" id="t-wifi" type="button" aria-pressed="true" data-flag="wifi"><span set:html={ic('wifi')} /><b>{c.cc.wifi}</b><em>{c.cc.on}</em></button>
+              <button class="tile on" id="t-bt" type="button" aria-pressed="true" data-flag="bt"><span set:html={ic('bluetooth')} /><b>{c.cc.bt}</b><em>{c.cc.on}</em></button>
               <button class="tile" id="t-theme" type="button" aria-pressed="false"><span set:html={ic('sun-moon')} /><b>{c.cc.appearance}</b><em id="t-theme-v">{c.cc.dark}</em></button>
-              <a class="tile" id="t-lang" href={lang === 'tr' ? '/en/' : '/'} hreflang={lang === 'tr' ? 'en' : 'tr'} lang={lang === 'tr' ? 'en' : 'tr'}><span set:html={ic('languages')} /><b>{c.cc.language}</b><em>{c.cc.langOther}</em></a>
-              <button class="tile on" id="t-wifi" type="button" aria-pressed="true"><span set:html={ic('wifi')} /><b>{c.cc.wifi}</b><em id="t-wifi-v">{c.cc.on}</em></button>
             </div>
+            <label class="slide"><span set:html={ic('sun')} /><b>{c.cc.brightness}</b><input id="s-bright" type="range" min="40" max="100" value="100" /></label>
+            <label class="slide"><span set:html={ic('volume-2')} /><b>{c.cc.volume}</b><input id="s-vol" type="range" min="0" max="100" value="70" /></label>
             <a class="ccsrc" href={sourceUrl} target="_blank" rel="noopener">{c.cc.source} ↗</a>
             <span class="grab" aria-hidden="true"></span>
           </section>

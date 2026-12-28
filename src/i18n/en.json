@@ -87,7 +87,9 @@
       "label": "Education",
       "items": [
         "Hacettepe University — MSc Software Engineering (in progress)",
-        "Hacettepe University — BSc Mathematics"
+        "Hacettepe University — BSc Mathematics",
+        "Pedagogical Formation (teaching certificate)",
+        "Business Administration — Second Bachelor’s Degree"
       ]
     }
   },
@@ -394,7 +396,8 @@
   "home": {
     "widget": "NOW",
     "locale": "en-US",
-    "latest": "LATEST POST"
+    "latest": "LATEST POST",
+    "done": "Done"
   },
   "apps": [
     {
@@ -416,6 +419,10 @@
     {
       "id": "game",
       "name": "Game"
+    },
+    {
+      "id": "settings",
+      "name": "Settings"
     }
   ],
   "dock": [
@@ -430,7 +437,12 @@
   ],
   "profile": {
     "role": "Flutter Developer",
-    "eduLabel": "Education"
+    "eduLabel": "Education",
+    "tabs": [
+      "Experience",
+      "Education",
+      "Skills"
+    ]
   },
   "browser": {
     "done": "Done",
@@ -483,7 +495,7 @@
     "help": [
       "help · this list",
       "open <app> · profile,",
-      "projects, writing, contact,",
+      "projects, writing, contact, settings",
       "game",
       "home · lock · reload · clear",
       "theme dark|light · lang tr|en",
@@ -512,17 +524,33 @@
     "offlineTitle": "No internet connection",
     "offlineText": "Wi-Fi is off. You can turn it on in Control Center.",
     "retry": "Try again",
-    "openCc": "Control Center"
+    "openCc": "Control Center",
+    "airplane": "Airplane mode",
+    "bt": "Bluetooth",
+    "brightness": "Brightness",
+    "volume": "Volume"
   },
   "game": {
     "title": "Bug Run",
-    "start": "Start",
+    "start": "Play",
     "over": "A bug got you",
-    "score": "Score",
-    "best": "Best",
-    "again": "Play again",
-    "hint": "Tap to jump, or press space or ↑.",
+    "score": "SCORE",
+    "best": "BEST",
+    "again": "Retry",
+    "hint": "Tap the screen, press space or ↑",
     "jump": "Jump",
-    "aria": "Bug Run game"
+    "aria": "Bug Run game",
+    "pause": "Pause",
+    "paused": "Paused",
+    "resume": "Resume",
+    "restart": "Restart",
+    "exit": "Exit",
+    "sound": "Sound",
+    "record": "New record!",
+    "tagline": "Sena runs from the bugs"
+  },
+  "settings": {
+    "title": "Settings",
+    "about": "About"
   }
 }

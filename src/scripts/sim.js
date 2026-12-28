@@ -29,6 +29,7 @@ const sheetOpen = () => sheet.classList.contains('open');
 // theme
 function syncTheme() {
   const t = root.dataset.theme === 'light' ? 'light' : 'dark';
+  d.querySelectorAll('[data-theme-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
   const tt = $('t-theme');
   tt.setAttribute('aria-pressed', String(t === 'dark'));
   $('t-theme-v').textContent = t === 'dark' ? $('cc').dataset.dark : $('cc').dataset.light;
@@ -41,6 +42,7 @@ function setTheme(t) {
   syncTheme();
   logLine(`appearance = ${t}`);
 }
+d.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
 $('t-theme').addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
 syncTheme();
 
@@ -60,7 +62,7 @@ tick();
 setInterval(tick, 15000);
 
 // inspector + console
-const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', game: 'GameScreen' };
+const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', game: 'GameScreen', settings: 'SettingsScreen' };
 const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing' };
 const appId = (h) => (screens[h] ? h : alias[h] || null);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -89,6 +91,7 @@ function logLine(msg) {
 // apps
 function openApp(id, from, popped) {
   if (current === id || !screens[id]) return;
+  if (typeof setEditing === 'function' && editing) return;
   if (current) closeApp(true, true);
   const scr = $('app-' + id);
   const g = glass.getBoundingClientRect();
@@ -97,10 +100,11 @@ function openApp(id, from, popped) {
   scr.style.setProperty('--ox', ((r.left + r.width / 2 - g.left) * k).toFixed(1) + 'px');
   scr.style.setProperty('--oy', ((r.top + r.height / 2 - g.top) * k).toFixed(1) + 'px');
   [...scr.querySelectorAll('.body>*')].forEach((el, i) => el.style.setProperty('--k', Math.min(i, 9)));
-  scr.querySelector('.body').scrollTop = 0;
+  const bd = scr.querySelector('.body');
+  if (bd) bd.scrollTop = 0;
   scr.inert = false;
   scr.classList.add('open');
-  if (id === 'game') game.open();
+  if (id === 'game') { game.open(); phone.classList.add('land'); }
   home.classList.add('away');
   home.inert = true;
   glass.classList.add('in-app');
@@ -124,7 +128,7 @@ function closeApp(popped, silent) {
   home.inert = false;
   glass.classList.remove('in-app');
   const was = current;
-  if (was === 'game') game.close();
+  if (was === 'game') { game.close(); phone.classList.remove('land'); }
   current = null;
   if (!silent) {
     logLine(`pop /${was}`);
@@ -157,6 +161,7 @@ d.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (e.target && e.target.id === 'cli-in') { e.target.blur(); return; }
     if (ccOpen()) { closeCC(); return; }
+    if (editing) { setEditing(false); return; }
     goHome();
   }
   if (e.key === 'ArrowUp' && locked && !(e.target && e.target.id === 'cli-in')) unlock();
@@ -304,6 +309,127 @@ let ly = null;
 lock.addEventListener('pointerdown', (e) => { ly = e.clientY; });
 lock.addEventListener('pointerup', (e) => { if (ly !== null && ly - e.clientY > 40) unlock(); ly = null; });
 
+// profile tabs
+(() => {
+  const tabs = [...d.querySelectorAll('#app-profile .tab')];
+  const pick = (i, focus) => {
+    tabs.forEach((t, j) => {
+      t.setAttribute('aria-selected', String(i === j));
+      t.tabIndex = i === j ? 0 : -1;
+      $('pan-' + j).hidden = i !== j;
+    });
+    if (focus) tabs[i].focus();
+    logLine(`tab → ${tabs[i].textContent}`);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); pick((i + 1) % tabs.length, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); pick((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+})();
+
+// home screen: long press to rearrange
+const grid = d.querySelector('.grid');
+const editBtn = $('edit-done');
+let editing = false;
+let swallow = false;
+(() => {
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem('order') || '[]'); } catch (e) {}
+  saved.forEach((id) => { const el = grid.querySelector(`[data-open="${id}"]`); if (el) grid.appendChild(el); });
+  [...grid.children].forEach((el, i) => el.style.setProperty('--i', i));
+})();
+const slotsOf = () => [...grid.children].map((el) => el.getBoundingClientRect());
+const center = (r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+function setEditing(on) {
+  if (editing === on) return;
+  editing = on;
+  if (on) home.classList.add('settled');
+  home.classList.toggle('edit', on);
+  editBtn.hidden = !on;
+  if (on) logLine('long press → edit home screen'); else {
+    logLine('home layout saved');
+    try { localStorage.setItem('order', JSON.stringify([...grid.children].map((e) => e.dataset.open))); } catch (e) {}
+  }
+}
+grid.addEventListener('click', (e) => {
+  if (editing || swallow) { e.preventDefault(); e.stopImmediatePropagation(); swallow = false; }
+}, true);
+grid.addEventListener('contextmenu', (e) => e.preventDefault());
+editBtn.addEventListener('click', () => setEditing(false));
+home.addEventListener('pointerdown', (e) => { if (editing && !e.target.closest('.grid .app, .editdone')) setEditing(false); });
+grid.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('.app');
+  if (!el || e.button > 0 || locked) return;
+  const sx = e.clientX, sy = e.clientY;
+  const k = glass.offsetWidth / glass.getBoundingClientRect().width || 1;
+  let dragging = false;
+  let timer = 0;
+  let slots, idx, grab;
+  const startDrag = () => {
+    dragging = true;
+    slots = slotsOf();
+    idx = [...grid.children].indexOf(el);
+    const c0 = center(slots[idx]);
+    grab = { x: sx - c0.x, y: sy - c0.y };
+    el.classList.add('drag');
+    el.setPointerCapture(e.pointerId);
+  };
+  const move = (ev) => {
+    if (!editing) {
+      if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 9) cancel();
+      return;
+    }
+    if (!dragging) { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 4) return; startDrag(); }
+    const px = ev.clientX, py = ev.clientY;
+    let best = idx, bd = Infinity;
+    slots.forEach((r, i) => { const c = center(r); const dd = Math.hypot(px - grab.x - c.x, py - grab.y - c.y); if (dd < bd) { bd = dd; best = i; } });
+    if (best !== idx) {
+      const before = [...grid.children];
+      before.splice(idx, 1);
+      before.splice(best, 0, el);
+      const prev = new Map([...grid.children].map((n, i) => [n, i]));
+      before.forEach((n) => grid.appendChild(n));
+      before.forEach((n, i) => {
+        if (n === el) return;
+        const from = center(slots[prev.get(n)]), to = center(slots[i]);
+        if (from.x === to.x && from.y === to.y) return;
+        n.style.transition = 'none';
+        n.style.translate = `${(from.x - to.x) * k}px ${(from.y - to.y) * k}px`;
+        void n.offsetWidth;
+        n.style.transition = 'translate .28s var(--ios)';
+        n.style.translate = '0 0';
+      });
+      idx = best;
+    }
+    const c = center(slots[idx]);
+    el.style.translate = `${(px - grab.x - c.x) * k}px ${(py - grab.y - c.y) * k}px`;
+  };
+  const up = () => {
+    cancel();
+    if (dragging) {
+      el.style.transition = 'translate .25s var(--ios)';
+      el.style.translate = '0 0';
+      el.classList.remove('drag');
+      swallow = true;
+      setTimeout(() => { swallow = false; el.style.transition = ''; }, 300);
+      logLine(`move ${el.dataset.open} → slot ${idx}`);
+    }
+  };
+  function cancel() {
+    clearTimeout(timer);
+    removeEventListener('pointermove', move);
+    removeEventListener('pointerup', up);
+    removeEventListener('pointercancel', up);
+  }
+  if (!editing) timer = setTimeout(() => { setEditing(true); swallow = true; }, 480);
+  addEventListener('pointermove', move);
+  addEventListener('pointerup', up);
+  addEventListener('pointercancel', up);
+});
+
 // control center
 const cc = $('cc');
 const pull = $('pull');
@@ -336,16 +462,31 @@ addEventListener('pointerup', (e) => {
   if (dy < -28 && ccOpen()) closeCC();
   py = null;
 });
-$('t-wifi').addEventListener('click', () => {
-  online = !online;
-  const b = $('t-wifi');
-  b.setAttribute('aria-pressed', String(online));
-  b.classList.toggle('on', online);
-  $('t-wifi-v').textContent = online ? cc.dataset.on : cc.dataset.off;
-  glass.classList.toggle('offline', !online);
-  logLine(`wifi = ${online ? 'on' : 'off'}`);
+const flags = { air: false, wifi: true, bt: true };
+function applyFlags() {
+  const net = !flags.air && flags.wifi;
+  online = net;
+  const lbl = (on) => (on ? cc.dataset.on : cc.dataset.off);
+  const set = (id, on) => { const b = $(id); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.querySelector('em').textContent = lbl(on); };
+  set('t-air', flags.air);
+  set('t-wifi', net);
+  set('t-bt', !flags.air && flags.bt);
+  glass.classList.toggle('offline', !net);
+  glass.classList.toggle('air', flags.air);
+  glass.classList.toggle('nobt', flags.air || !flags.bt);
   if (sheetOpen() && stack.length) paint(stack[stack.length - 1]);
-});
+}
+['t-air', 't-wifi', 't-bt'].forEach((id) => $(id).addEventListener('click', () => {
+  const k = $(id).dataset.flag;
+  if (k === 'air') { flags.air = !flags.air; if (!flags.air) { flags.wifi = true; flags.bt = true; } }
+  else if (flags.air) { flags.air = false; flags[k] = true; }
+  else flags[k] = !flags[k];
+  applyFlags();
+  logLine(`${k} = ${k === 'air' ? flags.air : (!flags.air && flags[k])}`);
+}));
+$('t-air').classList.remove('on'); $('t-air').setAttribute('aria-pressed', 'false');
+$('s-bright').addEventListener('input', (e) => { glass.style.setProperty('--bright', (e.target.value / 100).toFixed(2)); });
+$('s-vol').addEventListener('input', (e) => { game.volume(e.target.value / 100); });
 
 // hot reload
 function boot() {

@@ -87,7 +87,9 @@
       "label": "Eğitim",
       "items": [
         "Hacettepe Üniversitesi — Yazılım Mühendisliği Yüksek Lisans (devam ediyor)",
-        "Hacettepe Üniversitesi — Matematik Lisans"
+        "Hacettepe Üniversitesi — Matematik Lisans",
+        "Pedagojik Formasyon",
+        "İşletme — İkinci Lisans"
       ]
     }
   },
@@ -394,7 +396,8 @@
   "home": {
     "widget": "ŞİMDİ",
     "locale": "tr-TR",
-    "latest": "SON YAZI"
+    "latest": "SON YAZI",
+    "done": "Bitti"
   },
   "apps": [
     {
@@ -416,6 +419,10 @@
     {
       "id": "game",
       "name": "Oyun"
+    },
+    {
+      "id": "settings",
+      "name": "Ayarlar"
     }
   ],
   "dock": [
@@ -430,7 +437,12 @@
   ],
   "profile": {
     "role": "Flutter Developer",
-    "eduLabel": "Eğitim"
+    "eduLabel": "Eğitim",
+    "tabs": [
+      "Deneyim",
+      "Eğitim",
+      "Yetkinlikler"
+    ]
   },
   "browser": {
     "done": "Bitti",
@@ -483,7 +495,7 @@
     "help": [
       "help · bu liste",
       "open <uygulama> · profile,",
-      "projects, writing, contact,",
+      "projects, writing, contact, settings",
       "game",
       "home · lock · reload · clear",
       "theme dark|light · lang tr|en",
@@ -512,17 +524,33 @@
     "offlineTitle": "İnternet bağlantısı yok",
     "offlineText": "Wi-Fi kapalı. Kontrol Merkezi’nden açabilirsin.",
     "retry": "Yeniden dene",
-    "openCc": "Kontrol Merkezi"
+    "openCc": "Kontrol Merkezi",
+    "airplane": "Uçak modu",
+    "bt": "Bluetooth",
+    "brightness": "Parlaklık",
+    "volume": "Ses"
   },
   "game": {
     "title": "Bug Koşusu",
     "start": "Başla",
     "over": "Bug’a yakalandın",
-    "score": "Skor",
-    "best": "En iyi",
-    "again": "Tekrar oyna",
-    "hint": "Zıplamak için dokun, boşluk ya da ↑ tuşuna bas.",
+    "score": "SKOR",
+    "best": "EN İYİ",
+    "again": "Tekrar",
+    "hint": "Ekrana dokun, boşluk ya da ↑ tuşuna bas",
     "jump": "Zıpla",
-    "aria": "Bug Koşusu oyunu"
+    "aria": "Bug Koşusu oyunu",
+    "pause": "Duraklat",
+    "paused": "Duraklatıldı",
+    "resume": "Devam",
+    "restart": "Baştan",
+    "exit": "Çık",
+    "sound": "Ses",
+    "record": "Yeni rekor!",
+    "tagline": "Sena bug’lardan kaçıyor"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "about": "Hakkında"
   }
 }
