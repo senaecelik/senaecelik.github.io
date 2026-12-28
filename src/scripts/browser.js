@@ -46,12 +46,12 @@ export function createBrowser(S, D, reduce) {
     <h2>${esc(S.tabs[1])}</h2>${S.edu.map((e) => `<div class="bit"><b>${esc(e[0])}</b><p>${esc(e[1] || '')}</p></div>`).join('')}
     <h2>${esc(S.tabs[2])}</h2>${S.skills.map((k) => `<div class="bit"><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div>`).join('')}
     <h2>${esc(T.email)}</h2><dl class="bkv"><dt>${esc(T.email)}</dt><dd><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></dd></dl>`;
+  let view = 'info';
   const PAGES = { home: [all] };
   function render(id) {
-    const pg = PAGES.home;
-    body.innerHTML = pg[0]();
+    body.innerHTML = view === 'medium' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button>` + writing() : all();
     body.scrollTop = 0;
-    urlEl.textContent = 'senaecelik.github.io';
+    urlEl.textContent = view === 'medium' ? 'medium.com/@senaecelik' : 'senaecelik.github.io';
     cur = id;
   }
   function show(id) {
@@ -70,8 +70,10 @@ export function createBrowser(S, D, reduce) {
     else { selPost = key; if (cur !== 'writing') cur = ''; render('writing'); }
   }
   body.addEventListener('click', (e) => {
+    if (e.target.closest('[data-back]')) { view = 'info'; render(); return; }
     const r = e.target.closest('[data-r]'); if (r) { pick('repo', r.dataset.r); return; }
     const p = e.target.closest('[data-p]'); if (p) pick('post', p.dataset.p);
   });
-  return { show, pick() {}, pane() {}, reload() {} };
+  function medium(on) { view = on === false ? 'info' : 'medium'; render(); }
+  return { show, pick(kind, key) { if (kind === 'post') { selPost = key; medium(); } }, medium, pane() {}, reload() {} };
 }
