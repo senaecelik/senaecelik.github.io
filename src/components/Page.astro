@@ -17,10 +17,9 @@ const repos = await getRepos();
 const mediumIndex = posts.map((p) => ({ id: p.id, title: p.title, date: p.date, url: p.url }));
 
 const appIcon: Record<string, string> = {
-  about: 'user-round', experience: 'briefcase-business', skills: 'layers', projects: 'folder-code',
-  writing: 'pen-line', community: 'users-round', contact: 'mail', settings: 'settings',
+  profile: 'user-round', projects: 'folder-code', writing: 'pen-line', contact: 'mail', settings: 'settings',
 };
-const dockIcon: Record<string, string> = { mail: lucide('mail'), github: brand('github'), linkedin: linkedinMark, medium: brand('medium') };
+const dockIcon: Record<string, string> = { github: brand('github'), linkedin: linkedinMark };
 const dockHref: Record<string, string> = {
   mail: `mailto:${c.contact.email}`,
   github: c.links.find((l) => l.label === 'GitHub')!.url,
@@ -83,7 +82,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             )}
             <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
             <div class="dock">
-              {c.dock.filter((d) => d.id !== 'mail').map((d, i) => (
+              {c.dock.map((d, i) => (
                 <a class={`app d-${d.id}`} href={dockHref[d.id]} aria-label={d.name} style={`--i:${i + 8}`} target="_blank" rel="noopener">
                   <span class="ic" set:html={dockIcon[d.id]} />
                 </a>
@@ -91,30 +90,20 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             </div>
           </div>
 
-          <section class="appscr" id="app-about" data-app="about" aria-label={names.about} inert>
-            <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.about}</h2></header>
+          <section class="appscr" id="app-profile" data-app="profile" aria-label={names.profile} inert>
+            <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.profile}</h2></header>
             <div class="body">
               <div class="who"><div class="av" aria-hidden="true">SÇ</div><div><b>Sena Çelik</b><span>{c.profile.role}</span></div></div>
               <p class="lead" set:html={mark(c.about.lead, 'em')} />
               {c.about.paragraphs.map((t) => <p class="txt">{t}</p>)}
+              <h3 class="sec">{c.experience.title}</h3>
+              {c.experience.items.map((e) => (
+                <article class="card"><small>{e.period}</small><h4>{e.title}</h4><p>{e.text}</p></article>
+              ))}
               <h3 class="sec">{c.profile.eduLabel}</h3>
               <div class="card">{c.experience.education.items.map((t) => <p>{t}</p>)}</div>
-            </div>
-          </section>
-
-          <section class="appscr" id="app-experience" data-app="experience" aria-label={names.experience} inert>
-            <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.experience}</h2></header>
-            <div class="body">
-              {c.experience.items.map((e) => (
-                <article class="card"><small>{e.period}</small><h3>{e.title}</h3><p>{e.text}</p></article>
-              ))}
-            </div>
-          </section>
-
-          <section class="appscr" id="app-skills" data-app="skills" aria-label={names.skills} inert>
-            <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.skills}</h2></header>
-            <div class="body">
-              {c.skills.items.map((s) => <article class="card"><h3>{s.title}</h3><p>{s.text}</p></article>)}
+              <h3 class="sec">{c.skills.title}</h3>
+              <div class="card skl">{c.skills.items.map((s) => <div><b>{s.title}</b><p>{s.text}</p></div>)}</div>
             </div>
           </section>
 
@@ -140,19 +129,10 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.writing}</h2></header>
             <div class="body">
               <p class="sub">{c.writing.source}</p>
-              {c.writing.items.map((a) => (
-                <a class="row plain" href={a.url} target="_blank" rel="noopener" lang="tr">
-                  <span class="rt"><b>{a.title}</b></span><span class="ext" set:html={ic('chevron-right')} />
+              {(posts.length ? posts.map((p) => ({ title: p.title, url: p.url, date: new Intl.DateTimeFormat(c.home.locale, { month: 'long', year: 'numeric' }).format(new Date(p.date)) })) : c.writing.items.map((a) => ({ title: a.title, url: a.url, date: '' }))).map((a) => (
+                <a class="row plain" href={a.url} target="_blank" rel="noopener" lang="tr" data-title={a.title}>
+                  <span class="rt"><b>{a.title}</b>{a.date && <small>{a.date}</small>}</span><span class="ext" set:html={ic('chevron-right')} />
                 </a>
-              ))}
-            </div>
-          </section>
-
-          <section class="appscr" id="app-community" data-app="community" aria-label={names.community} inert>
-            <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.community}</h2></header>
-            <div class="body">
-              {c.writing.community.map((m) => (
-                <article class="card"><p>{m.text}</p><a class="cta" href={m.url} target="_blank" rel="noopener">{m.linkLabel}<span set:html={ic('arrow-up-right')} /></a></article>
               ))}
             </div>
           </section>

@@ -238,3 +238,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .copybtn:active{transform:scale(.97)}.copybtn:hover{border-color:var(--lime)}
 .copybtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .dock{justify-content:space-evenly}
+
+.card h4{font:800 17px/1.2 H;letter-spacing:-.015em;margin:4px 0 6px}
+.card.skl{padding:6px 16px}.card.skl div{padding:11px 0;border-bottom:1px solid var(--app-rule)}.card.skl div:last-child{border-bottom:0}
+.card.skl b{font:800 14px H}.card.skl p{margin-top:2px}
