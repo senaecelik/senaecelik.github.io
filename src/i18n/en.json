@@ -750,23 +750,24 @@
     "path": "/en/resume/",
     "link": "Plain view"
   },
-  "ide": {
-    "console": "Console",
-    "detail": "Details",
-    "files": "Files",
-    "readme": [
-      "# sena_portfolio",
-      "",
-      "This window is a simulation. The site is built with Astro.",
-      "The Dart code here is an illustrative Flutter version of",
-      "each screen on the phone. Open an app on the phone",
-      "and its file opens here.",
-      "",
-      "Article titles, repo names and texts are live data."
-    ],
-    "hot": "hot reload",
-    "zoom": "Open the phone",
-    "close": "Close",
+  "bw": {
+    "now": "Now",
+    "sections": {
+      "about": "About"
+    },
+    "repos": "Repositories",
+    "posts": "Articles",
+    "readOn": "Read on Medium ↗",
+    "openRepo": "Open repository ↗",
+    "all": "All repositories",
+    "allPosts": "All articles",
+    "pickGh": "Hover a repository on the phone to see its details here.",
+    "pickMd": "Hover an article on the phone to read it here.",
+    "gamesTitle": "Games",
+    "controls": "Controls",
+    "best": "Best",
+    "email": "Email",
+    "hello": "Hi, I'm",
     "lamp": "Toggle the lamp (theme)"
   }
 }

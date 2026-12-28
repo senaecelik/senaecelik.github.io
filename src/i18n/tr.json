@@ -750,23 +750,24 @@
     "path": "/ozgecmis/",
     "link": "Sade görünüm"
   },
-  "ide": {
-    "console": "Console",
-    "detail": "Detay",
-    "files": "Dosyalar",
-    "readme": [
-      "# sena_portfolio",
-      "",
-      "Bu pencere bir simülasyon. Site Astro ile yazıldı.",
-      "Buradaki Dart kodu, telefondaki her ekranın Flutter",
-      "karşılığını anlatan örnektir. Telefonda bir uygulama",
-      "açınca ilgili dosya burada açılır.",
-      "",
-      "Yazı başlıkları, depo adları ve metinler canlı veridir."
-    ],
-    "hot": "hot reload",
-    "zoom": "Telefonu aç",
-    "close": "Kapat",
+  "bw": {
+    "now": "Şu an",
+    "sections": {
+      "about": "Hakkımda"
+    },
+    "repos": "Depolar",
+    "posts": "Yazılar",
+    "readOn": "Medium'da oku ↗",
+    "openRepo": "Depoyu aç ↗",
+    "all": "Tüm depolar",
+    "allPosts": "Tüm yazılar",
+    "pickGh": "Soldaki listeden bir depoya gel, ayrıntısı burada açılsın.",
+    "pickMd": "Telefondan bir yazıya gel, metni burada okunsun.",
+    "gamesTitle": "Oyunlar",
+    "controls": "Kontroller",
+    "best": "Rekor",
+    "email": "E-posta",
+    "hello": "Merhaba, ben",
     "lamp": "Lambayı aç/kapat (tema)"
   }
 }

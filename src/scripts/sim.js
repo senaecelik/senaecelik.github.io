@@ -1,5 +1,5 @@
 import { createGame, drawBanners } from './game.js';
-import { createIde } from './ide.js';
+import { createBrowser } from './browser.js';
 import { createMatch } from './match.js';
 import { setVolume } from './audio.js';
 const d = document;
@@ -80,76 +80,18 @@ function logLine(msg) {
   while (logEl.children.length > 8) logEl.removeChild(logEl.firstChild);
 }
 
-// context panel: shows details the phone does not
+// browser window on the monitor: a readable page that follows the phone
 const CTX = JSON.parse(($('ctx-data') || { textContent: '{}' }).textContent);
-const ide = createIde({ ...CTX.ide, repos: CTX.repos, posts: CTX.posts }, reduce);
-const ctxTitle = $('ctx-title');
-const ctxBody = $('ctx-body');
-const fdate = (iso, opts) => (iso ? new Intl.DateTimeFormat(CTX.locale, opts).format(new Date(iso)) : '');
-const kv = (rows) => `<dl class="kv">${rows.map((r) => `<dt>${esc(r[0])}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
-function ctxHow() {
-  ctxTitle.textContent = CTX.how.title;
-  ctxBody.innerHTML = kv(CTX.how.rows.map((r) => [r[0], esc(r[1])]));
-}
-function ctxGh(name) {
-  const g = CTX.gh;
-  ctxTitle.textContent = g.title;
-  const r = (CTX.repos || []).find((x) => x.name === name);
-  if (r) {
-    ctxBody.innerHTML = `<b class="cn">${esc(r.name)}</b><p class="cd">${esc(r.desc || '')}</p>` + kv([[g.lang, esc(r.lang || '—')], [g.stars, String(r.stars)], [g.updated, esc(fdate(r.pushed, { day: 'numeric', month: 'long', year: 'numeric' }))]]) + `<a class="pchip cmd" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(g.open)}</a>`;
-    return;
-  }
-  const by = {};
-  (CTX.repos || []).forEach((x) => { const k = x.lang || '—'; by[k] = (by[k] || 0) + 1; });
-  const list = Object.entries(by).sort((a, b) => b[1] - a[1]);
-  const mx = list.length ? list[0][1] : 1;
-  ctxBody.innerHTML = `<p class="cd">${esc(g.count.replace('{n}', (CTX.repos || []).length))}</p><h5>${esc(g.langs)}</h5>` +
-    list.map(([k, n]) => `<div class="bar"><span><i class="dot l-${esc(k.toLowerCase())}"></i>${esc(k)}</span><u style="--w:${(n / mx) * 100}%"></u><em>${n}</em></div>`).join('') + `<p class="cd mute">${esc(g.pick)}</p>`;
-}
-function ctxMd(id) {
-  const m = CTX.md;
-  ctxTitle.textContent = m.title;
-  const p = (CTX.posts || []).find((x) => x.id === id);
-  if (p) {
-    ctxBody.innerHTML = `<b class="cn">${esc(p.title)}</b>` + kv([[m.date, esc(fdate(p.date, { day: 'numeric', month: 'long', year: 'numeric' }))], [m.read, `${p.min} ${esc(m.min)}`]]) +
-      (p.cats && p.cats.length ? `<h5>${esc(m.topics)}</h5><div class="pchips">${p.cats.map((c) => `<span class="pchip">${esc(c)}</span>`).join('')}</div>` : '') +
-      `<a class="pchip cmd" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(m.open)}</a>`;
-    return;
-  }
-  const by = {};
-  (CTX.posts || []).forEach((x) => (x.cats || []).forEach((k) => { by[k] = (by[k] || 0) + 1; }));
-  const tags = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 14);
-  ctxBody.innerHTML = `<p class="cd">${esc(m.count.replace('{n}', (CTX.posts || []).length))}</p>` +
-    (tags.length ? `<h5>${esc(m.tags)}</h5><div class="pchips">${tags.map(([k, n]) => `<span class="pchip">${esc(k)} · ${n}</span>`).join('')}</div>` : '') + `<p class="cd mute">${esc(m.pick)}</p>`;
-}
-function ctxGame() {
-  ctxTitle.textContent = CTX.game.title;
-  let v = 0;
-  try { v = Number(localStorage.getItem('bugbest') || 0); } catch (e) {}
-  ctxBody.innerHTML = kv(CTX.game.rows.map((r) => [r[0], esc(r[1])]).concat(v > 0 ? [[CTX.game.best, String(v)]] : []));
-}
-function ctxFor(id) {
-  ide.show(locked && !id ? 'lock' : id || 'home');
-  if (!ctxBody) return;
-  if (id === 'projects') ctxGh();
-  else if (id === 'writing') ctxMd();
-  else if (id === 'games' || id === 'game' || id === 'match') ctxGame();
-  else ctxHow();
-}
-d.addEventListener('pointerover', (e) => {
-  if (!ctxBody) return;
+const ide = createBrowser(CTX.site, CTX, reduce);
+function ctxFor(id) { ide.show(locked && !id ? 'lock' : id || 'home'); }
+const hoverPick = (e) => {
   const r = e.target.closest && e.target.closest('#app-projects [data-repo]');
-  if (r) { ctxGh(r.dataset.repo); ide.pane('det'); return; }
+  if (r) { ide.pick('repo', r.dataset.repo); return; }
   const a = e.target.closest && e.target.closest('#app-writing [data-pid]');
-  if (a) { ctxMd(a.dataset.pid); ide.pane('det'); }
-});
-d.addEventListener('focusin', (e) => {
-  if (!ctxBody) return;
-  const r = e.target.closest && e.target.closest('#app-projects [data-repo]');
-  if (r) { ctxGh(r.dataset.repo); ide.pane('det'); return; }
-  const a = e.target.closest && e.target.closest('#app-writing [data-pid]');
-  if (a) { ctxMd(a.dataset.pid); ide.pane('det'); }
-});
+  if (a) ide.pick('post', a.dataset.pid);
+};
+d.addEventListener('pointerover', hoverPick);
+d.addEventListener('focusin', hoverPick);
 ctxFor(null);
 
 // apps
@@ -729,15 +671,6 @@ if (!reduce && matchMedia('(hover: hover)').matches) {
     if (!run) { run = true; last = performance.now(); requestAnimationFrame(loop); }
   });
 }
-
-// file tree: open the matching screen on the phone
-d.querySelectorAll('.ide .tf').forEach((b) => b.addEventListener('click', () => {
-  const f = b.dataset.file;
-  if (f === 'readme') ide.show('readme');
-  else if (f === 'lock') doLock();
-  else if (f === 'home') { if (locked) unlock(); else goHome(); }
-  else openFromCli(f);
-}));
 
 // desk photo: fit the 2000x1125 scene to the viewport; lamp = theme switch
 (() => {
