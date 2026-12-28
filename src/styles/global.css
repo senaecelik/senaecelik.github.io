@@ -488,3 +488,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 :root[data-theme=light] .pchip.cmd{color:#fff}
 #log{font-family:M,ui-monospace,monospace}
 #cli{border-top:1px solid var(--pbd)}
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.logo-h{margin:0;font:inherit;display:contents}
+.hint a{color:inherit;pointer-events:auto;text-decoration:underline;text-underline-offset:3px}

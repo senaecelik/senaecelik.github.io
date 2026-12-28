@@ -1,0 +1,62 @@
+---
+import tr from '../i18n/tr.json';
+import en from '../i18n/en.json';
+const { lang } = Astro.props as { lang: 'tr' | 'en' };
+const c = lang === 'tr' ? tr : en;
+const r = c.resume;
+const site = 'https://senaecelik.github.io';
+const url = site + r.path;
+const home = lang === 'tr' ? '/' : '/en/';
+const alt = { tr: site + '/ozgecmis/', en: site + '/en/resume/' };
+const edu = c.experience.education.items.map((s) => s.split(' — '));
+---
+<!doctype html>
+<html lang={c.lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{r.title}</title>
+  <meta name="description" content={r.desc} />
+  <link rel="canonical" href={url} />
+  <link rel="alternate" hreflang="tr" href={alt.tr} />
+  <link rel="alternate" hreflang="en" href={alt.en} />
+  <link rel="icon" href="/favicon.png" />
+  <style>
+    :root{color-scheme:light dark;--bg:#fff;--ink:#14161a;--mute:#5b6068;--rule:#dcdfe3;--acc:#41520A}
+    @media(prefers-color-scheme:dark){:root{--bg:#0D0E10;--ink:#F2F2EE;--mute:#9a9da3;--rule:#2a2d32;--acc:#D6F54A}}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:720px;margin:0 auto;padding:40px 22px 72px}
+    a{color:var(--acc)}h1{font-size:34px;line-height:1.15;margin:18px 0 4px}h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:40px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+    h3{font-size:16px;margin:18px 0 2px}p{margin:4px 0}.role,.per{color:var(--mute)}ul{padding:0;list-style:none;margin:0}li{margin:0 0 14px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}.chips li{margin:0;padding:3px 10px;border:1px solid var(--rule);border-radius:99px;font-size:14px}
+    nav{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href={home}>{r.back}</a><a href={lang === 'tr' ? '/en/resume/' : '/ozgecmis/'} hreflang={lang === 'tr' ? 'en' : 'tr'}>{lang === 'tr' ? 'English' : 'Türkçe'}</a></nav>
+  <h1>{r.h}</h1>
+  <p class="role">{r.role}</p>
+  <p>{c.about.lead.replace(/[{}]/g, '')}</p>
+  {c.about.paragraphs.map((t) => <p>{t}</p>)}
+
+  <h2>{r.exp}</h2>
+  <ul>{c.experience.items.map((e) => <li><h3>{e.title}</h3><p class="per">{e.period}</p><p>{e.text}</p></li>)}</ul>
+
+  <h2>{r.edu}</h2>
+  <ul>{edu.map((e) => <li><h3>{e[0]}</h3><p>{e[1]}</p></li>)}</ul>
+
+  <h2>{r.skills}</h2>
+  <ul>{c.skills.items.map((g) => <li><h3>{g.title}</h3><p>{g.text}</p></li>)}</ul>
+
+  <h2>{r.certs}</h2>
+  <ul>{c.profile.certs.map((x) => <li><h3>{x.title}</h3><p class="per">{x.sub}</p></li>)}</ul>
+
+  <h2>{r.men}</h2>
+  <ul>{c.profile.mentoring.map((m) => <li><h3>{m.title}</h3><p class="per">{m.period}</p><p>{m.text}</p></li>)}</ul>
+
+  <h2>{r.links}</h2>
+  <ul>{c.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}<li><a href={`mailto:${c.contact.email}`}>{c.contact.email}</a></li></ul>
+</main>
+</body>
+</html>

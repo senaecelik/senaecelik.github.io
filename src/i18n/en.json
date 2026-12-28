@@ -73,7 +73,7 @@
       {
         "year": "2025",
         "period": "2025 — present",
-        "title": "Flutter Developer, Sosmart Teknoloji",
+        "title": "Flutter Developer, SoSmart Teknoloji",
         "text": "New features, bug fixing, performance work and refactors in production Flutter apps, built on Clean Architecture."
       },
       {
@@ -301,7 +301,7 @@
     "experience": [
       {
         "tag": "2025 — PRESENT",
-        "title": "Sosmart Teknoloji",
+        "title": "SoSmart Teknoloji",
         "text": "New features, performance work and refactors in production Flutter apps."
       },
       {
@@ -646,23 +646,6 @@
     "empty": "Could not load repositories — open GitHub.",
     "open": "Open on GitHub"
   },
-  "hud": {
-    "online": "SYSTEM ONLINE",
-    "sys": "SYSTEM STATUS",
-    "fps": "FRAME RATE",
-    "session": "SESSION",
-    "viewport": "WINDOW",
-    "locale": "LOCALE",
-    "theme": "THEME",
-    "net": "NETWORK",
-    "screen": "SCREEN",
-    "build": "BUILD",
-    "on": "ON",
-    "off": "OFF",
-    "home": "Home",
-    "dark": "Dark",
-    "light": "Light"
-  },
   "games": {
     "sub": "Small games from Sena’s world.",
     "play": "Play",
@@ -677,120 +660,6 @@
     "best": "Best",
     "none": "Not played yet",
     "pairs": "6 pairs"
-  },
-  "hud2": {
-    "hint": "Tap to open it on the phone",
-    "profile": {
-      "title": "Profile",
-      "rows": [
-        [
-          "Name",
-          "Sena Çelik"
-        ],
-        [
-          "Role",
-          "Flutter Developer"
-        ],
-        [
-          "Location",
-          "Ankara, Türkiye"
-        ],
-        [
-          "Focus",
-          "Healthcare apps, AI-assisted development"
-        ],
-        [
-          "English",
-          "B1–B2"
-        ]
-      ]
-    },
-    "timeline": {
-      "title": "Timeline",
-      "items": [
-        [
-          "2026 →",
-          "MSc Software Eng. · Hacettepe",
-          1
-        ],
-        [
-          "2025 →",
-          "Flutter Developer · Sosmart",
-          0
-        ],
-        [
-          "2022–25",
-          "Flutter Developer · MİA Teknoloji",
-          0
-        ],
-        [
-          "2020",
-          "Pedagogical Formation · ALKÜ",
-          1
-        ],
-        [
-          "2015–20",
-          "BSc Mathematics · Hacettepe",
-          1
-        ]
-      ]
-    },
-    "skills": {
-      "title": "Skills",
-      "items": [
-        "Flutter",
-        "Dart",
-        "Kotlin",
-        "Swift",
-        "Clean Architecture",
-        "MVVM",
-        "BLoC",
-        "Provider",
-        "Dio",
-        "Firebase",
-        "SignalR",
-        "SQLite",
-        "Cursor",
-        "Claude"
-      ]
-    },
-    "cmds": {
-      "title": "Commands",
-      "items": [
-        [
-          "Profile",
-          "open profile"
-        ],
-        [
-          "GitHub",
-          "open projects"
-        ],
-        [
-          "Medium",
-          "open writing"
-        ],
-        [
-          "Games",
-          "open games"
-        ],
-        [
-          "Lock",
-          "lock"
-        ],
-        [
-          "Dark",
-          "theme dark"
-        ],
-        [
-          "Light",
-          "theme light"
-        ],
-        [
-          "Email",
-          "email"
-        ]
-      ]
-    }
   },
   "ctx": {
     "how": {
@@ -865,5 +734,20 @@
       ],
       "best": "Best"
     }
+  },
+  "resume": {
+    "title": "Sena Çelik — Résumé",
+    "desc": "Sena Çelik, Flutter developer. Experience, education and skills — plain view.",
+    "h": "Sena Çelik",
+    "role": "Flutter Developer | Mobile Software Engineer",
+    "exp": "Experience",
+    "edu": "Education",
+    "skills": "Skills",
+    "certs": "Certificates",
+    "men": "Mentoring and community",
+    "links": "Links",
+    "back": "← Phone view",
+    "path": "/en/resume/",
+    "link": "Plain view"
   }
 }
