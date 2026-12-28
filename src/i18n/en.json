@@ -86,8 +86,8 @@
     "education": {
       "label": "Education",
       "items": [
-        "Hacettepe University — MSc Software Engineering · Feb 2026 – present",
-        "Hacettepe University — BSc Mathematics · 2015 – 2020",
+        "Hacettepe University — MSc Software Engineering · Graduate School of Informatics · Feb 2026 – present",
+        "Hacettepe University — BSc Mathematics · Faculty of Science · 2015 – 2020",
         "Alanya Alaaddin Keykubat University — Pedagogical Formation · 2020",
         "Anadolu University — BA Business Administration (Open Education)"
       ]
@@ -98,36 +98,40 @@
     "title": "Technical skills",
     "items": [
       {
-        "title": "Mobile development",
-        "text": "Flutter, Dart, Kotlin, Swift, Android SDK"
+        "title": "Mobile",
+        "text": "Flutter, Dart"
       },
       {
-        "title": "Architecture and engineering",
-        "text": "Clean Architecture, MVVM, DDD, SOLID, design patterns"
+        "title": "Native",
+        "text": "Kotlin, Swift, Android SDK"
       },
       {
-        "title": "State management",
-        "text": "BLoC, Cubit, Provider, GetX"
+        "title": "Architecture and state management",
+        "text": "Clean Architecture, MVVM, DDD, BLoC/Cubit, Provider, GetX"
       },
       {
-        "title": "Networking and data",
-        "text": "REST API, Dio, SignalR, JSON, Hive, SQLite, caching"
+        "title": "Integration",
+        "text": "RESTful API, Dio, SignalR, Jitsi Meet, Firebase (Firestore, Authentication, Cloud Messaging)"
       },
       {
-        "title": "Backend and services",
-        "text": "Firebase (Firestore, Auth, Cloud Messaging), push notifications"
-      },
-      {
-        "title": "Development tools",
-        "text": "Git, Azure DevOps, CI/CD, FVM, Figma, Sentry, store publishing"
-      },
-      {
-        "title": "Software quality",
-        "text": "Unit testing, widget testing, debugging, code quality"
+        "title": "Data",
+        "text": "Hive, SQLite, caching"
       },
       {
         "title": "AI-assisted development",
         "text": "Cursor, Codex, Claude"
+      },
+      {
+        "title": "Tools",
+        "text": "Git, FVM, Figma, Sentry"
+      },
+      {
+        "title": "Other",
+        "text": "C#, .NET, SQL"
+      },
+      {
+        "title": "Languages",
+        "text": "English (B1–B2)"
       }
     ]
   },
@@ -442,6 +446,38 @@
       "Experience",
       "Education",
       "Skills"
+    ],
+    "certTitle": "Certificates",
+    "certs": [
+      {
+        "title": "Flutter Graduation Certificate",
+        "sub": "Google Game and App Academy · 2022"
+      },
+      {
+        "title": "Android Development Program",
+        "sub": "UP School · 2022"
+      },
+      {
+        "title": "Google Project Management Professional Certificate",
+        "sub": "Coursera · 2022"
+      },
+      {
+        "title": "Developing ASP.NET MVC Web Applications",
+        "sub": "Bilge Adam · 2018"
+      }
+    ],
+    "menTitle": "Mentoring and community",
+    "mentoring": [
+      {
+        "title": "Teaching Assistant · Academy Club",
+        "period": "June 2023 – August 2023",
+        "text": "Followed the Scrum process of 10 project teams and suggested improvements to sprint planning and task distribution."
+      },
+      {
+        "title": "Seyir Mentor · UP School",
+        "period": "July 2023 – December 2023",
+        "text": "Mentored women moving into tech one-on-one on career path, motivation and settling into the program."
+      }
     ]
   },
   "browser": {

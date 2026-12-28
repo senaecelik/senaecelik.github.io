@@ -123,9 +123,15 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
                 {c.experience.items.map((e) => (
                   <article class="card"><small>{e.period}</small><h4>{e.title}</h4><p>{e.text}</p></article>
                 ))}
+                <h3 class="sec">{c.profile.menTitle}</h3>
+                {c.profile.mentoring.map((m) => (
+                  <article class="card"><small>{m.period}</small><h4>{m.title}</h4><p>{m.text}</p></article>
+                ))}
               </div>
               <div class="pan" id="pan-1" role="tabpanel" aria-labelledby="tab-1" hidden>
                 {c.experience.education.items.map((t) => { const [a, b] = t.includes(' — ') ? t.split(' — ') : [t, '']; return <article class="card"><h4>{a}</h4>{b && <p>{b}</p>}</article>; })}
+                <h3 class="sec">{c.profile.certTitle}</h3>
+                {c.profile.certs.map((x) => <article class="card"><h4>{x.title}</h4><p>{x.sub}</p></article>)}
               </div>
               <div class="pan" id="pan-2" role="tabpanel" aria-labelledby="tab-2" hidden>
                 {c.skills.items.map((g) => (

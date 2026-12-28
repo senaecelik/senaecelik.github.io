@@ -86,8 +86,8 @@
     "education": {
       "label": "Eğitim",
       "items": [
-        "Hacettepe Üniversitesi — Yazılım Mühendisliği Yüksek Lisans · Şubat 2026 – devam ediyor",
-        "Hacettepe Üniversitesi — Matematik Lisans · 2015 – 2020",
+        "Hacettepe Üniversitesi — Yazılım Mühendisliği Yüksek Lisans · Bilişim Enstitüsü · Şubat 2026 – devam ediyor",
+        "Hacettepe Üniversitesi — Matematik Lisans · Fen Fakültesi · 2015 – 2020",
         "Alanya Alaaddin Keykubat Üniversitesi — Pedagojik Formasyon · 2020",
         "Anadolu Üniversitesi — İşletme Lisans (AÖF)"
       ]
@@ -98,36 +98,40 @@
     "title": "Teknik yetkinlikler",
     "items": [
       {
-        "title": "Mobil geliştirme",
-        "text": "Flutter, Dart, Kotlin, Swift, Android SDK"
+        "title": "Mobil",
+        "text": "Flutter, Dart"
       },
       {
-        "title": "Mimari ve mühendislik",
-        "text": "Clean Architecture, MVVM, DDD, SOLID, tasarım kalıpları"
+        "title": "Native",
+        "text": "Kotlin, Swift, Android SDK"
       },
       {
-        "title": "State management",
-        "text": "BLoC, Cubit, Provider, GetX"
+        "title": "Mimari ve state management",
+        "text": "Clean Architecture, MVVM, DDD, BLoC/Cubit, Provider, GetX"
       },
       {
-        "title": "Ağ ve veri",
-        "text": "REST API, Dio, SignalR, JSON, Hive, SQLite, caching"
+        "title": "Entegrasyon",
+        "text": "RESTful API, Dio, SignalR, Jitsi Meet, Firebase (Firestore, Authentication, Cloud Messaging)"
       },
       {
-        "title": "Backend ve servisler",
-        "text": "Firebase (Firestore, Auth, Cloud Messaging), push bildirimleri"
+        "title": "Veri",
+        "text": "Hive, SQLite, önbellekleme (caching)"
       },
       {
-        "title": "Geliştirme araçları",
-        "text": "Git, Azure DevOps, CI/CD, FVM, Figma, Sentry, mağaza yayını"
-      },
-      {
-        "title": "Yazılım kalitesi",
-        "text": "Unit test, widget test, hata ayıklama, kod kalitesi"
-      },
-      {
-        "title": "Yapay zekâ destekli",
+        "title": "Yapay zekâ destekli geliştirme",
         "text": "Cursor, Codex, Claude"
+      },
+      {
+        "title": "Araçlar",
+        "text": "Git, FVM, Figma, Sentry"
+      },
+      {
+        "title": "Diğer",
+        "text": "C#, .NET, SQL"
+      },
+      {
+        "title": "Yabancı dil",
+        "text": "İngilizce (B1–B2)"
       }
     ]
   },
@@ -442,6 +446,38 @@
       "Deneyim",
       "Eğitim",
       "Yetkinlikler"
+    ],
+    "certTitle": "Sertifikalar",
+    "certs": [
+      {
+        "title": "Flutter Mezuniyet Sertifikası",
+        "sub": "Google Oyun ve Uygulama Akademisi · 2022"
+      },
+      {
+        "title": "Android Development Program",
+        "sub": "UP School · 2022"
+      },
+      {
+        "title": "Google Project Management Professional Certificate",
+        "sub": "Coursera · 2022"
+      },
+      {
+        "title": "Developing ASP.NET MVC Web Applications",
+        "sub": "Bilge Adam · 2018"
+      }
+    ],
+    "menTitle": "Mentorluk ve topluluk",
+    "mentoring": [
+      {
+        "title": "Eğitim Asistanı · Academy Club",
+        "period": "Haziran 2023 – Ağustos 2023",
+        "text": "10 proje ekibinin Scrum süreçlerini takip ettim, sprint planlama ve görev dağılımı için iyileştirme önerileri sundum."
+      },
+      {
+        "title": "Seyir Mentörü · UP School",
+        "period": "Temmuz 2023 – Aralık 2023",
+        "text": "Teknoloji alanına geçiş yapan kadın katılımcılara kariyer yolu, motivasyon ve programa uyum konularında birebir mentorluk yaptım."
+      }
     ]
   },
   "browser": {
