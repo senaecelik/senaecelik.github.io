@@ -59,10 +59,16 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
   </header>
 
   <main class="stage" id="stage" data-lang={lang} data-locale={c.home.locale} data-hello={c.sim.hello} data-cli={JSON.stringify(c.cli)} data-hire-email={c.contact.email} data-links={JSON.stringify(c.links)}>
-    <aside class="panel pl" aria-hidden="true">
+    <div class="col cl">
+    <aside class="panel" aria-hidden="true">
       <h4>{c.sim.inspector} <i>●</i></h4>
       <div class="pb"><pre id="tree"></pre><p class="note">{c.sim.inspectorNote}</p></div>
     </aside>
+      <aside class="panel ed" aria-hidden="true">
+        <h4><span class="tl3"><i></i><i></i><i></i></span><span>main.dart</span><i>●</i></h4>
+        <div class="pb"><pre id="code"></pre></div>
+      </aside>
+    </div>
 
     <div class="win" aria-hidden="true">
       <span class="tl3"><i></i><i></i><i></i></span><b>{c.sim.window.split(' — ')[0]}</b> — {c.sim.window.split(' — ')[1]}
@@ -275,12 +281,23 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
       <button type="button" id="c-reload" class="hot" aria-label={c.sim.ctrl.reload} title={c.sim.ctrl.reload} set:html={ic('zap')} />
     </div>
 
-    <aside class="panel pr" aria-label={c.sim.console}>
+    <div class="col cr">
+    <aside class="panel" aria-label={c.sim.console}>
       <h4>{c.sim.console} <i>● {c.sim.live}</i></h4>
       <div class="pb"><div id="log" aria-live="off"></div>
         <form id="cli" autocomplete="off"><span aria-hidden="true">$</span><input id="cli-in" type="text" placeholder={c.cli.placeholder} aria-label={c.cli.placeholder} spellcheck="false" autocapitalize="off" /></form>
         <p class="note">{c.sim.consoleNote}</p></div>
     </aside>
+      <aside class="panel src" aria-label="Source control">
+        <h4><span>SOURCE CONTROL</span><i>⎇ main</i></h4>
+        <div class="pb">
+          {repos.slice(0, 6).map((r) => (
+            <a class="repo" href={r.url} target="_blank" rel="noopener"><span class={`dot l-${(r.language || 'x').toLowerCase()}`}></span><b>{r.name}</b><small>{r.language}</small></a>
+          ))}
+          <a class="repo more" href={linkUrl('GitHub')} target="_blank" rel="noopener">{c.gh.sub} ↗</a>
+        </div>
+      </aside>
+    </div>
 
     <p class="hint" aria-hidden="true">{c.sim.hint}</p>
   </main>
