@@ -1,6 +1,6 @@
 # senaecelik.github.io
 
-Sena Çelik'in kişisel portfolyosu. Astro ile yazılmış statik bir site; Türkçe (`/`) ve İngilizce (`/en/`).
+Sena Ercihan Çelik'in kişisel portfolyosu. Astro ile yazılmış statik bir site; Türkçe (`/`) ve İngilizce (`/en/`).
 
 ## İçeriği düzenleme
 

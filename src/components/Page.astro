@@ -61,7 +61,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
 
   <header class="site">
     <div class="wrap">
-      <h1 class="logo-h"><a class="logo" href={home}><span class="seal" aria-hidden="true">SÇ</span>Sena Çelik<span class="vh"> — Flutter Developer</span></a></h1>
+      <h1 class="logo-h"><a class="logo" href={home}><span class="seal" aria-hidden="true">SÇ</span>Sena Ercihan Çelik<span class="vh"> — Flutter Developer</span></a></h1>
     </div>
   </header>
 
@@ -128,7 +128,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
           <section class="appscr" id="app-profile" data-app="profile" aria-label={names.profile} inert>
             <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.profile}</h2></header>
             <div class="body">
-              <div class="who"><div class="av" aria-hidden="true">SÇ</div><div><b>Sena Çelik</b><span>{c.profile.role}</span></div></div>
+              <div class="who"><div class="av" aria-hidden="true">SÇ</div><div><b>Sena Ercihan Çelik</b><span>{c.profile.role}</span></div></div>
               <p class="lead" set:html={mark(c.about.lead, 'em')} />
               <div class="tabs" role="tablist" aria-label={names.profile}>
                 {c.profile.tabs.map((t, i) => <button class="tab" type="button" role="tab" id={`tab-${i}`} aria-controls={`pan-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t}</button>)}
