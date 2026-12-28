@@ -786,17 +786,20 @@
       {
         "name": "MIA-MED",
         "desc": "MIA-MED hospital information system mobile app",
-        "url": "https://play.google.com/store/apps/details?id=com.MiaMedMobile"
+        "url": "https://play.google.com/store/apps/details?id=com.MiaMedMobile",
+        "icon": "/img/apps/mia-med.webp"
       },
       {
         "name": "TOBB ETÜ Health",
         "desc": "Comprehensive health management app",
-        "url": "https://play.google.com/store/apps/details?id=com.miateknoloji.health.tobbetu"
+        "url": "https://play.google.com/store/apps/details?id=com.miateknoloji.health.tobbetu",
+        "icon": "/img/apps/tobb-etu.webp"
       },
       {
         "name": "Ev Diyalizi",
         "desc": "Track dialysis sessions, appointments, tests and diet in one place.",
-        "url": "https://play.google.com/store/apps/details?id=com.miateknoloji.evdiyalizi"
+        "url": "https://play.google.com/store/apps/details?id=com.miateknoloji.evdiyalizi",
+        "icon": "/img/apps/ev-diyalizi.webp"
       }
     ]
   }
