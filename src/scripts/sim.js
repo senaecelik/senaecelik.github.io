@@ -66,8 +66,8 @@ tick();
 setInterval(tick, 15000);
 
 // inspector + console
-const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', games: 'GamesScreen', game: 'GameScreen', match: 'MatchScreen', settings: 'SettingsScreen' };
-const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing', github: 'projects', bulmaca: 'match', memory: 'match', arcade: 'games', oyunlar: 'games' };
+const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', store: 'StoreScreen', contact: 'ContactScreen', games: 'GamesScreen', game: 'GameScreen', match: 'MatchScreen', settings: 'SettingsScreen' };
+const alias = { apps: 'store', uygulamalar: 'store', play: 'store', about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing', github: 'projects', bulmaca: 'match', memory: 'match', arcade: 'games', oyunlar: 'games' };
 const appId = (h) => (screens[h] ? h : alias[h] || null);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -642,36 +642,6 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     if (h) setTimeout(() => openApp(h, null, true), reduce ? 0 : 1500);
   }),
 );
-
-// wand sparks around the phone
-if (!reduce && matchMedia('(hover: hover)').matches) {
-  const cv = $('spark');
-  const cx = cv.getContext('2d');
-  let P = [];
-  let run = false;
-  let last = 0;
-  const size = () => {
-    cv.width = innerWidth * devicePixelRatio;
-    cv.height = innerHeight * devicePixelRatio;
-    cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-  };
-  size();
-  addEventListener('resize', size);
-  const loop = (t) => {
-    const dt = Math.min(0.05, (t - last) / 1000);
-    last = t;
-    cx.clearRect(0, 0, innerWidth, innerHeight);
-    P = P.filter((p) => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 30 * dt; p.l -= dt * 1.4; return p.l > 0; });
-    P.forEach((p) => { cx.globalAlpha = Math.max(0, p.l); cx.fillStyle = p.w ? '#F2F2EE' : '#D6F54A'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.3); cx.fill(); });
-    if (P.length) requestAnimationFrame(loop); else { run = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
-  };
-  addEventListener('mousemove', (e) => {
-    if (mobile() || e.target.closest('.phone,.panel,.ctrls,header')) return;
-    for (let i = 0; i < 2; i++) P.push({ x: e.clientX + (Math.random() - 0.5) * 8, y: e.clientY + (Math.random() - 0.5) * 8, vx: (Math.random() - 0.5) * 50, vy: -10 - Math.random() * 40, l: 1, r: 1 + Math.random() * 1.8, w: Math.random() < 0.35 });
-    if (P.length > 90) P.splice(0, P.length - 90);
-    if (!run) { run = true; last = performance.now(); requestAnimationFrame(loop); }
-  });
-}
 
 // desk photo: fit the 2000x1125 scene to the viewport; lamp = theme switch
 (() => {

@@ -57,6 +57,7 @@ const gridApps = [
   { id: 'linkedin', name: 'LinkedIn', icon: linkedinMark, cls: 'd-linkedin', href: linkUrl('LinkedIn') },
 ];
 const dockApps = [
+  { id: 'store', name: byId('store').name, icon: lucide('layout-grid'), cls: 't7' },
   { id: 'contact', name: byId('contact').name, icon: lucide('mail'), cls: 't4' },
   { id: 'games', name: byId('games').name, icon: lucide('gamepad-2'), cls: 't5' },
   { id: 'settings', name: byId('settings').name, icon: lucide('settings'), cls: 't6' },
@@ -73,7 +74,6 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
 ---
 <Base lang={lang}>
   <a class="skip" href="#glass">{c.ui.skip}</a>
-  <canvas id="spark" aria-hidden="true"></canvas>
 
   <header class="site">
     <div class="wrap">
@@ -199,6 +199,19 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
               {(posts.length ? posts.map((p) => ({ id: p.id, title: p.title, url: p.url, date: new Intl.DateTimeFormat(c.home.locale, { month: 'long', year: 'numeric' }).format(new Date(p.date)) })) : c.writing.items.map((a) => ({ title: a.title, url: a.url, date: '' }))).map((a) => (
                 <a class="row plain" href={a.url} target="_blank" rel="noopener" lang="tr" data-title={a.title} data-pid={a.id}>
                   <span class="rt"><b>{a.title}</b>{a.date && <small>{a.date}</small>}</span><span class="ext" set:html={ic('chevron-right')} />
+                </a>
+              ))}
+            </div>
+          </section>
+
+          <section class="appscr" id="app-store" data-app="store" aria-label={names.store} inert>
+            <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.store}</h2></header>
+            <div class="body">
+              <p class="sub">{c.store.sub}</p>
+              {c.store.items.map((a) => (
+                <a class="row plain store" href={a.url} target="_blank" rel="noopener">
+                  <span class="stic" aria-hidden="true">{a.name.slice(0, 1)}</span>
+                  <span class="rt"><b>{a.name}</b><em>{a.desc}</em><small>{c.store.open}</small></span><span class="ext" set:html={ic('arrow-up-right')} />
                 </a>
               ))}
             </div>
