@@ -401,12 +401,7 @@
     "widget": "ŞİMDİ",
     "locale": "tr-TR",
     "latest": "SON YAZI",
-    "done": "Bitti",
-    "gw": {
-      "label": "OYUN · BUG KOŞUSU",
-      "best": "Rekor",
-      "none": "Hadi oyna"
-    }
+    "done": "Bitti"
   },
   "apps": [
     {
@@ -428,18 +423,6 @@
     {
       "id": "contact",
       "name": "İletişim"
-    },
-    {
-      "id": "games",
-      "name": "Oyunlar"
-    },
-    {
-      "id": "game",
-      "name": "Bug Koşusu"
-    },
-    {
-      "id": "match",
-      "name": "Bulmaca"
     },
     {
       "id": "settings",
@@ -549,7 +532,6 @@
       "help · bu liste",
       "open <uygulama> · profile,",
       "projects, writing, contact, settings",
-      "games",
       "home · lock · reload · clear",
       "theme dark|light · lang tr|en",
       "whoami · email · github",
@@ -583,63 +565,6 @@
     "brightness": "Parlaklık",
     "volume": "Ses"
   },
-  "game": {
-    "title": "Bug Koşusu",
-    "start": "Başla",
-    "over": "Bug’a yakalandın",
-    "score": "SKOR",
-    "best": "EN İYİ",
-    "again": "Tekrar",
-    "hint": "Ekrana dokun, boşluk ya da ↑ tuşuna bas",
-    "jump": "Zıpla",
-    "aria": "Bug Koşusu oyunu",
-    "pause": "Duraklat",
-    "paused": "Duraklatıldı",
-    "resume": "Devam",
-    "restart": "Baştan",
-    "exit": "Çık",
-    "sound": "Ses",
-    "record": "Yeni rekor!",
-    "tagline": "Sena bug’lardan kaçıyor",
-    "match": {
-      "btn": "Bulmaca",
-      "title": "Beni tanı",
-      "pick": "İki kartı çevir, eşleşenlerden bir şey öğren.",
-      "moves": "HAMLE",
-      "pairs": "EŞLEŞME",
-      "restart": "Yeniden",
-      "back": "Menü",
-      "done": "Hepsini buldun!",
-      "doneText": "Tanışmış olduk. Yazmak istersen İletişim uygulaması hazır.",
-      "cards": [
-        {
-          "label": "Flutter",
-          "fact": "Flutter ve Dart ile iOS ve Android için mobil uygulamalar geliştiriyorum."
-        },
-        {
-          "label": "BLoC",
-          "fact": "State management'ta BLoC/Cubit, Provider ve GetX kullandım."
-        },
-        {
-          "label": "Firebase",
-          "fact": "Firestore, Authentication ve Cloud Messaging ile çalıştım."
-        },
-        {
-          "label": "Hacettepe",
-          "fact": "Hacettepe'de Matematik lisansı yaptım, şimdi Yazılım Mühendisliği yüksek lisansındayım."
-        },
-        {
-          "label": "Medium",
-          "fact": "Medium'da Flutter ve yapay zekâ destekli geliştirme üzerine yazıyorum."
-        },
-        {
-          "label": "Mentor",
-          "fact": "UP School'da Seyir Mentörü olarak teknolojiye geçen kadınlara destek oldum."
-        }
-      ],
-      "aria": "Bulmaca"
-    }
-  },
   "settings": {
     "title": "Ayarlar",
     "about": "Hakkında"
@@ -649,21 +574,6 @@
     "sub": "github.com/senaecelik",
     "empty": "Depolar yüklenemedi, GitHub’da aç.",
     "open": "GitHub’da aç"
-  },
-  "games": {
-    "sub": "Küçük oyunlar, Sena’nın dünyasından.",
-    "play": "Oyna",
-    "bug": [
-      "Bug Koşusu",
-      "Sena bug’lardan kaçıyor. Zıpla, hayatta kal."
-    ],
-    "match": [
-      "Bulmaca",
-      "Kartları eşleştir, Sena’yı tanı."
-    ],
-    "best": "Rekor",
-    "none": "Henüz oynamadın",
-    "pairs": "6 çift"
   },
   "ctx": {
     "how": {
@@ -715,28 +625,6 @@
       "min": "dk",
       "topics": "Konular",
       "open": "Yazıyı aç ↗"
-    },
-    "game": {
-      "title": "Oyun kontrolleri",
-      "rows": [
-        [
-          "Boşluk · ↑ · dokun",
-          "Zıpla"
-        ],
-        [
-          "P",
-          "Duraklat"
-        ],
-        [
-          "Esc",
-          "Çık"
-        ],
-        [
-          "Bulmaca",
-          "Kartı çevirmek için dokun"
-        ]
-      ],
-      "best": "Rekor"
     }
   },
   "resume": {
@@ -767,7 +655,6 @@
     "allPosts": "Tüm yazılar",
     "pickGh": "Soldaki listeden bir depoya gel, ayrıntısı burada açılsın.",
     "pickMd": "Telefondan bir yazıya gel, metni burada okunsun.",
-    "gamesTitle": "Oyunlar",
     "controls": "Kontroller",
     "best": "Rekor",
     "email": "E-posta",
@@ -775,12 +662,10 @@
     "lamp": "Lambayı aç/kapat (tema)",
     "back": "← Hakkımda",
     "nb": "Defter — Medium yazıları",
-    "fig": "Oyunlar",
     "nbh": "Yazılarım",
     "nbx": "Kapat",
     "tagLamp": "Lamba",
-    "tagNb": "Defter",
-    "tagFig": "Oyunlar"
+    "tagNb": "Defter"
   },
   "store": {
     "sub": "Geliştirdiğim mobil uygulamalar. Google Play'de açılır.",

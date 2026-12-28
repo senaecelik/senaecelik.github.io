@@ -401,12 +401,7 @@
     "widget": "NOW",
     "locale": "en-US",
     "latest": "LATEST POST",
-    "done": "Done",
-    "gw": {
-      "label": "GAME · BUG RUN",
-      "best": "Best",
-      "none": "Let’s play"
-    }
+    "done": "Done"
   },
   "apps": [
     {
@@ -428,18 +423,6 @@
     {
       "id": "contact",
       "name": "Contact"
-    },
-    {
-      "id": "games",
-      "name": "Games"
-    },
-    {
-      "id": "game",
-      "name": "Bug Run"
-    },
-    {
-      "id": "match",
-      "name": "Memory"
     },
     {
       "id": "settings",
@@ -549,7 +532,6 @@
       "help · this list",
       "open <app> · profile,",
       "projects, writing, contact, settings",
-      "games",
       "home · lock · reload · clear",
       "theme dark|light · lang tr|en",
       "whoami · email · github",
@@ -583,63 +565,6 @@
     "brightness": "Brightness",
     "volume": "Volume"
   },
-  "game": {
-    "title": "Bug Run",
-    "start": "Play",
-    "over": "A bug got you",
-    "score": "SCORE",
-    "best": "BEST",
-    "again": "Retry",
-    "hint": "Tap the screen, press space or ↑",
-    "jump": "Jump",
-    "aria": "Bug Run game",
-    "pause": "Pause",
-    "paused": "Paused",
-    "resume": "Resume",
-    "restart": "Restart",
-    "exit": "Exit",
-    "sound": "Sound",
-    "record": "New record!",
-    "tagline": "Sena runs from the bugs",
-    "match": {
-      "btn": "Memory",
-      "title": "Get to know me",
-      "pick": "Flip two cards, learn something from every match.",
-      "moves": "MOVES",
-      "pairs": "PAIRS",
-      "restart": "Restart",
-      "back": "Menu",
-      "done": "You found them all!",
-      "doneText": "Now we have met. The Contact app is ready if you want to write.",
-      "cards": [
-        {
-          "label": "Flutter",
-          "fact": "I build mobile apps for iOS and Android with Flutter and Dart."
-        },
-        {
-          "label": "BLoC",
-          "fact": "For state management I have used BLoC/Cubit, Provider and GetX."
-        },
-        {
-          "label": "Firebase",
-          "fact": "I have worked with Firestore, Authentication and Cloud Messaging."
-        },
-        {
-          "label": "Hacettepe",
-          "fact": "I studied Mathematics at Hacettepe and I am doing my MSc in Software Engineering there."
-        },
-        {
-          "label": "Medium",
-          "fact": "I write on Medium about Flutter and AI-assisted development."
-        },
-        {
-          "label": "Mentor",
-          "fact": "At UP School I mentored women moving into tech."
-        }
-      ],
-      "aria": "Memory"
-    }
-  },
   "settings": {
     "title": "Settings",
     "about": "About"
@@ -649,21 +574,6 @@
     "sub": "github.com/senaecelik",
     "empty": "Could not load repositories — open GitHub.",
     "open": "Open on GitHub"
-  },
-  "games": {
-    "sub": "Small games from Sena’s world.",
-    "play": "Play",
-    "bug": [
-      "Bug Run",
-      "Sena runs from the bugs. Jump and survive."
-    ],
-    "match": [
-      "Memory",
-      "Match the cards, get to know Sena."
-    ],
-    "best": "Best",
-    "none": "Not played yet",
-    "pairs": "6 pairs"
   },
   "ctx": {
     "how": {
@@ -715,28 +625,6 @@
       "min": "min",
       "topics": "Topics",
       "open": "Open article ↗"
-    },
-    "game": {
-      "title": "Game controls",
-      "rows": [
-        [
-          "Space · ↑ · tap",
-          "Jump"
-        ],
-        [
-          "P",
-          "Pause"
-        ],
-        [
-          "Esc",
-          "Exit"
-        ],
-        [
-          "Memory",
-          "Tap a card to flip it"
-        ]
-      ],
-      "best": "Best"
     }
   },
   "resume": {
@@ -767,7 +655,6 @@
     "allPosts": "All articles",
     "pickGh": "Hover a repository on the phone to see its details here.",
     "pickMd": "Hover an article on the phone to read it here.",
-    "gamesTitle": "Games",
     "controls": "Controls",
     "best": "Best",
     "email": "Email",
@@ -775,12 +662,10 @@
     "lamp": "Toggle the lamp (theme)",
     "back": "← About",
     "nb": "Notebook — Medium articles",
-    "fig": "Games",
     "nbh": "My articles",
     "nbx": "Close",
     "tagLamp": "Lamp",
-    "tagNb": "Notebook",
-    "tagFig": "Games"
+    "tagNb": "Notebook"
   },
   "store": {
     "sub": "Mobile apps I have built. Opens on Google Play.",

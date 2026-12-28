@@ -35,11 +35,6 @@ export function createBrowser(S, D, reduce) {
     return `<h1>Medium</h1><p class="br">${esc(D.md.count.replace('{n}', posts.length))}</p>${art}<h2>${esc(T.posts)}</h2><div class="blist bcol">${posts.map((x) => `<button type="button" data-p="${esc(x.id)}"${x.id === selPost ? ' class="on"' : ''}>${esc(x.title)}</button>`).join('')}</div>`;
   };
   const contact = () => `<h1>${esc(S.name)}</h1><p class="br">${esc(S.role)}</p><dl class="bkv"><dt>${esc(T.email)}</dt><dd><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></dd></dl>${links}`;
-  const games = () => {
-    let v = 0;
-    try { v = Number(localStorage.getItem('bugbest') || 0); } catch (e) {}
-    return `<h1>${esc(T.gamesTitle)}</h1><p class="br">${esc(D.game.title)}</p><dl class="bkv">${D.game.rows.map((r) => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}${v > 0 ? `<dt>${esc(D.game.best)}</dt><dd>${v}</dd>` : ''}</dl>`;
-  };
 
   const all = () => `<h1>${esc(S.name)}</h1><p class="br">${esc(S.role)}</p><p class="bl0">${esc(S.lead)}</p>${S.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${links}
     <h2>${esc(S.tabs[0])}</h2>${S.exp.map((e) => `<div class="bit"><b>${esc(e.title)}</b><span>${esc(e.period)}</span><p>${esc(e.text)}</p></div>`).join('')}
