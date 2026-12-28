@@ -12,11 +12,14 @@ const sdone = sheet.querySelector('.sdone');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile = () => innerWidth <= 960;
 const locale = stage.dataset.locale;
+const lang = stage.dataset.lang;
 const names = JSON.parse(glass.dataset.names);
 const mediumIndex = JSON.parse($('medium-index').textContent || '[]');
 
 let current = null;
 let stack = [];
+let locked = false;
+const lock = $('lock');
 const sheetOpen = () => sheet.classList.contains('open');
 
 // theme
@@ -43,7 +46,10 @@ function tick() {
   const t = fmt({ hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
   $('clock').textContent = t;
   $('clock-sb').textContent = t;
+  $('clock-lock').textContent = t;
+  const dt = fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(now);
   $('date').textContent = fmt({ weekday: 'short', day: 'numeric', month: 'long' }).format(now);
+  $('date-lock').textContent = dt;
 }
 tick();
 setInterval(tick, 15000);
@@ -53,7 +59,9 @@ const screens = { about: 'ProfileScreen', experience: 'ExperienceScreen', skills
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function renderTree() {
   let lines;
-  if (!current) {
+  if (locked) {
+    lines = ['Scaffold', '├ *LockScreen', '│ ├ ClockWidget', '│ └ NotificationCard', '└ HomeIndicator'];
+  } else if (!current) {
     lines = ['Scaffold', '├ HomeScreen', '│ ├ *AtAGlance', '│ ├ *NowWidget', '│ ├ AppGrid', '│ │ └ AppIcon ×8', '│ └ Dock(4)', '└ HomeIndicator'];
   } else {
     lines = ['Navigator', '├ HomeScreen', `└ *${screens[current]}`, `   ├ AppBar(title: "${names[current]}")`, '   └ ListView'];
@@ -88,7 +96,10 @@ function openApp(id, from, popped) {
   home.inert = true;
   glass.classList.add('in-app');
   current = id;
-  if (!popped) history.pushState({ app: id }, '', '#' + id);
+  if (!popped) {
+    if (history.state && history.state.app) history.replaceState({ app: id }, '', '#' + id);
+    else history.pushState({ app: id }, '', '#' + id);
+  }
   logLine(`tap → ${names[id]}`);
   logLine(`push /${id}`);
   renderTree();
@@ -111,7 +122,10 @@ function closeApp(popped, silent) {
     const btn = home.querySelector(`[data-open="${was}"]`);
     if (btn) setTimeout(() => btn.focus({ preventScroll: true }), 300);
   }
-  if (!popped && history.state && history.state.app) history.back();
+  if (!popped) {
+    if (history.state && history.state.app) history.back();
+    else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  }
 }
 function goHome() {
   if (sheetOpen()) { closeSheet(); return; }
@@ -130,7 +144,13 @@ addEventListener('popstate', () => {
   if (screens[h]) openApp(h, null, true);
   else closeApp(true);
 });
-d.addEventListener('keydown', (e) => { if (e.key === 'Escape') goHome(); });
+d.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (e.target && e.target.id === 'cli-in') { e.target.blur(); return; }
+    goHome();
+  }
+  if (e.key === 'ArrowUp' && locked && !(e.target && e.target.id === 'cli-in')) unlock();
+});
 
 // in-phone browser
 const hostOf = (u) => new URL(u).hostname.replace(/^www\./, '');
@@ -216,6 +236,38 @@ glass.addEventListener('click', (e) => {
   browse(href, { title: a.dataset.title || a.textContent.trim(), desc: a.dataset.desc || '' });
 });
 
+// lock screen
+function unlock(silent) {
+  if (!locked) return;
+  locked = false;
+  lock.classList.add('gone');
+  lock.inert = true;
+  home.inert = false;
+  try { sessionStorage.setItem('unlocked', '1'); } catch (e) {}
+  d.body.classList.remove('booted');
+  void d.body.offsetWidth;
+  d.body.classList.add('booted');
+  if (!silent) logLine('unlock');
+  renderTree();
+}
+function doLock() {
+  if (locked) return;
+  if (sheetOpen()) closeSheet(true);
+  closeApp(false, true);
+  locked = true;
+  root.classList.remove('skiplock');
+  lock.classList.remove('gone');
+  lock.inert = false;
+  home.inert = true;
+  logLine('screen = lock');
+  renderTree();
+}
+$('unlock').addEventListener('click', () => unlock());
+$('c-lock').addEventListener('click', doLock);
+let ly = null;
+lock.addEventListener('pointerdown', (e) => { ly = e.clientY; });
+lock.addEventListener('pointerup', (e) => { if (ly !== null && ly - e.clientY > 40) unlock(); ly = null; });
+
 // hot reload
 function boot() {
   d.body.classList.remove('booted');
@@ -233,6 +285,62 @@ $('c-reload').addEventListener('click', () => {
   boot();
   setTimeout(() => { toast.textContent = phone.dataset.toastDone; logLine('ok'); }, 900);
   setTimeout(() => toast.classList.remove('show'), 2000);
+});
+
+
+// interactive console
+const cli = JSON.parse(stage.dataset.cli || '{}');
+const cliIn = $('cli-in');
+const hist = [];
+let hi = 0;
+function say(html, cls) {
+  const row = d.createElement('div');
+  if (cls) row.className = cls;
+  row.innerHTML = html;
+  logEl.appendChild(row);
+  while (logEl.children.length > 40) logEl.removeChild(logEl.firstChild);
+}
+function reveal(fn) {
+  if (locked) { unlock(); setTimeout(fn, 650); } else fn();
+}
+function openFromCli(id) {
+  reveal(() => { if (sheetOpen()) closeSheet(true); openApp(id, home.querySelector(`[data-open="${id}"]`)); });
+}
+function run(raw) {
+  const parts = raw.trim().split(/\s+/);
+  const cmd = parts[0].toLowerCase();
+  const arg = (parts[1] || '').toLowerCase();
+  const link = (label) => d.querySelector(`.dock a[aria-label="${label}"]`);
+  const apps = Object.keys(screens);
+  if (cmd === 'help' || cmd === '?') (cli.help || []).forEach((l) => say(esc(l)));
+  else if (cmd === 'open') apps.includes(arg) ? openFromCli(arg) : say(esc(cli.openUsage));
+  else if (apps.includes(cmd)) openFromCli(cmd);
+  else if (cmd === 'home') reveal(() => { if (sheetOpen()) closeSheet(true); closeApp(); });
+  else if (cmd === 'lock') doLock();
+  else if (cmd === 'reload') $('c-reload').click();
+  else if (cmd === 'clear') logEl.innerHTML = '';
+  else if (cmd === 'theme') (arg === 'dark' || arg === 'light') ? setTheme(arg) : say(esc(cli.themeUsage));
+  else if (cmd === 'lang') (arg === 'tr' || arg === 'en') ? (arg === lang ? say('ok') : (location.href = arg === 'tr' ? '/' : '/en/')) : say(esc(cli.langUsage));
+  else if (cmd === 'whoami') say(esc(cli.whoami));
+  else if (cmd === 'email') say(esc(stage.dataset.hireEmail));
+  else if (['github', 'linkedin', 'medium'].includes(cmd)) reveal(() => browse(link(cmd === 'github' ? 'GitHub' : cmd === 'linkedin' ? 'LinkedIn' : 'Medium').href));
+  else if (cmd === 'sudo') { say(esc(cli.hire)); openFromCli('contact'); }
+  else say(esc((cli.notFound || '').replace('{cmd}', cmd)));
+  logEl.scrollTop = logEl.scrollHeight;
+}
+$('cli').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const raw = cliIn.value.trim();
+  cliIn.value = '';
+  if (!raw) return;
+  hist.push(raw);
+  hi = hist.length;
+  say(`<i>$</i> ${esc(raw)}`, 'cmd');
+  run(raw);
+});
+cliIn.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowUp' && hist.length) { hi = Math.max(0, hi - 1); cliIn.value = hist[hi]; e.preventDefault(); }
+  if (e.key === 'ArrowDown' && hist.length) { hi = Math.min(hist.length, hi + 1); cliIn.value = hist[hi] || ''; e.preventDefault(); }
 });
 
 // fit + tilt
@@ -255,14 +363,18 @@ if (!reduce && matchMedia('(hover: hover)').matches) {
 }
 
 // intro
+locked = !root.classList.contains('skiplock');
+lock.inert = !locked;
+home.inert = locked;
+if (!locked) lock.classList.add('gone');
 renderTree();
 logLine(stage.dataset.hello);
 logLine(`locale = ${locale.replace('-', '_')}`);
 (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(() =>
   requestAnimationFrame(() => {
     d.body.classList.add('go');
-    d.body.classList.add('booted');
     const h = location.hash.slice(1);
+    if (!locked) d.body.classList.add('booted');
     if (screens[h]) setTimeout(() => openApp(h, null, true), reduce ? 0 : 1500);
   }),
 );

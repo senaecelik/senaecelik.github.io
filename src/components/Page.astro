@@ -33,6 +33,8 @@ const widgetLines = exp0.title.split(', ');
 const ic = (n: string) => lucide(n);
 const names = Object.fromEntries(c.apps.map((a) => [a.id, a.name]));
 const cards = c.browser.cards as Record<string, any>;
+const latest = posts[0];
+const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(latest.date)) : '';
 ---
 <Base lang={lang}>
   <a class="skip" href="#glass">{c.ui.skip}</a>
@@ -49,7 +51,7 @@ const cards = c.browser.cards as Record<string, any>;
     </div>
   </header>
 
-  <main class="stage" id="stage" data-lang={lang} data-locale={c.home.locale} data-hello={c.sim.hello}>
+  <main class="stage" id="stage" data-lang={lang} data-locale={c.home.locale} data-hello={c.sim.hello} data-cli={JSON.stringify(c.cli)} data-hire-email={c.contact.email}>
     <aside class="panel pl" aria-hidden="true">
       <h4>{c.sim.inspector} <i>●</i></h4>
       <div class="pb"><pre id="tree"></pre><p class="note">{c.sim.inspectorNote}</p></div>
@@ -79,6 +81,12 @@ const cards = c.browser.cards as Record<string, any>;
                 </button>
               ))}
             </div>
+            {latest && (
+              <a class="latest" href={latest.url} target="_blank" rel="noopener" data-title={latest.title}>
+                <span class="ll"><small>{c.home.latest} · MEDIUM</small><b lang="tr">{latest.title}</b><em>{latestDate}</em></span>
+                <span class="ext" set:html={ic('arrow-up-right')} />
+              </a>
+            )}
             <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
             <div class="dock">
               {c.dock.map((d, i) => (
@@ -181,6 +189,14 @@ const cards = c.browser.cards as Record<string, any>;
             </div>
           </section>
 
+          <div class="lock" id="lock">
+            <svg class="wall" viewBox="0 0 336 716" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-opacity=".08"><circle cx="300" cy="640" r="60"/><circle cx="300" cy="640" r="110"/><circle cx="300" cy="640" r="160"/><circle cx="300" cy="640" r="210"/><circle cx="300" cy="640" r="260"/><circle cx="300" cy="640" r="310"/></g><circle cx="222" cy="556" r="5" class="wdot"/></svg>
+            <div class="ldate" id="date-lock">&nbsp;</div>
+            <div class="ltime" id="clock-lock">9:41</div>
+            <div class="notif" role="status"><div class="ni" aria-hidden="true">SÇ</div><div class="nt"><small><span>{c.lock.app}</span><span>{c.lock.now}</span></small><b>{c.lock.title}</b><p>{c.lock.text}</p></div></div>
+            <button class="unlock" id="unlock" type="button"><span set:html={ic('chevron-up')} />{c.lock.hint}</button>
+          </div>
+
           <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Browser" aria-hidden="true" inert data-done={c.browser.done} data-loading={c.browser.loading} data-read={c.browser.readOn} data-article={c.browser.articles} data-note={c.browser.embedNote} data-open={c.browser.openIn} data-back={c.browser.back} data-medium-title={c.browser.mediumTitle} data-medium-sub={c.browser.mediumSub}>
             <div class="sbar">
               <button class="sdone" type="button">{c.browser.done}</button>
@@ -199,14 +215,17 @@ const cards = c.browser.cards as Record<string, any>;
 
     <div class="ctrls">
       <button type="button" id="c-home" aria-label={c.sim.ctrl.home} title={c.sim.ctrl.home} set:html={ic('house')} />
+      <button type="button" id="c-lock" aria-label={c.sim.ctrl.lock} title={c.sim.ctrl.lock} set:html={ic('lock')} />
       <button type="button" id="c-theme" aria-label={c.sim.ctrl.appearance} title={c.sim.ctrl.appearance} set:html={ic('sun-moon')} />
       <a id="c-lang" href={other.href} hreflang={lang === 'tr' ? 'en' : 'tr'} aria-label={c.sim.ctrl.language} title={c.sim.ctrl.language}><span set:html={ic('languages')} /></a>
       <button type="button" id="c-reload" class="hot" aria-label={c.sim.ctrl.reload} title={c.sim.ctrl.reload} set:html={ic('zap')} />
     </div>
 
-    <aside class="panel pr" aria-hidden="true">
+    <aside class="panel pr" aria-label={c.sim.console}>
       <h4>{c.sim.console} <i>● {c.sim.live}</i></h4>
-      <div class="pb"><div id="log"></div><p class="note">{c.sim.consoleNote}</p></div>
+      <div class="pb"><div id="log" aria-live="off"></div>
+        <form id="cli" autocomplete="off"><span aria-hidden="true">$</span><input id="cli-in" type="text" placeholder={c.cli.placeholder} aria-label={c.cli.placeholder} spellcheck="false" autocapitalize="off" /></form>
+        <p class="note">{c.sim.consoleNote}</p></div>
     </aside>
 
     <p class="hint" aria-hidden="true">{c.sim.hint}</p>

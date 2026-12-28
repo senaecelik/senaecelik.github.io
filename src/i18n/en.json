@@ -376,13 +376,14 @@
       "home": "Home",
       "appearance": "Toggle appearance",
       "language": "Switch language",
-      "reload": "Hot reload"
+      "reload": "Hot reload",
+      "lock": "Lock screen"
     },
     "inspector": "WIDGET INSPECTOR",
     "console": "DEBUG CONSOLE",
     "live": "live",
     "inspectorNote": "The widget tree of the open screen shows up here.",
-    "consoleNote": "Every tap lands here as a line.",
+    "consoleNote": "Every tap lands here as a line. Try typing help.",
     "hint": "Tap an app · the bar at the bottom goes home",
     "reloading": "Hot reload…",
     "reloaded": "Reloaded",
@@ -390,7 +391,8 @@
   },
   "home": {
     "widget": "NOW",
-    "locale": "en-US"
+    "locale": "en-US",
+    "latest": "LATEST POST"
   },
   "apps": [
     {
@@ -487,5 +489,31 @@
         "cta": "Open in browser"
       }
     }
+  },
+  "lock": {
+    "hint": "Swipe up to open",
+    "app": "PORTFOLIO",
+    "now": "now",
+    "title": "Sena Çelik",
+    "text": "Welcome! Swipe up and explore the apps."
+  },
+  "cli": {
+    "placeholder": "type a command, e.g. help",
+    "help": [
+      "help · this list",
+      "open <app> · about, experience,",
+      "skills, projects, writing,",
+      "community, contact, settings",
+      "home · lock · reload · clear",
+      "theme dark|light · lang tr|en",
+      "whoami · email · github",
+      "linkedin · medium"
+    ],
+    "notFound": "command not found: {cmd} (try help)",
+    "whoami": "Sena Çelik — Flutter Developer | Mobile Software Engineer",
+    "themeUsage": "usage: theme dark|light",
+    "langUsage": "usage: lang tr|en",
+    "openUsage": "usage: open <app>",
+    "hire": "permission granted → opening contact"
   }
 }
