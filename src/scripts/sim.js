@@ -36,7 +36,6 @@ function setTheme(t) {
   logLine(`appearance = ${t}`);
 }
 d.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
-$('c-theme').addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
 syncTheme();
 
 // clock + date
@@ -134,7 +133,6 @@ function goHome() {
 d.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => openApp(b.dataset.open, b)));
 d.querySelectorAll('.appscr .back').forEach((b) => b.addEventListener('click', goHome));
 $('indicator').addEventListener('click', goHome);
-$('c-home').addEventListener('click', () => { if (sheetOpen()) closeSheet(true); goHome(); });
 let sy = null;
 $('indicator').addEventListener('pointerdown', (e) => { sy = e.clientY; });
 addEventListener('pointerup', (e) => { if (sy !== null && sy - e.clientY > 28) goHome(); sy = null; });
@@ -235,6 +233,20 @@ glass.addEventListener('click', (e) => {
   e.preventDefault();
   browse(href, { title: a.dataset.title || a.textContent.trim(), desc: a.dataset.desc || '' });
 });
+
+// copy email
+$('copy').addEventListener('click', () => {
+  const btn = $('copy');
+  const done = () => { const t = $('toast'); t.textContent = btn.dataset.done; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); logLine('clipboard ← email'); };
+  if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.email).then(done, done); else done();
+});
+
+// language suggestion on the lock screen
+(() => {
+  const n = $('lnotif');
+  const bl = (navigator.language || '').toLowerCase();
+  if (n && (n.dataset.match === 'tr' ? !bl.startsWith('tr') : bl.startsWith('tr'))) n.hidden = false;
+})();
 
 // lock screen
 function unlock(silent) {

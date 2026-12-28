@@ -241,7 +241,9 @@
   "contact": {
     "label": "06",
     "title": "Hiring for a Flutter role? Let’s talk.",
-    "email": "senaecelik@gmail.com"
+    "email": "senaecelik@gmail.com",
+    "copy": "Copy email",
+    "copied": "Copied"
   },
   "links": [
     {
@@ -495,7 +497,15 @@
     "app": "PORTFOLIO",
     "now": "now",
     "title": "Sena Çelik",
-    "text": "Welcome! Swipe up and explore the apps."
+    "text": "Welcome! Swipe up and explore the apps.",
+    "lang": {
+      "app": "LANGUAGE",
+      "title": "Türkçe?",
+      "text": "Bu portfolyo Türkçe de var.",
+      "cta": "Türkçe’ye geç",
+      "href": "/",
+      "match": "en"
+    }
   },
   "cli": {
     "placeholder": "type a command, e.g. help",

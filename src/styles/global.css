@@ -145,7 +145,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .read ul,.read ol{padding-left:20px;margin-bottom:12px}.read a{color:var(--app-lime-ink);text-decoration:underline;text-underline-offset:3px}
 .skel{height:14px;border-radius:7px;background:var(--app-rule);margin-bottom:12px;animation:sk 1.2s infinite alternate}
 @keyframes sk{from{opacity:.4}to{opacity:1}}
-.toast{position:absolute;left:50%;top:58px;transform:translate(-50%,-30px);opacity:0;background:#000d;color:#F2F2EE;font:600 12px M;padding:8px 14px;border-radius:99px;z-index:40;pointer-events:none;transition:transform .4s var(--spring),opacity .3s}
+.toast{position:absolute;left:50%;top:100px;transform:translate(-50%,-30px);opacity:0;background:#000d;color:#F2F2EE;font:600 12px M;padding:8px 14px;border-radius:99px;z-index:40;pointer-events:none;transition:transform .4s var(--spring),opacity .3s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .indicator{position:absolute;bottom:0;left:0;right:0;height:26px;z-index:35;display:flex;align-items:center;justify-content:center}
 .indicator:after{content:"";width:128px;height:5px;border-radius:9px;background:var(--wall-ink);opacity:.85;transition:background .3s}
@@ -228,3 +228,13 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
  *{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
  .phone{opacity:1;translate:none;rotate:none}.glass{opacity:1}.app{opacity:1;transform:none}
 }
+
+.notif[hidden]{display:none}
+.lnotif{margin-top:10px;animation-delay:1.35s;color:inherit}
+.ni.alt{background:#2A2D31;color:var(--lime)}.ni.alt svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lnotif u{color:var(--lime);text-decoration:none;font-weight:700}
+:root[data-theme=light] .lnotif u{color:#41520A}
+.copybtn{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;background:var(--app-card);border:1px solid var(--app-rule);border-radius:14px;padding:13px;font:700 13.5px H;transition:transform .2s,border-color .2s}
+.copybtn:active{transform:scale(.97)}.copybtn:hover{border-color:var(--lime)}
+.copybtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dock{justify-content:space-evenly}
