@@ -1,8 +1,14 @@
 export type Repo = { name: string; url: string; description: string; language: string; stars: number; pushed: string };
 
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+const DIR = join(process.cwd(), 'src', 'data', 'cache');
+const CACHE = join(DIR, 'github.json');
+const readCache = () => { try { return JSON.parse(readFileSync(CACHE, 'utf8')); } catch { return []; } };
+const writeCache = (v: unknown[]) => { try { mkdirSync(DIR, { recursive: true }); writeFileSync(CACHE, JSON.stringify(v, null, 1)); } catch {} };
 let cache: Promise<Repo[]> | null = null;
 
-async function load(): Promise<Repo[]> {
+async function fetchRepos(): Promise<Repo[]> {
   try {
     const headers: Record<string, string> = { accept: 'application/vnd.github+json', 'user-agent': 'portfolio-build' };
     if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
@@ -17,6 +23,12 @@ async function load(): Promise<Repo[]> {
   } catch {
     return [];
   }
+}
+
+async function load(): Promise<Repo[]> {
+  const fresh = await fetchRepos();
+  if (fresh.length) { writeCache(fresh); return fresh; }
+  return readCache();
 }
 
 export const getRepos = () => (cache ??= load());

@@ -61,7 +61,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
 
   <header class="site">
     <div class="wrap">
-      <a class="logo" href={home}><span class="seal" aria-hidden="true">SÇ</span>Sena Çelik</a>
+      <h1 class="logo-h"><a class="logo" href={home}><span class="seal" aria-hidden="true">SÇ</span>Sena Çelik<span class="vh"> — Flutter Developer</span></a></h1>
     </div>
   </header>
 
@@ -330,7 +330,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
       </aside>
     </div>
 
-    <p class="hint" aria-hidden="true">{c.sim.hint}</p>
+    <p class="hint"><span aria-hidden="true">{c.sim.hint}</span> · <a href={c.resume.path}>{c.resume.link}</a></p>
   </main>
 
   <div id="tpl-cards" hidden>

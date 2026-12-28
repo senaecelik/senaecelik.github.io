@@ -69,20 +69,7 @@ const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing:
 const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing', github: 'projects', bulmaca: 'match', memory: 'match', arcade: 'games', oyunlar: 'games' };
 const appId = (h) => (screens[h] ? h : alias[h] || null);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-function renderTree() {
-  if (!$('tree')) return;
-  let lines;
-  if (locked) {
-    lines = ['Scaffold', '├ *LockScreen', '│ ├ ClockWidget', '│ └ NotificationCard', '└ HomeIndicator'];
-  } else if (!current) {
-    lines = ['Scaffold', '├ HomeScreen', '│ ├ *AtAGlance', '│ ├ *NowWidget', '│ ├ AppGrid', '│ │ └ AppIcon ×8', '│ └ Dock(4)', '└ HomeIndicator'];
-  } else {
-    lines = ['Navigator', '├ HomeScreen', `└ *${screens[current]}`, `   ├ AppBar(title: "${names[current]}")`, '   └ ListView'];
-  }
-  if (typeof ccOpen === 'function' && ccOpen()) lines.push('   └ *ControlCenter');
-  if (sheetOpen()) lines.push('   └ *WebSheet(host: ' + ($('shost').textContent || '') + ')');
-  $('tree').innerHTML = lines.map((l) => (l[0] === '*' || l.includes('└ *') || l.includes('├ *') ? `<span class="hl">${esc(l.replace('*', ''))}</span>` : esc(l))).join('\n');
-}
+
 const logEl = $('log');
 function logLine(msg) {
   const t = new Date().toTimeString().slice(0, 8);
@@ -191,7 +178,6 @@ function openApp(id, from, popped) {
   ctxFor(id);
   logLine(`tap → ${names[id]}`);
   logLine(`push /${id}`);
-  renderTree();
   setTimeout(() => scr.querySelector('.back').focus({ preventScroll: true }), 420);
 }
 function closeApp(popped, silent) {
@@ -211,7 +197,6 @@ function closeApp(popped, silent) {
   if (!silent) ctxFor(null);
   if (!silent) {
     logLine(`pop /${was}`);
-    renderTree();
     const btn = home.querySelector(`[data-open="${was}"]`);
     if (btn) setTimeout(() => btn.focus({ preventScroll: true }), 300);
   }
@@ -293,7 +278,6 @@ function paint(info) {
     $('sext').href = info.url;
     sdone.textContent = stack.length > 1 ? sheet.dataset.back : sheet.dataset.done;
     sbody.innerHTML = `<div class="bcard"><div class="bic off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><path d="M3 3l18 18"/></svg></div><h2>${sheet.dataset.offTitle}</h2><p class="bt">${sheet.dataset.offText}</p><button class="cta big" id="retry" type="button">${sheet.dataset.retry}</button><button class="cta big ghost" id="opencc" type="button">${sheet.dataset.cc}</button></div>`;
-    renderTree();
     return;
   }
   $('shost').textContent = info.host;
@@ -329,7 +313,6 @@ function paint(info) {
     sbody.querySelector('.bh').textContent = info.host;
     sbody.querySelector('.bt').textContent = info.desc;
   }
-  renderTree();
 }
 function browse(url, meta = {}) {
   const info = route(url, meta);
@@ -348,7 +331,7 @@ function closeSheet(silent) {
   sheet.inert = true;
   sheet.setAttribute('aria-hidden', 'true');
   stack = [];
-  if (!silent) { logLine('pop /web'); renderTree(); }
+  if (!silent) { logLine('pop /web'); }
 }
 sbody.addEventListener('click', (e) => {
   if (e.target.closest('#retry')) { if (online) paint(stack[stack.length - 1]); else { const b = e.target.closest('#retry'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); } }
@@ -393,7 +376,6 @@ function unlock(silent) {
   void d.body.offsetWidth;
   d.body.classList.add('booted');
   if (!silent) logLine('unlock');
-  renderTree();
 }
 function doLock() {
   if (locked) return;
@@ -405,13 +387,15 @@ function doLock() {
   lock.inert = false;
   home.inert = true;
   logLine('screen = lock');
-  renderTree();
 }
 $('unlock').addEventListener('click', () => unlock());
 $('c-lock').addEventListener('click', doLock);
 let ly = null;
 lock.addEventListener('pointerdown', (e) => { ly = e.clientY; });
-lock.addEventListener('pointerup', (e) => { if (ly !== null && ly - e.clientY > 40) unlock(); ly = null; });
+lock.addEventListener('pointerup', (e) => {
+  if (ly !== null && (ly - e.clientY > 40 || (Math.abs(ly - e.clientY) < 6 && !e.target.closest('a,button,input')))) unlock();
+  ly = null;
+});
 
 // profile tabs
 (() => {
@@ -602,79 +586,6 @@ $('t-air').classList.remove('on'); $('t-air').setAttribute('aria-pressed', 'fals
 $('s-bright').addEventListener('input', (e) => { glass.style.setProperty('--bright', (e.target.value / 100).toFixed(2)); });
 $('s-vol').addEventListener('input', (e) => { setVolume(e.target.value / 100); });
 
-// HUD telemetry (real values from the browser)
-(() => {
-  const st = d.querySelector('.stat');
-  if (!st || !matchMedia('(min-width:1260px)').matches) return;
-  const t0 = performance.now();
-  const hist = [];
-  let frames = 0;
-  let mark = t0;
-  const set = (id, v) => { const el = $(id); if (el.textContent !== v) el.textContent = v; };
-  const scr = () => (current ? names[current] : st.dataset.home);
-  function slow() {
-    const sec = Math.floor((performance.now() - t0) / 1000);
-    set('st-up', `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`);
-    set('st-vp', `${innerWidth}×${innerHeight}`);
-    set('st-loc', (root.lang || 'tr') === 'tr' ? 'tr_TR' : 'en_US');
-    set('st-theme', root.dataset.theme === 'light' ? st.dataset.light : st.dataset.dark);
-    set('st-net', online ? st.dataset.on : st.dataset.off);
-    set('st-scr', scr());
-  }
-  function tick(now) {
-    frames++;
-    if (now - mark >= 500) {
-      const fps = Math.round((frames * 1000) / (now - mark));
-      frames = 0; mark = now;
-      hist.push(fps); if (hist.length > 40) hist.shift();
-      set('st-fps', String(fps));
-      const mx = Math.max(60, ...hist);
-      $('st-graph').setAttribute('points', hist.map((v, i) => `${(i / 39) * 120},${(24 - (v / mx) * 22).toFixed(1)}`).join(' '));
-    }
-    requestAnimationFrame(tick);
-  }
-  slow();
-  setInterval(slow, 1000);
-  requestAnimationFrame(tick);
-})();
-
-// code panel
-const CODE = `// main.dart
-class SenaApp extends StatelessWidget {
-  const SenaApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Portfolio(
-      name: 'Sena Çelik',
-      role: 'Flutter Developer',
-      city: 'Ankara',
-      stack: ['Flutter', 'Dart', 'BLoC'],
-      theme: ThemeMode.system,
-    );
-  }
-}`;
-const codeEl = $('code');
-function hl(src) {
-  return src.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/(\/\/.*)|('[^']*')|(\b(?:class|extends|const|return|super|true|false|void)\b)|(@override)|(\b[A-Z]\w*\b)/g,
-      (m, c, st, k, a, t) => `<span class="${c ? 'c' : st ? 's' : k || a ? 'k' : 't'}">${m}</span>`);
-}
-let typeTimer = 0;
-function typeCode() {
-  if (!codeEl) return;
-  clearInterval(typeTimer);
-  if (reduce) { codeEl.innerHTML = hl(CODE); return; }
-  let n = 0;
-  codeEl.innerHTML = '<span class="cur"></span>';
-  typeTimer = setInterval(() => {
-    n += 2;
-    codeEl.innerHTML = hl(CODE.slice(0, n)) + '<span class="cur"></span>';
-    if (n >= CODE.length) { clearInterval(typeTimer); codeEl.innerHTML = hl(CODE) + '<span class="cur"></span>'; }
-  }, 28);
-}
-setTimeout(typeCode, 1400);
-
 // hot reload
 function boot() {
   d.body.classList.remove('booted');
@@ -686,10 +597,8 @@ $('c-reload').addEventListener('click', () => {
   toast.textContent = phone.dataset.toastReload;
   toast.classList.add('show');
   logLine('hot reload');
-  typeCode();
   if (sheetOpen()) closeSheet(true);
   closeApp(false, true);
-  renderTree();
   boot();
   setTimeout(() => { toast.textContent = phone.dataset.toastDone; logLine('ok'); }, 900);
   setTimeout(() => toast.classList.remove('show'), 2000);
@@ -778,7 +687,6 @@ locked = !root.classList.contains('skiplock');
 lock.inert = !locked;
 home.inert = locked;
 if (!locked) lock.classList.add('gone');
-renderTree();
 logLine(stage.dataset.hello);
 logLine(`locale = ${locale.replace('-', '_')}`);
 (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(() =>

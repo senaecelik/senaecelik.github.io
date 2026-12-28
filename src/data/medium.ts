@@ -3,6 +3,12 @@ import sanitizeHtml from 'sanitize-html';
 export type MediumPost = { id: string; title: string; url: string; date: string; html: string; cats: string[]; min: number };
 
 const FEED = 'https://medium.com/feed/@senaecelik';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+const DIR = join(process.cwd(), 'src', 'data', 'cache');
+const CACHE = join(DIR, 'medium.json');
+const readCache = () => { try { return JSON.parse(readFileSync(CACHE, 'utf8')); } catch { return []; } };
+const writeCache = (v: unknown[]) => { try { mkdirSync(DIR, { recursive: true }); writeFileSync(CACHE, JSON.stringify(v, null, 1)); } catch {} };
 let cache: Promise<MediumPost[]> | null = null;
 
 export const postId = (url: string): string | null => {
@@ -21,7 +27,7 @@ const clean = (html: string) =>
     },
   });
 
-async function load(): Promise<MediumPost[]> {
+async function fetchPosts(): Promise<MediumPost[]> {
   try {
     const res = await fetch(FEED, { headers: { 'user-agent': 'Mozilla/5.0 (portfolio build)' } });
     if (!res.ok) return [];
@@ -51,6 +57,12 @@ async function load(): Promise<MediumPost[]> {
   } catch {
     return [];
   }
+}
+
+async function load(): Promise<MediumPost[]> {
+  const fresh = await fetchPosts();
+  if (fresh.length) { writeCache(fresh); return fresh; }
+  return readCache();
 }
 
 export const getPosts = () => (cache ??= load());
