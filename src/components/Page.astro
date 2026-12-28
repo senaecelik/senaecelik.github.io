@@ -97,9 +97,10 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
     </section>
         <i class="glare"></i>
       </div>
-      <button type="button" class="hot nb" id="nb" aria-label={c.bw.nb} title={c.bw.nb}></button>
-      <button type="button" class="hot fig" id="fig" aria-label={c.bw.fig} title={c.bw.fig}></button>
-      <button type="button" class="lamp" id="lamp" aria-label={c.bw.lamp} title={c.bw.lamp}><i></i></button>
+      <button type="button" class="hs nb" id="nb" aria-label={c.bw.nb} title={c.bw.nb}><span class="tg">{c.bw.tagNb}</span></button>
+      <button type="button" class="hs fig" id="fig" aria-label={c.bw.fig} title={c.bw.fig}><span class="tg">{c.bw.tagFig}</span></button>
+      <button type="button" class="lamp" id="lamp" aria-label={c.bw.lamp} title={c.bw.lamp}><i></i><span class="tg"><b>{c.bw.tagLamp}</b><u class="lsw"><s></s></u></span></button>
+      <i class="flash" id="flash" aria-hidden="true"></i>
     <div class="rig" id="rig">
       <div class="phone" id="phone" data-toast-reload={c.sim.reloading} data-toast-done={c.sim.reloaded}>
         <div class="glass" id="glass" data-names={JSON.stringify({ ...names, home: lang === 'tr' ? 'Ana ekran' : 'Home' })}>
