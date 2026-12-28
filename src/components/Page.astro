@@ -34,6 +34,17 @@ const dockHref: Record<string, string> = {
   medium: c.links.find((l) => l.label === 'Medium')!.url,
 };
 const linkUrl = (l: string) => c.links.find((x) => x.label === l)!.url;
+
+const L = (k: string, w = 1, cls = '') => ({ k, w, cls });
+const kbRows = [
+  [L('Escape', 1.25, 'fn'), ...['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'].map((f) => L(f, 1, 'fn')), L('', 1.25, 'fn')],
+  [...['"','1','2','3','4','5','6','7','8','9','0','*','-'].map((x) => L(x)), L('Backspace', 1.5, 'm')],
+  [L('Tab', 1.5, 'm'), ...['q','w','e','r','t','y','u','ı','o','p','ğ','ü'].map((x) => L(x)), L('Enter', 1, 'm')],
+  [L('CapsLock', 1.75, 'm'), ...['a','s','d','f','g','h','j','k','l','ş','i',','].map((x) => L(x)), L('Enter', 1.75, 'm')],
+  [L('Shift', 1.25, 'm'), L('<'), ...['z','x','c','v','b','n','m','ö','ç','.'].map((x) => L(x)), L('Shift', 2.25, 'm')],
+  [L('fn', 1, 'm'), L('Control', 1, 'm'), L('Alt', 1, 'm'), L('Meta', 1.25, 'm'), L(' ', 6.5), L('Meta', 1.25, 'm'), L('Alt', 1, 'm'), L('ArrowLeft', 1.5, 'm')],
+];
+const kbLabel: Record<string, string> = { Escape: 'esc', Backspace: '⌫', Tab: '⇥', Enter: '⏎', CapsLock: '⇪', Shift: '⇧', Control: 'ctrl', Alt: 'opt', Meta: 'cmd', ArrowLeft: '◂ ▾ ▸', fn: 'fn', ' ': '' };
 const byId = (id: string) => c.apps.find((a) => a.id === id)!;
 const gridApps = [
   { id: 'profile', name: byId('profile').name, icon: lucide('user-round'), cls: 't1' },
@@ -67,6 +78,8 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
   </header>
 
   <main class="stage" id="stage" data-lang={lang} data-locale={c.home.locale} data-hello={c.sim.hello} data-cli={JSON.stringify(c.cli)} data-hire-email={c.contact.email} data-links={JSON.stringify(c.links)}>
+    <div class="desk">
+      <div class="mon"><div class="mon-in"><i class="cam"></i>
     <section class="ide" aria-label="IDE">
       <div class="ide-bar"><span class="tl3"><i></i><i></i><i></i></span><b>sena_portfolio</b><em id="ide-path"></em></div>
       <div class="ide-body">
@@ -90,6 +103,14 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
         <div class="pane ctx" id="pane-det" hidden><div id="ctx-title" class="ctxt"></div><div id="ctx-body"></div></div>
       </div>
     </section>
+      </div></div>
+      <div class="stand"><i class="neck"></i><i class="foot"></i></div>
+      <div class="mat" aria-hidden="true">
+        <div class="kbw"><div class="kb">{kbRows.map((row, i) => (<div class={`kr${i === 0 ? ' f' : ''}`}>{row.map((k) => <span class={`key ${k.cls}`} data-k={k.k} style={`flex:${k.w}`}>{k.k.length === 1 && k.k !== ' ' ? k.k.toLocaleUpperCase('tr') : (kbLabel[k.k] ?? k.k)}</span>)}</div>))}</div></div>
+        <div class="mouse"></div>
+      </div>
+    </div>
+
 
     <div class="win" aria-hidden="true">
       <span class="tl3"><i></i><i></i><i></i></span><b>{c.sim.window.split(' — ')[0]}</b> — {c.sim.window.split(' — ')[1]}
