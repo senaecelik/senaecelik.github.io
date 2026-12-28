@@ -764,6 +764,9 @@
       "",
       "Article titles, repo names and texts are live data."
     ],
-    "hot": "hot reload"
+    "hot": "hot reload",
+    "zoom": "Open the phone",
+    "close": "Close",
+    "lamp": "Toggle the lamp (theme)"
   }
 }
