@@ -376,13 +376,14 @@
       "home": "Ana ekran",
       "appearance": "Görünümü değiştir",
       "language": "Dili değiştir",
-      "reload": "Hot reload"
+      "reload": "Hot reload",
+      "lock": "Ekranı kilitle"
     },
     "inspector": "WIDGET INSPECTOR",
     "console": "DEBUG CONSOLE",
     "live": "canlı",
     "inspectorNote": "Açık ekranın widget ağacı burada görünür.",
-    "consoleNote": "Her dokunuş buraya bir satır olarak düşer.",
+    "consoleNote": "Her dokunuş buraya bir satır olarak düşer. help yazabilirsin.",
     "hint": "Bir uygulamaya dokun · alttaki çizgi ana ekrana döner",
     "reloading": "Hot reload…",
     "reloaded": "Yeniden yüklendi",
@@ -390,7 +391,8 @@
   },
   "home": {
     "widget": "ŞİMDİ",
-    "locale": "tr-TR"
+    "locale": "tr-TR",
+    "latest": "SON YAZI"
   },
   "apps": [
     {
@@ -487,5 +489,31 @@
         "cta": "Tarayıcıda aç"
       }
     }
+  },
+  "lock": {
+    "hint": "Açmak için yukarı kaydır",
+    "app": "PORTFOLYO",
+    "now": "şimdi",
+    "title": "Sena Çelik",
+    "text": "Hoş geldin! Yukarı kaydır, uygulamaları keşfet."
+  },
+  "cli": {
+    "placeholder": "komut yaz, örn. help",
+    "help": [
+      "help · bu liste",
+      "open <uygulama> · about, experience,",
+      "skills, projects, writing,",
+      "community, contact, settings",
+      "home · lock · reload · clear",
+      "theme dark|light · lang tr|en",
+      "whoami · email · github",
+      "linkedin · medium"
+    ],
+    "notFound": "komut bulunamadı: {cmd} (help yaz)",
+    "whoami": "Sena Çelik — Flutter Developer | Mobile Software Engineer",
+    "themeUsage": "kullanım: theme dark|light",
+    "langUsage": "kullanım: lang tr|en",
+    "openUsage": "kullanım: open <uygulama>",
+    "hire": "izin verildi → iletişim açılıyor"
   }
 }
