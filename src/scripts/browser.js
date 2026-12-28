@@ -46,10 +46,10 @@ export function createBrowser(S, D, reduce) {
     <h2>${esc(S.tabs[1])}</h2>${S.edu.map((e) => `<div class="bit"><b>${esc(e[0])}</b><p>${esc(e[1] || '')}</p></div>`).join('')}
     <h2>${esc(S.tabs[2])}</h2>${S.skills.map((k) => `<div class="bit"><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div>`).join('')}
     <h2>${esc(T.email)}</h2><dl class="bkv"><dt>${esc(T.email)}</dt><dd><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></dd></dl>`;
-  let view = 'info';
+  let view = 'info', cardIdx = [], cardTitle = '';
   const PAGES = { home: [all] };
   function render(id) {
-    body.innerHTML = view === 'medium' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button>` + writing() : all();
+    body.innerHTML = view === 'card' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button><h1>${esc(cardTitle)}</h1>` + cardIdx.map((i) => `<div class="bit"><b>${esc(S.skills[i].title)}</b><p>${esc(S.skills[i].text)}</p></div>`).join('') : view === 'medium' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button>` + writing() : all();
     body.scrollTop = 0;
     urlEl.textContent = view === 'medium' ? 'medium.com/@senaecelik' : 'senaecelik.github.io';
     cur = id;
@@ -74,6 +74,7 @@ export function createBrowser(S, D, reduce) {
     const r = e.target.closest('[data-r]'); if (r) { pick('repo', r.dataset.r); return; }
     const p = e.target.closest('[data-p]'); if (p) pick('post', p.dataset.p);
   });
+  function card(idx, title) { view = 'card'; cardIdx = idx; cardTitle = title; render(); }
   function medium(on) { view = on === false ? 'info' : 'medium'; render(); }
-  return { show, pick(kind, key) { if (kind === 'post') { selPost = key; medium(); } }, medium, pane() {}, reload() {} };
+  return { show, pick(kind, key) { if (kind === 'post') { selPost = key; medium(); } }, medium, card, info() { view = 'info'; render(); }, pane() {}, reload() {} };
 }

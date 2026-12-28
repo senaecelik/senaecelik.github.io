@@ -687,6 +687,26 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   nbo.addEventListener('click', (e) => { if (e.target === nbo) nbClose(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !nbo.hidden) { e.stopPropagation(); nbClose(); } }, true);
   $('fig').addEventListener('click', () => openFromCli('games'));
+  const dk = $('mdock');
+  const dkSet = (b) => { dk.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); };
+  dk.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-dk]');
+    if (!b) return;
+    const k = b.dataset.dk;
+    b.classList.remove('bounce');
+    void b.offsetWidth;
+    b.classList.add('bounce');
+    beep(460, 0.04, 'triangle', 0.03);
+    dkSet(b);
+    if (k === 'finder') ide.info();
+    else if (k === 'chrome') ide.medium();
+    else if (k === 'xcode') ide.card([0, 1], 'Xcode');
+    else if (k === 'sim') { if (locked) unlock(); else goHome(); }
+    else if (k === 'cursor') ide.card([5], 'Cursor');
+    else if (k === 'claude') ide.card([5], 'Claude');
+    else if (k === 'figma') ide.card([6], 'Figma');
+    else if (k === 'github') openFromCli('projects');
+  });
   const flash = $('flash');
   $('lamp').addEventListener('click', () => {
     setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
