@@ -777,7 +777,10 @@
     "nb": "Notebook — Medium articles",
     "fig": "Games",
     "nbh": "My articles",
-    "nbx": "Close"
+    "nbx": "Close",
+    "tagLamp": "Lamp",
+    "tagNb": "Notebook",
+    "tagFig": "Games"
   },
   "store": {
     "sub": "Mobile apps I have built. Opens on Google Play.",

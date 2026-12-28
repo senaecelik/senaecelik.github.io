@@ -1,7 +1,7 @@
 import { createGame, drawBanners } from './game.js';
 import { createBrowser } from './browser.js';
 import { createMatch } from './match.js';
-import { setVolume } from './audio.js';
+import { setVolume, beep } from './audio.js';
 const d = document;
 const root = d.documentElement;
 const $ = (id) => d.getElementById(id);
@@ -664,21 +664,37 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   fit();
   addEventListener('resize', fit);
   const nbo = $('nbo');
-  const nbClose = () => { nbo.hidden = true; $('nb').focus({ preventScroll: true }); };
+  const shut = () => {
+    if (reduce) { nbo.hidden = true; return; }
+    nbo.classList.add('out');
+    beep(300, 0.05, 'triangle', 0.04);
+    setTimeout(() => { nbo.hidden = true; nbo.classList.remove('out'); }, 300);
+  };
+  const nbClose = () => { shut(); $('nb').focus({ preventScroll: true }); };
   $('nb').addEventListener('click', () => {
     $('nbl').innerHTML = (CTX.posts || []).map((x, i) => `<li><button type="button" data-p="${esc(x.id)}"><i>${i + 1}.</i><span>${esc(x.title)}</span><em>${esc(fdate(x.date, { month: 'short', year: 'numeric' }))}</em></button></li>`).join('');
     nbo.hidden = false;
+    beep(520, 0.05, 'triangle', 0.04);
     nbo.querySelector('button[data-p]')?.focus({ preventScroll: true });
   });
   $('nbl').addEventListener('click', (e) => {
     const b = e.target.closest('[data-p]');
     if (!b) return;
     ide.pick('post', b.dataset.p);
-    nbo.hidden = true;
+    shut();
   });
   $('nbx').addEventListener('click', nbClose);
   nbo.addEventListener('click', (e) => { if (e.target === nbo) nbClose(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !nbo.hidden) { e.stopPropagation(); nbClose(); } }, true);
   $('fig').addEventListener('click', () => openFromCli('games'));
-  $('lamp').addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
+  const flash = $('flash');
+  $('lamp').addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+    if (reduce) return;
+    flash.className = 'flash';
+    void flash.offsetWidth;
+    flash.className = 'flash ' + (root.dataset.theme === 'light' ? 'off' : 'on');
+    beep(root.dataset.theme === 'light' ? 380 : 620, 0.06, 'square', 0.04);
+    setTimeout(() => beep(root.dataset.theme === 'light' ? 250 : 880, 0.05, 'square', 0.035), 70);
+  });
 })();

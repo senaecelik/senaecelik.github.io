@@ -777,7 +777,10 @@
     "nb": "Defter — Medium yazıları",
     "fig": "Oyunlar",
     "nbh": "Yazılarım",
-    "nbx": "Kapat"
+    "nbx": "Kapat",
+    "tagLamp": "Lamba",
+    "tagNb": "Defter",
+    "tagFig": "Oyunlar"
   },
   "store": {
     "sub": "Geliştirdiğim mobil uygulamalar. Google Play'de açılır.",
