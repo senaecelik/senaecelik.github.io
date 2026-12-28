@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import tr from '../i18n/tr.json';
+import en from '../i18n/en.json';
+
+const { lang } = Astro.props as { lang: 'tr' | 'en' };
+const c = lang === 'tr' ? tr : en;
+const site = 'https://senaecelik.github.io';
+const urls = { tr: `${site}/`, en: `${site}/en/` };
+const canonical = urls[lang];
+const image = `${site}/og-image.png`;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Sena Çelik',
+  jobTitle: lang === 'tr' ? 'Flutter Geliştirici | Mobil Yazılım Mühendisi' : 'Flutter Developer | Mobile Software Engineer',
+  url: urls[lang],
+  sameAs: c.links.map((l) => l.url),
+  knowsAbout: ['Flutter', 'Dart', 'Clean Architecture', 'BLoC', 'REST API'],
+};
+---
+<!doctype html>
+<html lang={c.lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{c.meta.title}</title>
+  <meta name="description" content={c.meta.description} />
+  <meta name="theme-color" content="#0D0E10" />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="tr" href={urls.tr} />
+  <link rel="alternate" hreflang="en" href={urls.en} />
+  <link rel="alternate" hreflang="x-default" href={urls.tr} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sena Çelik" />
+  <meta property="og:title" content={c.meta.title} />
+  <meta property="og:description" content={c.meta.description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content={c.locale} />
+  <meta property="og:locale:alternate" content={lang === 'tr' ? 'en_US' : 'tr_TR'} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={c.meta.title} />
+  <meta name="twitter:description" content={c.meta.description} />
+  <meta name="twitter:image" content={image} />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  <script is:inline>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      d.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <noscript><style>.rv,.fade,.phone{opacity:1!important;transform:none!important;translate:none!important;rotate:none!important}h1 .ln>span{transform:none!important}</style></noscript>
+</head>
+<body>
+  <slot />
+  <script>import '../scripts/main.js';</script>
+</body>
+</html>

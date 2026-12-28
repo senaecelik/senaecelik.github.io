@@ -1,0 +1,171 @@
+{
+  "lang": "tr",
+  "locale": "tr_TR",
+  "meta": {
+    "title": "Sena Çelik | Flutter Geliştirici",
+    "description": "iOS ve Android için güvenilir, sürdürülebilir ve kullanıcı odaklı mobil uygulamalar geliştiren Flutter geliştirici ve mobil yazılım mühendisi. Clean Architecture, MVVM ve BLoC."
+  },
+  "ui": {
+    "skip": "İçeriğe geç",
+    "menuOpen": "Menü",
+    "menuClose": "Kapat",
+    "toLight": "Açık temaya geç",
+    "toDark": "Koyu temaya geç",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "langLabel": "Dil",
+    "top": "Yukarı çık"
+  },
+  "nav": [
+    { "id": "about", "label": "Biraz benden" },
+    { "id": "experience", "label": "Deneyim" },
+    { "id": "projects", "label": "Projeler" },
+    { "id": "writing", "label": "Yazılar" },
+    { "id": "contact", "label": "İletişim" }
+  ],
+  "hero": {
+    "eyebrow": "Flutter Developer | Mobile Software Engineer",
+    "headline": ["Güvenilir mobil", "uygulamalar,", "{Flutter} ile."],
+    "cta": "İletişime geç",
+    "ctaSecondary": "Projelere bak"
+  },
+  "about": {
+    "label": "01",
+    "title": "Biraz benden",
+    "lead": "Flutter ve Dart ekosisteminde, {üretim ortamında çalışan} mobil uygulamalar geliştiren bir yazılım geliştiricisiyim.",
+    "paragraphs": [
+      "Kod kalitesini, temiz mimariyi ve uzun vadede sürdürülebilir yazılım çözümleri üretmeyi önemsiyorum. Geliştirme sürecine yalnızca özellik geliştirme açısından değil, iş gereksinimlerini anlama ve teknik problemleri çözme açısından da yaklaşıyorum.",
+      "Sağlık teknolojileri alanında mobil uygulamalar üzerinde çalışıyorum. Bu alanda güvenilirlik, kullanılabilirlik ve karmaşık backend sistemleriyle entegrasyon önemli bir yer tutuyor."
+    ]
+  },
+  "experience": {
+    "label": "02",
+    "title": "Deneyim",
+    "items": [
+      {
+        "year": "2025",
+        "period": "2025 — günümüz",
+        "title": "Flutter Geliştirici, Sosmart Teknoloji",
+        "text": "Canlıdaki Flutter uygulamalarında yeni özellik, hata ayıklama, performans iyileştirme ve Clean Architecture’a uygun refactor çalışmaları."
+      },
+      {
+        "year": "2022",
+        "period": "2022 — 2025",
+        "title": "Flutter Geliştirici, MİA Teknoloji",
+        "text": "Hastane bilgi sistemleriyle entegre; doktor, hemşire, hasta ve operasyon ekipleri için mobil uygulamalar: randevu, görüntülü görüşme, barkod ve envanter modülleri, Clean Architecture ve MVVM’e geçiş."
+      }
+    ],
+    "education": {
+      "label": "Eğitim",
+      "items": [
+        "Hacettepe Üniversitesi — Yazılım Mühendisliği Yüksek Lisans (devam ediyor)",
+        "Hacettepe Üniversitesi — Matematik Lisans"
+      ]
+    }
+  },
+  "skills": {
+    "label": "03",
+    "title": "Teknik yetkinlikler",
+    "items": [
+      { "title": "Mobil geliştirme", "text": "Flutter, Dart, Kotlin, Swift, Android SDK" },
+      { "title": "Mimari ve mühendislik", "text": "Clean Architecture, MVVM, DDD, SOLID, tasarım kalıpları" },
+      { "title": "State management", "text": "BLoC, Cubit, Provider, GetX" },
+      { "title": "Ağ ve veri", "text": "REST API, Dio, SignalR, JSON, Hive, SQLite, caching" },
+      { "title": "Backend ve servisler", "text": "Firebase (Firestore, Auth, Cloud Messaging), push bildirimleri" },
+      { "title": "Geliştirme araçları", "text": "Git, Azure DevOps, CI/CD, FVM, Figma, Sentry, mağaza yayını" },
+      { "title": "Yazılım kalitesi", "text": "Unit test, widget test, hata ayıklama, kod kalitesi" },
+      { "title": "Yapay zekâ destekli", "text": "Cursor, Codex, Claude" }
+    ]
+  },
+  "projects": {
+    "label": "04",
+    "title": "Projeler",
+    "groups": [
+      {
+        "name": "Profesyonel",
+        "items": [
+          {
+            "title": "API geçişi, önce kurallar",
+            "text": "Sağlık uygulamalarını eski API’den yenisine taşıdım. Yapay zekâya kod yazdırmadan önce mimari kurallar ve sözleşmeler yazdım.",
+            "tech": "Flutter, Cursor, Codex, Claude",
+            "url": "https://medium.com/@senaecelik/yapay-zek%C3%A2ya-kod-de%C4%9Fil-kural-yazd%C4%B1m-3-mobil-uygulamada-716-endpointlik-api-ge%C3%A7i%C5%9Fi-da01f9d5b28d"
+          }
+        ]
+      },
+      {
+        "name": "Kişisel",
+        "items": [
+          { "title": "Film uygulaması", "text": "TMDB üzerinden film listeleme ve arama.", "tech": "Flutter, TMDB API", "url": "https://github.com/senaecelik" }
+        ]
+      },
+      {
+        "name": "Akademik",
+        "items": [
+          { "title": "RoadScan", "text": "Görüntülerden yol hasarı tespiti.", "tech": "Python, YOLOv8s", "url": "https://github.com/senaecelik" },
+          { "title": "Kurs pazaryeri uygulaması", "text": "Online kurs satan bir uygulama.", "tech": "Kotlin, MVVM, Room, Retrofit", "url": "https://github.com/senaecelik" },
+          { "title": "Why Not 143", "text": "", "tech": "Flutter", "url": "https://github.com/senaecelik" }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "label": "05",
+    "title": "Yazılar ve topluluk",
+    "source": "Medium",
+    "items": [
+      { "title": "Yapay Zekâya Kod Değil, Kural Yazdım: 3 Mobil Uygulamada 716 Endpoint’lik API Geçişi", "url": "https://medium.com/@senaecelik/yapay-zek%C3%A2ya-kod-de%C4%9Fil-kural-yazd%C4%B1m-3-mobil-uygulamada-716-endpointlik-api-ge%C3%A7i%C5%9Fi-da01f9d5b28d" },
+      { "title": "Flutter Flavor ile White-Label Deneyimim: Tek Kod Tabanından Çoklu Marka Yönetimi", "url": "https://medium.com/@senaecelik/flutter-flavor-ile-white-label-deneyimim-tek-kod-taban%C4%B1ndan-%C3%A7oklu-marka-y%C3%B6netimi-7d1908211826" },
+      { "title": "Test Piramidi ve Flutter’da Test Yazmak: Unit Test, Widget Test, Integration Test", "url": "https://medium.com/@senaecelik/test-piramidi-ve-flutterda-test-yazmak-unit-test-widget-test-integration-test-c91e538beb58" },
+      { "title": "Clean Architecture & Flutter", "url": "https://medium.com/@senaecelik/clean-architecture-flutter-3f87115578fe" },
+      { "title": "Flutter Projeleri için Klasör Yapısı", "url": "https://medium.com/@senaecelik/flutter-projeleri-i%C3%A7in-klas%C3%B6r-yap%C4%B1s%C4%B1-bf60b92253a3" },
+      { "title": "Flutter State Management", "url": "https://medium.com/@senaecelik/flutter-state-management-d9aabe15dcca" },
+      { "title": "Feedback mi? Feedforward ile Geleceği Keşfet", "url": "https://medium.com/@senaecelik/feedback-mi-feedforward-ile-gelece%C4%9Fi-ke%C5%9Ffet-36a57710db56" }
+    ],
+    "communityTitle": "Topluluk",
+    "community": [
+      { "text": "UpSchool’da teknolojiye yeni başlayan kadınlara gönüllü mentorluk.", "linkLabel": "UpSchool serüvenim", "url": "https://medium.com/@senaecelik/up-school-ser%C3%BCveni-41f6388d285f" },
+      { "text": "YGA Zirvesi 2024.", "linkLabel": "Notlarım", "url": "https://medium.com/@senaecelik/yga-zirvesi-2024-con-science-d0dc2d416f16" },
+      { "text": "Google Oyun ve Uygulama Akademisi mezunu.", "linkLabel": "Akademi serüvenim", "url": "https://medium.com/oyun-ve-uygulama-akademisi/oyun-ve-uygulama-akademisi-ser%C3%BCveni-8a7637df1b2a" },
+      { "text": "Git ve GitHub kullanımı üzerine bir rehber.", "linkLabel": "Oku", "url": "https://medium.com/oyun-ve-uygulama-akademisi/versiyon-kontrolleri-git-github-kullan%C4%B1m%C4%B1-98ea82271199" }
+    ]
+  },
+  "contact": {
+    "label": "06",
+    "title": "Flutter geliştirici arıyorsanız, konuşalım.",
+    "email": "senaecelik@gmail.com"
+  },
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/senaecelik" },
+    { "label": "GitHub", "url": "https://github.com/senaecelik" },
+    { "label": "Medium", "url": "https://medium.com/@senaecelik" }
+  ],
+  "footer": "© {year} Sena Çelik",
+  "phone": {
+    "names": { "profil": "Profil", "hakkinda": "Biraz benden", "deneyim": "Deneyim", "yetkinlik": "Yetkinlikler", "projeler": "Projeler", "yazilar": "Yazılar" },
+    "role": "Flutter Developer",
+    "profile": [
+      { "tag": "ODAK", "title": "Mobil uygulamalar", "text": "Flutter ve Dart ile üretim ortamında çalışan uygulamalar." },
+      { "tag": "ALAN", "title": "Sağlık teknolojileri", "text": "Güvenilirlik, kullanılabilirlik ve backend entegrasyonu." }
+    ],
+    "about": { "tag": "BİRAZ BENDEN", "title": "Üretim ortamında çalışan mobil uygulamalar", "text": "Temiz mimari, sürdürülebilir çözümler ve iş gereksinimlerini anlayan bir yaklaşım.", "chips": ["Flutter", "Dart", "Clean Architecture"] },
+    "experience": [
+      { "tag": "2025 — GÜNÜMÜZ", "title": "Sosmart Teknoloji", "text": "Canlıdaki Flutter uygulamalarında yeni özellik, performans ve refactor." },
+      { "tag": "2022 — 2025", "title": "MİA Teknoloji", "text": "Doktor, hemşire ve hastalar için mobil uygulamalar." },
+      { "tag": "YÜKSEK LİSANS", "title": "Hacettepe Üniversitesi", "text": "Yazılım Mühendisliği, devam ediyor." }
+    ],
+    "skills": ["Flutter", "Dart", "BLoC", "Cubit", "Clean Architecture", "MVVM", "DDD", "SOLID", "REST API", "Dio", "Firebase", "Git", "CI/CD", "Unit test", "Widget test"],
+    "projects": [
+      { "tag": "PROFESYONEL", "title": "API geçişi, önce kurallar" },
+      { "tag": "KİŞİSEL", "title": "Film uygulaması" },
+      { "tag": "AKADEMİK", "title": "RoadScan" },
+      { "tag": "AKADEMİK", "title": "Kurs pazaryeri uygulaması" },
+      { "tag": "AKADEMİK", "title": "Why Not 143" }
+    ],
+    "writing": [
+      { "tag": "MEDIUM", "title": "Yapay Zekâya Kod Değil, Kural Yazdım" },
+      { "tag": "MEDIUM", "title": "Flutter Flavor ile White-Label Deneyimim" },
+      { "tag": "MEDIUM", "title": "Test Piramidi ve Flutter’da Test Yazmak" },
+      { "tag": "MEDIUM", "title": "Clean Architecture & Flutter" }
+    ]
+  }
+}
