@@ -58,6 +58,7 @@ export function createGame(root) {
   const sub = $('#g-sub');
   const rec = $('#g-rec');
   const sndBtn = $('#g-sound');
+  const ovMatch = $('#g-match');
 
   let best = 0;
   try { best = Number(localStorage.getItem('bugbest') || 0); } catch (e) {}
@@ -242,7 +243,73 @@ export function createGame(root) {
     sndBtn.setAttribute('aria-pressed', String(sound));
     sndBtn.classList.toggle('muted', !sound);
   });
+
+  // memory match: learn about Sena
+  const mGrid = $('#m-grid');
+  let mFirst = null;
+  let mLock = false;
+  let mMoves = 0;
+  let mPairs = 0;
+  const mCards = JSON.parse(ovMatch.dataset.cards);
+  function mStart() {
+    mMoves = 0; mPairs = 0; mFirst = null; mLock = false;
+    $('#m-moves').textContent = '0';
+    $('#m-pairs').textContent = `0/${mCards.length}`;
+    const f = $('#m-fact');
+    f.textContent = f.dataset.pick;
+    const deck = mCards.flatMap((c, i) => [i, i]);
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    mGrid.innerHTML = '';
+    deck.forEach((k) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mc';
+      b.dataset.k = k;
+      b.setAttribute('aria-label', '?');
+      b.innerHTML = '<span>?</span>';
+      b.addEventListener('click', () => flip(b));
+      mGrid.appendChild(b);
+    });
+  }
+  function flip(b) {
+    if (mLock || b.classList.contains('up') || b.classList.contains('done')) return;
+    b.classList.add('up');
+    b.innerHTML = `<span>${mCards[b.dataset.k].label}</span>`;
+    b.setAttribute('aria-label', mCards[b.dataset.k].label);
+    beep(520, 0.06, 'square', 0.04);
+    if (!mFirst) { mFirst = b; return; }
+    mMoves++;
+    $('#m-moves').textContent = mMoves;
+    const a = mFirst;
+    mFirst = null;
+    if (a.dataset.k === b.dataset.k) {
+      [a, b].forEach((x) => { x.classList.remove('up'); x.classList.add('done'); });
+      mPairs++;
+      $('#m-pairs').textContent = `${mPairs}/${mCards.length}`;
+      $('#m-fact').textContent = mCards[b.dataset.k].fact;
+      beep(760, 0.16, 'square', 0.05, 240);
+      if (mPairs === mCards.length) {
+        setTimeout(() => { $('#m-fact').textContent = `${ovMatch.dataset.done} ${ovMatch.dataset.doneText}`; beep(980, 0.3, 'square', 0.05, 300); }, 1600);
+      }
+    } else {
+      mLock = true;
+      setTimeout(() => {
+        [a, b].forEach((x) => { x.classList.remove('up'); x.innerHTML = '<span>?</span>'; x.setAttribute('aria-label', '?'); });
+        mLock = false;
+      }, 750);
+    }
+  }
+  function mShow(on) {
+    root.classList.toggle('matching', on);
+    show(ovMatch, on);
+    if (on) { show(ovStart, false); mStart(); } else show(ovStart, true);
+  }
+  $('#g-matchbtn').addEventListener('click', () => mShow(true));
+  $('#m-restart').addEventListener('click', mStart);
+  $('#m-back').addEventListener('click', () => mShow(false));
+
   const keys = (e) => {
+    if (!ovMatch.hidden) return;
     if (!isOpen || (e.target && /INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range')) return;
     if (e.key === ' ' || e.key === 'ArrowUp') {
       e.preventDefault();
@@ -260,6 +327,7 @@ export function createGame(root) {
       isOpen = true;
       reset();
       state = 'idle';
+      root.classList.remove('matching'); show(ovMatch, false);
       show(ovStart, true); show(ovPause, false); show(ovOver, false);
       acc = 0; last = performance.now();
       cancelAnimationFrame(raf);
