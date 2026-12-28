@@ -744,7 +744,7 @@ d.querySelectorAll('.ide .tf').forEach((b) => b.addEventListener('click', () => 
   const ph = $('ph');
   if (!ph) return;
   const mq = matchMedia('(min-width:1260px)');
-  const PH = { cx: 1540, cy: 706 };
+  const PH = { cx: 1359.5, cy: 478.5 };
   function setZoom(on) {
     if (!mq.matches) on = false;
     ph.classList.toggle('zoom', on);
@@ -755,10 +755,11 @@ d.querySelectorAll('.ide .tf').forEach((b) => b.addEventListener('click', () => 
   function fit() {
     if (!mq.matches) { ph.style.removeProperty('--pk'); setZoom(false); return; }
     const vw = innerWidth, vh = innerHeight;
-    const k = Math.max(vw / 2000, vh / 1125);
+    const kmin = Math.max(vw / 2000, vh / 1125);
+    const k = Math.max(kmin, Math.min(vw / 1850, vh / 1000));
     const visW = vw / k, visH = vh / k;
-    const cx = Math.min(Math.max(1130, visW / 2), 2000 - visW / 2);
-    const cy = Math.min(Math.max(560, visH / 2), 1125 - visH / 2);
+    const cx = Math.min(Math.max(1000, visW / 2), 2000 - visW / 2);
+    const cy = Math.min(Math.max(540, visH / 2), 1125 - visH / 2);
     const px = -(cx - visW / 2) * k, py = -(cy - visH / 2) * k;
     ph.style.setProperty('--pk', k.toFixed(4));
     ph.style.setProperty('--px', `${px.toFixed(1)}px`);
