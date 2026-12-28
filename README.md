@@ -22,9 +22,9 @@ npm run build    # dist/ klasörüne üretir
 
 ## Yapı
 
-- `src/components/Page.astro` sayfanın bütün bölümleri
+- `src/components/Page.astro` sayfanın bütün bölümleri (her bölüm bir sekme)
 - `src/styles/global.css` tasarım (renkler, yazı tipleri, hareket)
-- `src/scripts/main.js` tema, menü, telefon senkronu ve animasyonlar
+- `src/scripts/main.js` sekme geçişleri (telefon ve sol panel), tema ve animasyonlar
 - `public/` ikonlar, paylaşım görseli, yazı tipleri
 
 Eski Flutter sürümü `eski-site` dalında ve git geçmişinde durur.
