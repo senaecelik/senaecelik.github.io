@@ -8,7 +8,6 @@ import { getRepos } from '../data/github';
 
 const { lang } = Astro.props as { lang: 'tr' | 'en' };
 const c = lang === 'tr' ? tr : en;
-const other = lang === 'tr' ? { href: '/en/', label: 'EN' } : { href: '/', label: 'TR' };
 const home = lang === 'tr' ? '/' : '/en/';
 const year = new Date().getFullYear();
 const mark = (s: string, tag = 'u') => s.replace(/\{([^}]+)\}/g, `<${tag}>$1</${tag}>`);
@@ -43,11 +42,6 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
   <header class="site">
     <div class="wrap">
       <a class="logo" href={home}><span class="seal" aria-hidden="true">SÇ</span>Sena Çelik</a>
-      <div class="langs" role="group" aria-label={c.ui.langLabel}>
-        <a href="/" lang="tr" hreflang="tr" aria-current={lang === 'tr' ? 'true' : undefined}>TR</a>
-        <span aria-hidden="true">/</span>
-        <a href="/en/" lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
-      </div>
     </div>
   </header>
 
@@ -89,8 +83,8 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             )}
             <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
             <div class="dock">
-              {c.dock.map((d, i) => (
-                <a class={`app d-${d.id}`} href={dockHref[d.id]} aria-label={d.name} style={`--i:${i + 8}`} {...(d.id === 'mail' ? {} : { target: '_blank', rel: 'noopener' })}>
+              {c.dock.filter((d) => d.id !== 'mail').map((d, i) => (
+                <a class={`app d-${d.id}`} href={dockHref[d.id]} aria-label={d.name} style={`--i:${i + 8}`} target="_blank" rel="noopener">
                   <span class="ic" set:html={dockIcon[d.id]} />
                 </a>
               ))}
@@ -168,11 +162,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             <div class="body">
               <p class="lead">{c.contact.title}</p>
               <a class="bigbtn" href={`mailto:${c.contact.email}`}><span set:html={ic('mail')} />{c.contact.email}</a>
-              {c.links.map((l) => (
-                <a class="row plain" href={l.url} target="_blank" rel="noopener">
-                  <span class="rt"><b>{l.label}</b></span><span class="ext" set:html={ic('arrow-up-right')} />
-                </a>
-              ))}
+              <button class="copybtn" type="button" id="copy" data-email={c.contact.email} data-done={c.contact.copied}><span set:html={ic('copy')} />{c.contact.copy}</button>
               <p class="foot">{c.footer.replace('{year}', String(year))}</p>
             </div>
           </section>
@@ -194,6 +184,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             <div class="ldate" id="date-lock">&nbsp;</div>
             <div class="ltime" id="clock-lock">9:41</div>
             <div class="notif" role="status"><div class="ni" aria-hidden="true">SÇ</div><div class="nt"><small><span>{c.lock.app}</span><span>{c.lock.now}</span></small><b>{c.lock.title}</b><p>{c.lock.text}</p></div></div>
+            <a class="notif lnotif" id="lnotif" hidden href={c.lock.lang.href} hreflang={lang === 'tr' ? 'en' : 'tr'} data-match={c.lock.lang.match}><div class="ni alt" aria-hidden="true" set:html={ic('languages')} /><div class="nt"><small><span>{c.lock.lang.app}</span><span>{c.lock.now}</span></small><b>{c.lock.lang.title}</b><p>{c.lock.lang.text} <u>{c.lock.lang.cta}</u></p></div></a>
             <button class="unlock" id="unlock" type="button"><span set:html={ic('chevron-up')} />{c.lock.hint}</button>
           </div>
 
@@ -214,10 +205,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
     </div>
 
     <div class="ctrls">
-      <button type="button" id="c-home" aria-label={c.sim.ctrl.home} title={c.sim.ctrl.home} set:html={ic('house')} />
       <button type="button" id="c-lock" aria-label={c.sim.ctrl.lock} title={c.sim.ctrl.lock} set:html={ic('lock')} />
-      <button type="button" id="c-theme" aria-label={c.sim.ctrl.appearance} title={c.sim.ctrl.appearance} set:html={ic('sun-moon')} />
-      <a id="c-lang" href={other.href} hreflang={lang === 'tr' ? 'en' : 'tr'} aria-label={c.sim.ctrl.language} title={c.sim.ctrl.language}><span set:html={ic('languages')} /></a>
       <button type="button" id="c-reload" class="hot" aria-label={c.sim.ctrl.reload} title={c.sim.ctrl.reload} set:html={ic('zap')} />
     </div>
 

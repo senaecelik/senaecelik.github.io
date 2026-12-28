@@ -241,7 +241,9 @@
   "contact": {
     "label": "06",
     "title": "Flutter geliştirici arıyorsanız, konuşalım.",
-    "email": "senaecelik@gmail.com"
+    "email": "senaecelik@gmail.com",
+    "copy": "E-postayı kopyala",
+    "copied": "Kopyalandı"
   },
   "links": [
     {
@@ -495,7 +497,15 @@
     "app": "PORTFOLYO",
     "now": "şimdi",
     "title": "Sena Çelik",
-    "text": "Hoş geldin! Yukarı kaydır, uygulamaları keşfet."
+    "text": "Hoş geldin! Yukarı kaydır, uygulamaları keşfet.",
+    "lang": {
+      "app": "DİL",
+      "title": "English?",
+      "text": "Bu portfolyo İngilizce de var.",
+      "cta": "English’e geç",
+      "href": "/en/",
+      "match": "tr"
+    }
   },
   "cli": {
     "placeholder": "komut yaz, örn. help",
