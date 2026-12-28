@@ -1,4 +1,6 @@
 import { createGame } from './game.js';
+import { createMatch } from './match.js';
+import { setVolume } from './audio.js';
 const d = document;
 const root = d.documentElement;
 const $ = (id) => d.getElementById(id);
@@ -18,6 +20,7 @@ const names = JSON.parse(glass.dataset.names);
 const mediumIndex = JSON.parse($('medium-index').textContent || '[]');
 
 const game = createGame($('app-game'));
+const match = createMatch($('app-match'));
 game.onEvent((k, sc) => logLine(k === 'start' ? 'game start' : `game over, score = ${sc}`));
 let current = null;
 let stack = [];
@@ -62,8 +65,8 @@ tick();
 setInterval(tick, 15000);
 
 // inspector + console
-const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', game: 'GameScreen', settings: 'SettingsScreen' };
-const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing', github: 'projects' };
+const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', game: 'GameScreen', match: 'MatchScreen', settings: 'SettingsScreen' };
+const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing', github: 'projects', bulmaca: 'match', memory: 'match' };
 const appId = (h) => (screens[h] ? h : alias[h] || null);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function renderTree() {
@@ -105,6 +108,7 @@ function openApp(id, from, popped) {
   scr.inert = false;
   scr.classList.add('open');
   if (id === 'game') { game.open(); phone.classList.add('land'); }
+  if (id === 'match') { match.open(); phone.classList.add('land'); }
   home.classList.add('away');
   home.inert = true;
   glass.classList.add('in-app');
@@ -129,6 +133,7 @@ function closeApp(popped, silent) {
   glass.classList.remove('in-app');
   const was = current;
   if (was === 'game') { game.close(); phone.classList.remove('land'); gwBest(); }
+  if (was === 'match') { match.close(); phone.classList.remove('land'); }
   current = null;
   if (!silent) {
     logLine(`pop /${was}`);
@@ -496,7 +501,43 @@ function applyFlags() {
 }));
 $('t-air').classList.remove('on'); $('t-air').setAttribute('aria-pressed', 'false');
 $('s-bright').addEventListener('input', (e) => { glass.style.setProperty('--bright', (e.target.value / 100).toFixed(2)); });
-$('s-vol').addEventListener('input', (e) => { game.volume(e.target.value / 100); });
+$('s-vol').addEventListener('input', (e) => { setVolume(e.target.value / 100); });
+
+// HUD telemetry (real values from the browser)
+(() => {
+  const st = d.querySelector('.stat');
+  if (!st || !matchMedia('(min-width:1260px)').matches) return;
+  const t0 = performance.now();
+  const hist = [];
+  let frames = 0;
+  let mark = t0;
+  const set = (id, v) => { const el = $(id); if (el.textContent !== v) el.textContent = v; };
+  const scr = () => (current ? names[current] : st.dataset.home);
+  function slow() {
+    const sec = Math.floor((performance.now() - t0) / 1000);
+    set('st-up', `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`);
+    set('st-vp', `${innerWidth}×${innerHeight}`);
+    set('st-loc', (root.lang || 'tr') === 'tr' ? 'tr_TR' : 'en_US');
+    set('st-theme', root.dataset.theme === 'light' ? st.dataset.light : st.dataset.dark);
+    set('st-net', online ? st.dataset.on : st.dataset.off);
+    set('st-scr', scr());
+  }
+  function tick(now) {
+    frames++;
+    if (now - mark >= 500) {
+      const fps = Math.round((frames * 1000) / (now - mark));
+      frames = 0; mark = now;
+      hist.push(fps); if (hist.length > 40) hist.shift();
+      set('st-fps', String(fps));
+      const mx = Math.max(60, ...hist);
+      $('st-graph').setAttribute('points', hist.map((v, i) => `${(i / 39) * 120},${(24 - (v / mx) * 22).toFixed(1)}`).join(' '));
+    }
+    requestAnimationFrame(tick);
+  }
+  slow();
+  setInterval(slow, 1000);
+  requestAnimationFrame(tick);
+})();
 
 // code panel
 const CODE = `// main.dart

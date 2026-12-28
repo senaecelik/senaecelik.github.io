@@ -187,7 +187,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 #cli input::placeholder{color:var(--mute);opacity:.7}
 #cli:focus-within{border-top-color:var(--acct)}
 /* panels, controls */
-.panel{width:100%;background:var(--pbg);border:1px solid var(--pbd);border-radius:14px;overflow:hidden;font:400 12px/1.7 M;color:var(--mute);display:none}
+.panel{position:relative;width:100%;background:var(--pbg);border:1px solid var(--pbd);border-radius:3px;font:400 12px/1.7 M;color:var(--mute);display:none}
 .panel h4{font:700 11.5px M;letter-spacing:.06em;color:var(--ink);padding:11px 16px;border-bottom:1px solid var(--pbd);display:flex;justify-content:space-between}
 .panel h4 i{font-style:normal;color:var(--acct)}.pb{padding:14px 16px}
 .col{position:absolute;top:56px;width:270px;display:none;flex-direction:column;gap:12px}
@@ -306,9 +306,9 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .phone{--rz:0deg}
 .phone.land{--rz:-90deg;--k:.9;transition:transform .9s var(--ios)}
 .stage:has(.phone.land) .ctrls{opacity:0;pointer-events:none}
-.glass:has(#app-game.open) :is(.statusbar,.indicator,.pullzone){opacity:0;pointer-events:none}
-#app-game{padding:0;background:#0D0E10;color:#F2F2EE;width:100cqh;height:100cqw;inset:auto;left:50%;top:50%;margin:-50cqw 0 0 -50cqh;transform-origin:50% 50%;transform:rotate(90deg) scale(.2);border-radius:0;font-family:PX,H,sans-serif;overflow:hidden;--pl:46px}
-#app-game.open{transform:rotate(90deg)}
+.glass:has(#app-game.open, #app-match.open) :is(.statusbar,.indicator,.pullzone){opacity:0;pointer-events:none}
+#app-game,#app-match{padding:0;background:#0D0E10;color:#F2F2EE;width:100cqh;height:100cqw;inset:auto;left:50%;top:50%;margin:-50cqw 0 0 -50cqh;transform-origin:50% 50%;transform:rotate(90deg) scale(.2);border-radius:0;font-family:PX,H,sans-serif;overflow:hidden;--pl:46px}
+#app-game.open,#app-match.open{transform:rotate(90deg)}
 #g-canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none;object-fit:cover}
 .ghud{position:absolute;top:10px;left:var(--pl);right:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
 .ghud>*{pointer-events:auto}
@@ -335,11 +335,11 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .gplay svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 #g-play svg,#g-resume svg{fill:currentColor}
 @media(max-width:960px){
- #app-game{--pl:max(14px,env(safe-area-inset-left))}
+ #app-game,#app-match{--pl:max(14px,env(safe-area-inset-left))}
 }
 @media(max-width:960px) and (orientation:landscape){
- #app-game,#app-game.open{width:100%;height:100%;inset:0;left:0;top:0;margin:0;transform:none}
- #app-game:not(.open){transform:scale(.2)}
+ #app-game,#app-game.open,#app-match,#app-match.open{width:100%;height:100%;inset:0;left:0;top:0;margin:0;transform:none}
+ #app-game:not(.open),#app-match:not(.open){transform:scale(.2)}
 }
 
 /* edit mode */
@@ -375,7 +375,6 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 @media(min-width:1260px){.stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--pbd) 1.2px,transparent 1.3px);background-size:26px 26px;opacity:.55;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000);mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000)}}
 
 /* memory match */
-#app-game.matching :is(.gscore,.gright,.gjump){display:none}
 .gov.match{flex-direction:row;align-items:stretch;justify-content:stretch;gap:16px;background:#0D0E10;padding:54px 16px 14px var(--pl);text-align:left}
 .mgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:8px;min-width:0}
 .mc{border-radius:10px;border:2px solid #F2F2EE33;background:#1A1D21;color:#F2F2EE55;font:700 20px PX,H;display:grid;place-items:center;transition:transform .15s,background-color .2s,border-color .2s;padding:2px}
@@ -406,3 +405,29 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
  .gw{top:calc(env(safe-area-inset-top) + 534px)}
 }
 @media(max-height:700px){.gw{display:none}}
+
+/* HUD look for the side panels */
+.panel:before,.panel:after{content:"";position:absolute;width:13px;height:13px;border:2px solid var(--acct);pointer-events:none;z-index:2}
+.panel:before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.panel:after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.panel h4{letter-spacing:.16em;font-size:10.5px;text-transform:uppercase}
+.panel h4:before{content:"//";color:var(--acct);margin-right:8px;font-weight:700}
+.ed h4:before,.src h4:before{content:none}
+:root[data-theme=light] .panel:before,:root[data-theme=light] .panel:after{border-color:#41520A}
+.reactor{padding:14px 14px 12px;text-align:center}
+.reactor svg{width:178px;height:178px;display:block;margin:0 auto;overflow:visible}
+.reactor .r1,.reactor .r2,.reactor .r3,.reactor .tri{transform-origin:100px 100px;transform-box:view-box}
+.reactor .ticks line{stroke:var(--mute);stroke-width:1;opacity:.7}
+.reactor circle,.reactor path{stroke:var(--acct);stroke-width:1.5}
+.reactor .r1{animation:spin 40s linear infinite}.reactor .r2{stroke-width:2.5;animation:spin 18s linear infinite reverse}.reactor .r3{animation:spin 12s linear infinite}
+.reactor .core{stroke-width:2}.reactor .tri{stroke-width:1.5;opacity:.9;animation:spin 24s linear infinite}
+.reactor .mono{fill:var(--acct);font:700 15px M;letter-spacing:.04em;stroke:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rxt{margin-top:8px}.rxt b{display:block;font:700 11px M;letter-spacing:.2em;color:var(--acct)}.rxt span{display:block;font:500 9.5px M;letter-spacing:.14em;color:var(--mute);margin-top:3px}
+.stat dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0}
+.stat dt{font:500 10px M;letter-spacing:.12em;color:var(--mute)}.stat dd{margin:0;text-align:right;font:600 11.5px M;color:var(--ink)}
+.stat .graph{width:100%;height:26px;margin-top:10px;border-top:1px solid var(--pbd);padding-top:6px}
+.stat .graph polyline{stroke:var(--acct);stroke-width:1.2;vector-effect:non-scaling-stroke}
+@media(max-height:900px){.reactor{display:none}}
+@media(max-height:820px){.stat{display:none}}
+.ed h4 span:nth-child(4){text-transform:none;letter-spacing:.04em}
