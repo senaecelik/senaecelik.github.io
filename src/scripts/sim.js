@@ -739,22 +739,44 @@ d.querySelectorAll('.ide .tf').forEach((b) => b.addEventListener('click', () => 
   else openFromCli(f);
 }));
 
-// desk photo: fit the 2000x1125 scene to the viewport (cover), biased toward the monitor and phone
+// desk photo: fit the 2000x1125 scene to the viewport (cover); phone zoom; lamp = theme switch
 (() => {
   const ph = $('ph');
   if (!ph) return;
   const mq = matchMedia('(min-width:1260px)');
+  const PH = { cx: 1540, cy: 706 };
+  function setZoom(on) {
+    if (!mq.matches) on = false;
+    ph.classList.toggle('zoom', on);
+    d.body.classList.toggle('zoomed', on);
+    ph.querySelector('.rig').toggleAttribute('data-zoom', on);
+    if (!on && current === null) { /* nothing */ }
+  }
   function fit() {
-    if (!mq.matches) { ph.style.removeProperty('--k'); return; }
+    if (!mq.matches) { ph.style.removeProperty('--pk'); setZoom(false); return; }
     const vw = innerWidth, vh = innerHeight;
     const k = Math.max(vw / 2000, vh / 1125);
     const visW = vw / k, visH = vh / k;
     const cx = Math.min(Math.max(1130, visW / 2), 2000 - visW / 2);
     const cy = Math.min(Math.max(560, visH / 2), 1125 - visH / 2);
-    ph.style.setProperty('--k', k.toFixed(4));
-    ph.style.setProperty('--px', `${(-(cx - visW / 2) * k).toFixed(1)}px`);
-    ph.style.setProperty('--py', `${(-(cy - visH / 2) * k).toFixed(1)}px`);
+    const px = -(cx - visW / 2) * k, py = -(cy - visH / 2) * k;
+    ph.style.setProperty('--pk', k.toFixed(4));
+    ph.style.setProperty('--px', `${px.toFixed(1)}px`);
+    ph.style.setProperty('--py', `${py.toFixed(1)}px`);
+    const sc = Math.min((vh * 0.88) / k / 740, 1.12 / k);
+    ph.style.setProperty('--zsc', sc.toFixed(4));
+    ph.style.setProperty('--ztx', `${(((vw / 2 - px) / k) - PH.cx).toFixed(1)}px`);
+    ph.style.setProperty('--zty', `${(((vh / 2 + 14 - py) / k) - PH.cy).toFixed(1)}px`);
   }
   fit();
   addEventListener('resize', fit);
+  $('rig').addEventListener('click', (e) => {
+    if (!ph.classList.contains('zoom') && mq.matches) { e.stopPropagation(); e.preventDefault(); setZoom(true); }
+  }, true);
+  $('dim').addEventListener('click', () => setZoom(false));
+  $('zclose').addEventListener('click', () => setZoom(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && ph.classList.contains('zoom') && !current) setZoom(false); });
+  $('lamp').addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
+  // opening an app from code/console while the phone is small: bring the phone up
+  window.__zoomPhone = () => setZoom(true);
 })();

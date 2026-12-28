@@ -73,7 +73,8 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
     </div>
 
     <div class="studio"><div class="ph" id="ph">
-      <img class="bg" src="/img/desk.webp" alt="" width="2000" height="1125" decoding="async" />
+      <img class="bg n" src="/img/desk-night.webp" alt="" width="2000" height="1125" decoding="async" />
+      <img class="bg d" src="/img/desk-day.webp" alt="" width="2000" height="1125" decoding="async" loading="lazy" />
       <div class="scr">
     <section class="ide" aria-label="IDE">
       <div class="ide-bar"><span class="tl3"><i></i><i></i><i></i></span><b>sena_portfolio</b><em id="ide-path"></em></div>
@@ -100,7 +101,10 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
     </section>
         <i class="glare"></i>
       </div>
-    <div class="rig">
+      <button type="button" class="lamp" id="lamp" aria-label={c.ide.lamp} title={c.ide.lamp}><i></i></button>
+      <i class="dim" id="dim"></i>
+      <span class="zhint" id="zhint" aria-hidden="true">{c.ide.zoom}</span>
+    <div class="rig" id="rig">
       <div class="phone" id="phone" data-toast-reload={c.sim.reloading} data-toast-done={c.sim.reloaded}>
         <div class="glass" id="glass" data-names={JSON.stringify({ ...names, home: lang === 'tr' ? 'Ana ekran' : 'Home' })}>
           <div class="statusbar" aria-hidden="true"><span id="clock-sb">9:41</span><span class="sbr">
@@ -339,12 +343,14 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
       </div>
     </div>
 
+    </div></div>
+
     <div class="ctrls">
       <button type="button" id="c-lock" aria-label={c.sim.ctrl.lock} title={c.sim.ctrl.lock} set:html={ic('lock')} />
       <button type="button" id="c-reload" class="hot" aria-label={c.sim.ctrl.reload} title={c.sim.ctrl.reload} set:html={ic('zap')} />
     </div>
 
-    </div></div>
+    <button type="button" class="zclose" id="zclose">{c.ide.close} ✕</button>
 
     <p class="hint"><span aria-hidden="true">{c.sim.hint}</span> · <a href={c.resume.path}>{c.resume.link}</a></p>
   </main>

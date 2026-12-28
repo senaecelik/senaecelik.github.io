@@ -764,6 +764,9 @@
       "",
       "Yazı başlıkları, depo adları ve metinler canlı veridir."
     ],
-    "hot": "hot reload"
+    "hot": "hot reload",
+    "zoom": "Telefonu aç",
+    "close": "Kapat",
+    "lamp": "Lambayı aç/kapat (tema)"
   }
 }
