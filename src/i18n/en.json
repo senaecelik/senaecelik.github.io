@@ -386,7 +386,7 @@
     "live": "live",
     "inspectorNote": "The widget tree of the open screen shows up here.",
     "consoleNote": "Every tap lands here as a line. Try typing help.",
-    "hint": "Tap an app · the bar at the bottom goes home",
+    "hint": "Tap an app · pull down from the top: Control Center",
     "reloading": "Hot reload…",
     "reloaded": "Reloaded",
     "hello": "Hi, I’m Sena."
@@ -414,8 +414,8 @@
       "name": "Contact"
     },
     {
-      "id": "settings",
-      "name": "Settings"
+      "id": "game",
+      "name": "Game"
     }
   ],
   "dock": [
@@ -431,15 +431,6 @@
   "profile": {
     "role": "Flutter Developer",
     "eduLabel": "Education"
-  },
-  "settings": {
-    "title": "Settings",
-    "appearance": "Appearance",
-    "dark": "Dark",
-    "light": "Light",
-    "language": "Language",
-    "source": "Source code on GitHub",
-    "sourceUrl": "https://github.com/senaecelik/senaecelik.github.io"
   },
   "browser": {
     "done": "Done",
@@ -493,7 +484,7 @@
       "help · this list",
       "open <app> · profile,",
       "projects, writing, contact,",
-      "settings",
+      "game",
       "home · lock · reload · clear",
       "theme dark|light · lang tr|en",
       "whoami · email · github",
@@ -505,5 +496,33 @@
     "langUsage": "usage: lang tr|en",
     "openUsage": "usage: open <app>",
     "hire": "permission granted → opening contact"
+  },
+  "cc": {
+    "label": "Control Center",
+    "appearance": "Appearance",
+    "dark": "Dark",
+    "light": "Light",
+    "language": "Language",
+    "langValue": "English",
+    "langOther": "Türkçe",
+    "wifi": "Wi-Fi",
+    "on": "On",
+    "off": "Off",
+    "source": "Source code on GitHub",
+    "offlineTitle": "No internet connection",
+    "offlineText": "Wi-Fi is off. You can turn it on in Control Center.",
+    "retry": "Try again",
+    "openCc": "Control Center"
+  },
+  "game": {
+    "title": "Bug Run",
+    "start": "Start",
+    "over": "A bug got you",
+    "score": "Score",
+    "best": "Best",
+    "again": "Play again",
+    "hint": "Tap to jump, or press space or ↑.",
+    "jump": "Jump",
+    "aria": "Bug Run game"
   }
 }

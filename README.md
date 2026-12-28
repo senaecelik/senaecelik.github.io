@@ -26,7 +26,8 @@ npm run build    # dist/ klasörüne üretir
 - `src/data/medium.ts` Medium yazılarını derleme sırasında çeker (telefonun içindeki okuyucu)
 - `src/data/github.ts` GitHub depolarını derleme sırasında çeker
 - `src/styles/global.css` tasarım (renkler, yazı tipleri, hareket)
-- `src/scripts/sim.js` uygulama açma/kapama, tarayıcı ekranı, konsol, inspector ve animasyonlar
+- `src/scripts/sim.js` uygulama açma/kapama, Kontrol Merkezi, tarayıcı ekranı, konsol ve animasyonlar
+- `src/scripts/game.js` Bug Koşusu (pixel art mini oyun)
 - `public/` ikonlar, paylaşım görseli, yazı tipleri
 
 Eski Flutter sürümü `eski-site` dalında ve git geçmişinde durur.

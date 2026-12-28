@@ -1,3 +1,4 @@
+import { createGame } from './game.js';
 const d = document;
 const root = d.documentElement;
 const $ = (id) => d.getElementById(id);
@@ -16,8 +17,11 @@ const lang = stage.dataset.lang;
 const names = JSON.parse(glass.dataset.names);
 const mediumIndex = JSON.parse($('medium-index').textContent || '[]');
 
+const game = createGame($('app-game'));
+game.onEvent((k, sc) => logLine(k === 'start' ? 'game start' : `game over, score = ${sc}`));
 let current = null;
 let stack = [];
+let online = true;
 let locked = false;
 const lock = $('lock');
 const sheetOpen = () => sheet.classList.contains('open');
@@ -25,7 +29,9 @@ const sheetOpen = () => sheet.classList.contains('open');
 // theme
 function syncTheme() {
   const t = root.dataset.theme === 'light' ? 'light' : 'dark';
-  d.querySelectorAll('[data-theme-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
+  const tt = $('t-theme');
+  tt.setAttribute('aria-pressed', String(t === 'dark'));
+  $('t-theme-v').textContent = t === 'dark' ? $('cc').dataset.dark : $('cc').dataset.light;
   const meta = d.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', t === 'light' ? '#F4F5F1' : '#0D0E10');
 }
@@ -35,7 +41,7 @@ function setTheme(t) {
   syncTheme();
   logLine(`appearance = ${t}`);
 }
-d.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
+$('t-theme').addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
 syncTheme();
 
 // clock + date
@@ -54,7 +60,7 @@ tick();
 setInterval(tick, 15000);
 
 // inspector + console
-const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', settings: 'SettingsScreen' };
+const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', game: 'GameScreen' };
 const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing' };
 const appId = (h) => (screens[h] ? h : alias[h] || null);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -67,6 +73,7 @@ function renderTree() {
   } else {
     lines = ['Navigator', '├ HomeScreen', `└ *${screens[current]}`, `   ├ AppBar(title: "${names[current]}")`, '   └ ListView'];
   }
+  if (typeof ccOpen === 'function' && ccOpen()) lines.push('   └ *ControlCenter');
   if (sheetOpen()) lines.push('   └ *WebSheet(host: ' + ($('shost').textContent || '') + ')');
   $('tree').innerHTML = lines.map((l) => (l[0] === '*' || l.includes('└ *') || l.includes('├ *') ? `<span class="hl">${esc(l.replace('*', ''))}</span>` : esc(l))).join('\n');
 }
@@ -93,6 +100,7 @@ function openApp(id, from, popped) {
   scr.querySelector('.body').scrollTop = 0;
   scr.inert = false;
   scr.classList.add('open');
+  if (id === 'game') game.open();
   home.classList.add('away');
   home.inert = true;
   glass.classList.add('in-app');
@@ -116,6 +124,7 @@ function closeApp(popped, silent) {
   home.inert = false;
   glass.classList.remove('in-app');
   const was = current;
+  if (was === 'game') game.close();
   current = null;
   if (!silent) {
     logLine(`pop /${was}`);
@@ -147,6 +156,7 @@ addEventListener('popstate', () => {
 d.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (e.target && e.target.id === 'cli-in') { e.target.blur(); return; }
+    if (ccOpen()) { closeCC(); return; }
     goHome();
   }
   if (e.key === 'ArrowUp' && locked && !(e.target && e.target.id === 'cli-in')) unlock();
@@ -169,6 +179,14 @@ function route(url, meta) {
 }
 const fmtDate = (s) => { try { return fmt({ day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(s)); } catch (e) { return ''; } };
 function paint(info) {
+  if (!online) {
+    $('shost').textContent = info.host;
+    $('sext').href = info.url;
+    sdone.textContent = stack.length > 1 ? sheet.dataset.back : sheet.dataset.done;
+    sbody.innerHTML = `<div class="bcard"><div class="bic off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><path d="M3 3l18 18"/></svg></div><h2>${sheet.dataset.offTitle}</h2><p class="bt">${sheet.dataset.offText}</p><button class="cta big" id="retry" type="button">${sheet.dataset.retry}</button><button class="cta big ghost" id="opencc" type="button">${sheet.dataset.cc}</button></div>`;
+    renderTree();
+    return;
+  }
   $('shost').textContent = info.host;
   $('sext').href = info.url;
   sprog.classList.remove('run');
@@ -223,6 +241,10 @@ function closeSheet(silent) {
   stack = [];
   if (!silent) { logLine('pop /web'); renderTree(); }
 }
+sbody.addEventListener('click', (e) => {
+  if (e.target.closest('#retry')) { if (online) paint(stack[stack.length - 1]); else { const b = e.target.closest('#retry'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); } }
+  if (e.target.closest('#opencc')) openCC();
+});
 sdone.addEventListener('click', () => {
   if (stack.length > 1) { stack.pop(); paint(stack[stack.length - 1]); } else closeSheet();
 });
@@ -281,6 +303,49 @@ $('c-lock').addEventListener('click', doLock);
 let ly = null;
 lock.addEventListener('pointerdown', (e) => { ly = e.clientY; });
 lock.addEventListener('pointerup', (e) => { if (ly !== null && ly - e.clientY > 40) unlock(); ly = null; });
+
+// control center
+const cc = $('cc');
+const pull = $('pull');
+const scrim = $('ccscrim');
+function ccOpen() { return cc.classList.contains('open'); }
+function openCC() {
+  if (ccOpen()) return;
+  cc.inert = false;
+  cc.classList.add('open');
+  scrim.classList.add('show');
+  pull.setAttribute('aria-expanded', 'true');
+  logLine('open control center');
+}
+function closeCC() {
+  if (!ccOpen()) return;
+  cc.classList.remove('open');
+  cc.inert = true;
+  scrim.classList.remove('show');
+  pull.setAttribute('aria-expanded', 'false');
+}
+pull.addEventListener('click', () => (ccOpen() ? closeCC() : openCC()));
+let py = null;
+pull.addEventListener('pointerdown', (e) => { py = e.clientY; });
+scrim.addEventListener('click', closeCC);
+cc.addEventListener('pointerdown', (e) => { py = e.clientY; });
+addEventListener('pointerup', (e) => {
+  if (py === null) return;
+  const dy = e.clientY - py;
+  if (dy > 28 && !ccOpen()) openCC();
+  if (dy < -28 && ccOpen()) closeCC();
+  py = null;
+});
+$('t-wifi').addEventListener('click', () => {
+  online = !online;
+  const b = $('t-wifi');
+  b.setAttribute('aria-pressed', String(online));
+  b.classList.toggle('on', online);
+  $('t-wifi-v').textContent = online ? cc.dataset.on : cc.dataset.off;
+  glass.classList.toggle('offline', !online);
+  logLine(`wifi = ${online ? 'on' : 'off'}`);
+  if (sheetOpen() && stack.length) paint(stack[stack.length - 1]);
+});
 
 // hot reload
 function boot() {

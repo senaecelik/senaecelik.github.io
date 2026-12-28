@@ -386,7 +386,7 @@
     "live": "canlı",
     "inspectorNote": "Açık ekranın widget ağacı burada görünür.",
     "consoleNote": "Her dokunuş buraya bir satır olarak düşer. help yazabilirsin.",
-    "hint": "Bir uygulamaya dokun · alttaki çizgi ana ekrana döner",
+    "hint": "Bir uygulamaya dokun · üstten aşağı çek: Kontrol Merkezi",
     "reloading": "Hot reload…",
     "reloaded": "Yeniden yüklendi",
     "hello": "Merhaba, ben Sena."
@@ -414,8 +414,8 @@
       "name": "İletişim"
     },
     {
-      "id": "settings",
-      "name": "Ayarlar"
+      "id": "game",
+      "name": "Oyun"
     }
   ],
   "dock": [
@@ -431,15 +431,6 @@
   "profile": {
     "role": "Flutter Developer",
     "eduLabel": "Eğitim"
-  },
-  "settings": {
-    "title": "Ayarlar",
-    "appearance": "Görünüm",
-    "dark": "Koyu",
-    "light": "Açık",
-    "language": "Dil",
-    "source": "Kaynak kodu GitHub’da",
-    "sourceUrl": "https://github.com/senaecelik/senaecelik.github.io"
   },
   "browser": {
     "done": "Bitti",
@@ -493,7 +484,7 @@
       "help · bu liste",
       "open <uygulama> · profile,",
       "projects, writing, contact,",
-      "settings",
+      "game",
       "home · lock · reload · clear",
       "theme dark|light · lang tr|en",
       "whoami · email · github",
@@ -505,5 +496,33 @@
     "langUsage": "kullanım: lang tr|en",
     "openUsage": "kullanım: open <uygulama>",
     "hire": "izin verildi → iletişim açılıyor"
+  },
+  "cc": {
+    "label": "Kontrol Merkezi",
+    "appearance": "Görünüm",
+    "dark": "Koyu",
+    "light": "Açık",
+    "language": "Dil",
+    "langValue": "Türkçe",
+    "langOther": "English",
+    "wifi": "Wi-Fi",
+    "on": "Açık",
+    "off": "Kapalı",
+    "source": "Kaynak kodu GitHub’da",
+    "offlineTitle": "İnternet bağlantısı yok",
+    "offlineText": "Wi-Fi kapalı. Kontrol Merkezi’nden açabilirsin.",
+    "retry": "Yeniden dene",
+    "openCc": "Kontrol Merkezi"
+  },
+  "game": {
+    "title": "Bug Koşusu",
+    "start": "Başla",
+    "over": "Bug’a yakalandın",
+    "score": "Skor",
+    "best": "En iyi",
+    "again": "Tekrar oyna",
+    "hint": "Zıplamak için dokun, boşluk ya da ↑ tuşuna bas.",
+    "jump": "Zıpla",
+    "aria": "Bug Koşusu oyunu"
   }
 }
