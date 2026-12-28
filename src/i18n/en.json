@@ -398,16 +398,8 @@
   },
   "apps": [
     {
-      "id": "about",
-      "name": "About"
-    },
-    {
-      "id": "experience",
-      "name": "Experience"
-    },
-    {
-      "id": "skills",
-      "name": "Skills"
+      "id": "profile",
+      "name": "Profile"
     },
     {
       "id": "projects",
@@ -416,10 +408,6 @@
     {
       "id": "writing",
       "name": "Writing"
-    },
-    {
-      "id": "community",
-      "name": "Community"
     },
     {
       "id": "contact",
@@ -432,20 +420,12 @@
   ],
   "dock": [
     {
-      "id": "mail",
-      "name": "Mail"
-    },
-    {
       "id": "github",
       "name": "GitHub"
     },
     {
       "id": "linkedin",
       "name": "LinkedIn"
-    },
-    {
-      "id": "medium",
-      "name": "Medium"
     }
   ],
   "profile": {
@@ -511,9 +491,9 @@
     "placeholder": "type a command, e.g. help",
     "help": [
       "help · this list",
-      "open <app> · about, experience,",
-      "skills, projects, writing,",
-      "community, contact, settings",
+      "open <app> · profile,",
+      "projects, writing, contact,",
+      "settings",
       "home · lock · reload · clear",
       "theme dark|light · lang tr|en",
       "whoami · email · github",

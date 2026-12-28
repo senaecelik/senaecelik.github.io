@@ -54,7 +54,9 @@ tick();
 setInterval(tick, 15000);
 
 // inspector + console
-const screens = { about: 'ProfileScreen', experience: 'ExperienceScreen', skills: 'SkillsScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', community: 'CommunityScreen', contact: 'ContactScreen', settings: 'SettingsScreen' };
+const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', settings: 'SettingsScreen' };
+const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing' };
+const appId = (h) => (screens[h] ? h : alias[h] || null);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function renderTree() {
   let lines;
@@ -137,9 +139,9 @@ let sy = null;
 $('indicator').addEventListener('pointerdown', (e) => { sy = e.clientY; });
 addEventListener('pointerup', (e) => { if (sy !== null && sy - e.clientY > 28) goHome(); sy = null; });
 addEventListener('popstate', () => {
-  const h = location.hash.slice(1);
+  const h = appId(location.hash.slice(1));
   if (sheetOpen()) closeSheet(true);
-  if (screens[h]) openApp(h, null, true);
+  if (h) openApp(h, null, true);
   else closeApp(true);
 });
 d.addEventListener('keydown', (e) => {
@@ -325,8 +327,8 @@ function run(raw) {
   const link = (label) => d.querySelector(`.dock a[aria-label="${label}"]`);
   const apps = Object.keys(screens);
   if (cmd === 'help' || cmd === '?') (cli.help || []).forEach((l) => say(esc(l)));
-  else if (cmd === 'open') apps.includes(arg) ? openFromCli(arg) : say(esc(cli.openUsage));
-  else if (apps.includes(cmd)) openFromCli(cmd);
+  else if (cmd === 'open') appId(arg) ? openFromCli(appId(arg)) : say(esc(cli.openUsage));
+  else if (apps.includes(cmd) || alias[cmd]) openFromCli(appId(cmd));
   else if (cmd === 'home') reveal(() => { if (sheetOpen()) closeSheet(true); closeApp(); });
   else if (cmd === 'lock') doLock();
   else if (cmd === 'reload') $('c-reload').click();
@@ -335,7 +337,8 @@ function run(raw) {
   else if (cmd === 'lang') (arg === 'tr' || arg === 'en') ? (arg === lang ? say('ok') : (location.href = arg === 'tr' ? '/' : '/en/')) : say(esc(cli.langUsage));
   else if (cmd === 'whoami') say(esc(cli.whoami));
   else if (cmd === 'email') say(esc(stage.dataset.hireEmail));
-  else if (['github', 'linkedin', 'medium'].includes(cmd)) reveal(() => browse(link(cmd === 'github' ? 'GitHub' : cmd === 'linkedin' ? 'LinkedIn' : 'Medium').href));
+  else if (cmd === 'github' || cmd === 'linkedin') reveal(() => browse(link(cmd === 'github' ? 'GitHub' : 'LinkedIn').href));
+  else if (cmd === 'medium') openFromCli('writing');
   else if (cmd === 'sudo') { say(esc(cli.hire)); openFromCli('contact'); }
   else say(esc((cli.notFound || '').replace('{cmd}', cmd)));
   logEl.scrollTop = logEl.scrollHeight;
@@ -385,9 +388,9 @@ logLine(`locale = ${locale.replace('-', '_')}`);
 (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(() =>
   requestAnimationFrame(() => {
     d.body.classList.add('go');
-    const h = location.hash.slice(1);
+    const h = appId(location.hash.slice(1));
     if (!locked) d.body.classList.add('booted');
-    if (screens[h]) setTimeout(() => openApp(h, null, true), reduce ? 0 : 1500);
+    if (h) setTimeout(() => openApp(h, null, true), reduce ? 0 : 1500);
   }),
 );
 
