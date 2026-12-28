@@ -369,5 +369,123 @@
       "title": "Let’s talk",
       "text": "Open to Flutter roles and collaborations."
     }
+  },
+  "sim": {
+    "window": "iPhone 16 Pro — iOS 18.2",
+    "ctrl": {
+      "home": "Home",
+      "appearance": "Toggle appearance",
+      "language": "Switch language",
+      "reload": "Hot reload"
+    },
+    "inspector": "WIDGET INSPECTOR",
+    "console": "DEBUG CONSOLE",
+    "live": "live",
+    "inspectorNote": "The widget tree of the open screen shows up here.",
+    "consoleNote": "Every tap lands here as a line.",
+    "hint": "Tap an app · the bar at the bottom goes home",
+    "reloading": "Hot reload…",
+    "reloaded": "Reloaded",
+    "hello": "Hi, I’m Sena."
+  },
+  "home": {
+    "widget": "NOW",
+    "locale": "en-US"
+  },
+  "apps": [
+    {
+      "id": "about",
+      "name": "About"
+    },
+    {
+      "id": "experience",
+      "name": "Experience"
+    },
+    {
+      "id": "skills",
+      "name": "Skills"
+    },
+    {
+      "id": "projects",
+      "name": "Projects"
+    },
+    {
+      "id": "writing",
+      "name": "Writing"
+    },
+    {
+      "id": "community",
+      "name": "Community"
+    },
+    {
+      "id": "contact",
+      "name": "Contact"
+    },
+    {
+      "id": "settings",
+      "name": "Settings"
+    }
+  ],
+  "dock": [
+    {
+      "id": "mail",
+      "name": "Mail"
+    },
+    {
+      "id": "github",
+      "name": "GitHub"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn"
+    },
+    {
+      "id": "medium",
+      "name": "Medium"
+    }
+  ],
+  "profile": {
+    "role": "Flutter Developer",
+    "eduLabel": "Education"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "dark": "Dark",
+    "light": "Light",
+    "language": "Language",
+    "source": "Source code on GitHub",
+    "sourceUrl": "https://github.com/senaecelik/senaecelik.github.io"
+  },
+  "browser": {
+    "done": "Done",
+    "openIn": "Open in browser",
+    "loading": "Loading…",
+    "readOn": "Read on Medium",
+    "back": "Back",
+    "embedNote": "This site doesn’t allow itself to be opened inside other pages. The details are summarised here.",
+    "mediumTitle": "Medium",
+    "mediumSub": "Articles by Sena Çelik",
+    "articles": "Articles",
+    "repos": "Repositories",
+    "cards": {
+      "linkedin": {
+        "title": "LinkedIn",
+        "name": "Sena Çelik",
+        "headline": "Flutter Developer | Mobile Software Engineer",
+        "text": "I build Flutter apps that run in production in healthcare technology.",
+        "cta": "View on LinkedIn"
+      },
+      "github": {
+        "title": "GitHub",
+        "name": "senaecelik",
+        "headline": "Flutter Developer",
+        "text": "My open source and personal projects.",
+        "cta": "View on GitHub"
+      },
+      "generic": {
+        "cta": "Open in browser"
+      }
+    }
   }
 }

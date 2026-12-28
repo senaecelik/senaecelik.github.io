@@ -1,0 +1,298 @@
+const d = document;
+const root = d.documentElement;
+const $ = (id) => d.getElementById(id);
+const stage = $('stage');
+const phone = $('phone');
+const glass = $('glass');
+const home = $('home');
+const sheet = $('sheet');
+const sbody = $('sbody');
+const sprog = $('sprog');
+const sdone = sheet.querySelector('.sdone');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = () => innerWidth <= 960;
+const locale = stage.dataset.locale;
+const names = JSON.parse(glass.dataset.names);
+const mediumIndex = JSON.parse($('medium-index').textContent || '[]');
+
+let current = null;
+let stack = [];
+const sheetOpen = () => sheet.classList.contains('open');
+
+// theme
+function syncTheme() {
+  const t = root.dataset.theme === 'light' ? 'light' : 'dark';
+  d.querySelectorAll('[data-theme-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
+  const meta = d.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', t === 'light' ? '#F4F5F1' : '#0D0E10');
+}
+function setTheme(t) {
+  root.dataset.theme = t;
+  try { localStorage.setItem('theme', t); } catch (e) {}
+  syncTheme();
+  logLine(`appearance = ${t}`);
+}
+d.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
+$('c-theme').addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
+syncTheme();
+
+// clock + date
+const fmt = (o) => new Intl.DateTimeFormat(locale, o);
+function tick() {
+  const now = new Date();
+  const t = fmt({ hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+  $('clock').textContent = t;
+  $('clock-sb').textContent = t;
+  $('date').textContent = fmt({ weekday: 'short', day: 'numeric', month: 'long' }).format(now);
+}
+tick();
+setInterval(tick, 15000);
+
+// inspector + console
+const screens = { about: 'ProfileScreen', experience: 'ExperienceScreen', skills: 'SkillsScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', community: 'CommunityScreen', contact: 'ContactScreen', settings: 'SettingsScreen' };
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function renderTree() {
+  let lines;
+  if (!current) {
+    lines = ['Scaffold', '├ HomeScreen', '│ ├ *AtAGlance', '│ ├ *NowWidget', '│ ├ AppGrid', '│ │ └ AppIcon ×8', '│ └ Dock(4)', '└ HomeIndicator'];
+  } else {
+    lines = ['Navigator', '├ HomeScreen', `└ *${screens[current]}`, `   ├ AppBar(title: "${names[current]}")`, '   └ ListView'];
+  }
+  if (sheetOpen()) lines.push('   └ *WebSheet(host: ' + ($('shost').textContent || '') + ')');
+  $('tree').innerHTML = lines.map((l) => (l[0] === '*' || l.includes('└ *') || l.includes('├ *') ? `<span class="hl">${esc(l.replace('*', ''))}</span>` : esc(l))).join('\n');
+}
+const logEl = $('log');
+function logLine(msg) {
+  const t = new Date().toTimeString().slice(0, 8);
+  const row = d.createElement('div');
+  row.innerHTML = `<span class="t">${t}</span> <b>flutter:</b> ${esc(msg)}`;
+  logEl.appendChild(row);
+  while (logEl.children.length > 8) logEl.removeChild(logEl.firstChild);
+}
+
+// apps
+function openApp(id, from, popped) {
+  if (current === id || !screens[id]) return;
+  if (current) closeApp(true, true);
+  const scr = $('app-' + id);
+  const g = glass.getBoundingClientRect();
+  const k = glass.offsetWidth / g.width || 1;
+  const r = (from || glass).getBoundingClientRect();
+  scr.style.setProperty('--ox', ((r.left + r.width / 2 - g.left) * k).toFixed(1) + 'px');
+  scr.style.setProperty('--oy', ((r.top + r.height / 2 - g.top) * k).toFixed(1) + 'px');
+  [...scr.querySelectorAll('.body>*')].forEach((el, i) => el.style.setProperty('--k', Math.min(i, 9)));
+  scr.querySelector('.body').scrollTop = 0;
+  scr.inert = false;
+  scr.classList.add('open');
+  home.classList.add('away');
+  home.inert = true;
+  glass.classList.add('in-app');
+  current = id;
+  if (!popped) history.pushState({ app: id }, '', '#' + id);
+  logLine(`tap → ${names[id]}`);
+  logLine(`push /${id}`);
+  renderTree();
+  setTimeout(() => scr.querySelector('.back').focus({ preventScroll: true }), 420);
+}
+function closeApp(popped, silent) {
+  if (!current) return;
+  if (sheetOpen()) closeSheet(true);
+  const scr = $('app-' + current);
+  scr.classList.remove('open');
+  scr.inert = true;
+  home.classList.remove('away');
+  home.inert = false;
+  glass.classList.remove('in-app');
+  const was = current;
+  current = null;
+  if (!silent) {
+    logLine(`pop /${was}`);
+    renderTree();
+    const btn = home.querySelector(`[data-open="${was}"]`);
+    if (btn) setTimeout(() => btn.focus({ preventScroll: true }), 300);
+  }
+  if (!popped && history.state && history.state.app) history.back();
+}
+function goHome() {
+  if (sheetOpen()) { closeSheet(); return; }
+  if (current) closeApp();
+}
+d.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => openApp(b.dataset.open, b)));
+d.querySelectorAll('.appscr .back').forEach((b) => b.addEventListener('click', goHome));
+$('indicator').addEventListener('click', goHome);
+$('c-home').addEventListener('click', () => { if (sheetOpen()) closeSheet(true); goHome(); });
+let sy = null;
+$('indicator').addEventListener('pointerdown', (e) => { sy = e.clientY; });
+addEventListener('pointerup', (e) => { if (sy !== null && sy - e.clientY > 28) goHome(); sy = null; });
+addEventListener('popstate', () => {
+  const h = location.hash.slice(1);
+  if (sheetOpen()) closeSheet(true);
+  if (screens[h]) openApp(h, null, true);
+  else closeApp(true);
+});
+d.addEventListener('keydown', (e) => { if (e.key === 'Escape') goHome(); });
+
+// in-phone browser
+const hostOf = (u) => new URL(u).hostname.replace(/^www\./, '');
+const idOf = (u) => (u.split('?')[0].match(/-([0-9a-f]{12})\/?$/) || [])[1];
+function route(url, meta) {
+  const u = new URL(url);
+  const host = hostOf(url);
+  if (host === 'medium.com') {
+    const id = idOf(u.pathname);
+    if (id && mediumIndex.some((p) => p.id === id)) return { type: 'article', id, url, host };
+    if (/^\/@senaecelik\/?$/.test(u.pathname)) return { type: 'mediumList', url, host };
+  }
+  if (host === 'linkedin.com') return { type: 'card', key: 'linkedin', url, host };
+  if (host === 'github.com' && /^\/senaecelik\/?$/.test(u.pathname)) return { type: 'card', key: 'github', url, host };
+  return { type: 'generic', url, host, title: meta.title || host, desc: meta.desc || '' };
+}
+const fmtDate = (s) => { try { return fmt({ day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(s)); } catch (e) { return ''; } };
+function paint(info) {
+  $('shost').textContent = info.host;
+  $('sext').href = info.url;
+  sprog.classList.remove('run');
+  void sprog.offsetWidth;
+  sprog.classList.add('run');
+  sdone.textContent = stack.length > 1 ? sheet.dataset.back : sheet.dataset.done;
+  sbody.scrollTop = 0;
+  if (info.type === 'article') {
+    sbody.innerHTML = '<div class="skel" style="width:80%;height:22px"></div><div class="skel"></div><div class="skel"></div><div class="skel" style="width:60%"></div>';
+    const token = info.id;
+    fetch(`/medium/${info.id}.json`)
+      .then((r) => r.json())
+      .then((p) => {
+        if (stack[stack.length - 1] !== info) return;
+        sbody.innerHTML = `<article class="read" lang="tr"><h1></h1><div class="date">${fmtDate(p.date)}</div>${p.html}<a class="cta big" href="${p.url}" target="_blank" rel="noopener" data-ext>${sheet.dataset.read}<span>↗</span></a></article>`;
+        sbody.querySelector('h1').textContent = p.title;
+      })
+      .catch(() => { sbody.innerHTML = `<div class="bcard"><p class="bn">${sheet.dataset.note}</p><a class="cta big" href="${info.url}" target="_blank" rel="noopener" data-ext>${sheet.dataset.open}</a></div>`; });
+    void token;
+  } else if (info.type === 'mediumList') {
+    sbody.innerHTML = `<div class="bcard"><h2>${sheet.dataset.mediumTitle}</h2><p class="bh">${sheet.dataset.mediumSub}</p></div><h3 class="sec">${sheet.dataset.article}</h3>` +
+      mediumIndex.map((p) => `<a class="row plain" href="${p.url}" lang="tr"><span class="rt"><b></b><small>${fmtDate(p.date)}</small></span></a>`).join('') +
+      `<a class="cta big" href="${info.url}" target="_blank" rel="noopener" data-ext>${sheet.dataset.open}<span>↗</span></a>`;
+    sbody.querySelectorAll('.row b').forEach((b, i) => { b.textContent = mediumIndex[i].title; });
+  } else if (info.type === 'card') {
+    const t = $('tpl-cards').querySelector(`[data-card="${info.key}"]`);
+    sbody.innerHTML = t.innerHTML;
+  } else {
+    sbody.innerHTML = `<div class="bcard"><div class="bic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><h2></h2><p class="bh"></p><p class="bt"></p><p class="bn">${sheet.dataset.note}</p><a class="cta big" href="${info.url}" target="_blank" rel="noopener" data-ext>${sheet.dataset.open}<span>↗</span></a></div>`;
+    sbody.querySelector('h2').textContent = info.title;
+    sbody.querySelector('.bh').textContent = info.host;
+    sbody.querySelector('.bt').textContent = info.desc;
+  }
+  renderTree();
+}
+function browse(url, meta = {}) {
+  const info = route(url, meta);
+  if (sheetOpen()) stack.push(info);
+  else {
+    stack = [info];
+    sheet.inert = false;
+    sheet.setAttribute('aria-hidden', 'false');
+    sheet.classList.add('open');
+  }
+  paint(info);
+  logLine(`open ${info.host}`);
+}
+function closeSheet(silent) {
+  sheet.classList.remove('open');
+  sheet.inert = true;
+  sheet.setAttribute('aria-hidden', 'true');
+  stack = [];
+  if (!silent) { logLine('pop /web'); renderTree(); }
+}
+sdone.addEventListener('click', () => {
+  if (stack.length > 1) { stack.pop(); paint(stack[stack.length - 1]); } else closeSheet();
+});
+glass.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]');
+  if (!a || a.hasAttribute('data-ext')) return;
+  const href = a.getAttribute('href');
+  if (!/^https?:/.test(href)) return;
+  if (new URL(href).origin === location.origin) return;
+  e.preventDefault();
+  browse(href, { title: a.dataset.title || a.textContent.trim(), desc: a.dataset.desc || '' });
+});
+
+// hot reload
+function boot() {
+  d.body.classList.remove('booted');
+  void d.body.offsetWidth;
+  d.body.classList.add('booted');
+}
+$('c-reload').addEventListener('click', () => {
+  const toast = $('toast');
+  toast.textContent = phone.dataset.toastReload;
+  toast.classList.add('show');
+  logLine('hot reload');
+  if (sheetOpen()) closeSheet(true);
+  closeApp(false, true);
+  renderTree();
+  boot();
+  setTimeout(() => { toast.textContent = phone.dataset.toastDone; logLine('ok'); }, 900);
+  setTimeout(() => toast.classList.remove('show'), 2000);
+});
+
+// fit + tilt
+function fit() {
+  if (mobile()) { phone.style.removeProperty('--s'); return; }
+  phone.style.setProperty('--s', Math.min(1.12, Math.max(0.5, (innerHeight - 68 - 96) / 760)).toFixed(3));
+}
+fit();
+addEventListener('resize', fit);
+if (!reduce && matchMedia('(hover: hover)').matches) {
+  stage.addEventListener('mousemove', (e) => {
+    if (mobile()) return;
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    phone.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
+    phone.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+  });
+  stage.addEventListener('mouseleave', () => { phone.style.setProperty('--ry', '0deg'); phone.style.setProperty('--rx', '0deg'); });
+}
+
+// intro
+renderTree();
+logLine(stage.dataset.hello);
+logLine(`locale = ${locale.replace('-', '_')}`);
+(d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(() =>
+  requestAnimationFrame(() => {
+    d.body.classList.add('go');
+    d.body.classList.add('booted');
+    const h = location.hash.slice(1);
+    if (screens[h]) setTimeout(() => openApp(h, null, true), reduce ? 0 : 1500);
+  }),
+);
+
+// wand sparks around the phone
+if (!reduce && matchMedia('(hover: hover)').matches) {
+  const cv = $('spark');
+  const cx = cv.getContext('2d');
+  let P = [];
+  let run = false;
+  let last = 0;
+  const size = () => {
+    cv.width = innerWidth * devicePixelRatio;
+    cv.height = innerHeight * devicePixelRatio;
+    cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  };
+  size();
+  addEventListener('resize', size);
+  const loop = (t) => {
+    const dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    P = P.filter((p) => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 30 * dt; p.l -= dt * 1.4; return p.l > 0; });
+    P.forEach((p) => { cx.globalAlpha = Math.max(0, p.l); cx.fillStyle = p.w ? '#F2F2EE' : '#D6F54A'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.3); cx.fill(); });
+    if (P.length) requestAnimationFrame(loop); else { run = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
+  };
+  addEventListener('mousemove', (e) => {
+    if (mobile() || e.target.closest('.phone,.panel,.ctrls,header')) return;
+    for (let i = 0; i < 2; i++) P.push({ x: e.clientX + (Math.random() - 0.5) * 8, y: e.clientY + (Math.random() - 0.5) * 8, vx: (Math.random() - 0.5) * 50, vy: -10 - Math.random() * 40, l: 1, r: 1 + Math.random() * 1.8, w: Math.random() < 0.35 });
+    if (P.length > 90) P.splice(0, P.length - 90);
+    if (!run) { run = true; last = performance.now(); requestAnimationFrame(loop); }
+  });
+}
