@@ -10,7 +10,7 @@ export function lucide(name: string): string {
   return `<svg viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
 }
 
-export function brand(name: 'github' | 'medium'): string {
+export function brand(name: string): string {
   const d = read(`simple-icons/icons/${name}.svg`).match(/<path d="([^"]+)"/)?.[1] ?? '';
   return `<svg viewBox="0 0 24 24" class="brand" aria-hidden="true"><path d="${d}"/></svg>`;
 }
