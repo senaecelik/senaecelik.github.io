@@ -1,4 +1,5 @@
 import { createGame, drawBanners } from './game.js';
+import { createIde } from './ide.js';
 import { createMatch } from './match.js';
 import { setVolume } from './audio.js';
 const d = document;
@@ -81,6 +82,7 @@ function logLine(msg) {
 
 // context panel: shows details the phone does not
 const CTX = JSON.parse(($('ctx-data') || { textContent: '{}' }).textContent);
+const ide = createIde({ ...CTX.ide, repos: CTX.repos, posts: CTX.posts }, reduce);
 const ctxTitle = $('ctx-title');
 const ctxBody = $('ctx-body');
 const fdate = (iso, opts) => (iso ? new Intl.DateTimeFormat(CTX.locale, opts).format(new Date(iso)) : '');
@@ -127,6 +129,7 @@ function ctxGame() {
   ctxBody.innerHTML = kv(CTX.game.rows.map((r) => [r[0], esc(r[1])]).concat(v > 0 ? [[CTX.game.best, String(v)]] : []));
 }
 function ctxFor(id) {
+  ide.show(locked && !id ? 'lock' : id || 'home');
   if (!ctxBody) return;
   if (id === 'projects') ctxGh();
   else if (id === 'writing') ctxMd();
@@ -136,16 +139,16 @@ function ctxFor(id) {
 d.addEventListener('pointerover', (e) => {
   if (!ctxBody) return;
   const r = e.target.closest && e.target.closest('#app-projects [data-repo]');
-  if (r) { ctxGh(r.dataset.repo); return; }
+  if (r) { ctxGh(r.dataset.repo); ide.pane('det'); return; }
   const a = e.target.closest && e.target.closest('#app-writing [data-pid]');
-  if (a) ctxMd(a.dataset.pid);
+  if (a) { ctxMd(a.dataset.pid); ide.pane('det'); }
 });
 d.addEventListener('focusin', (e) => {
   if (!ctxBody) return;
   const r = e.target.closest && e.target.closest('#app-projects [data-repo]');
-  if (r) { ctxGh(r.dataset.repo); return; }
+  if (r) { ctxGh(r.dataset.repo); ide.pane('det'); return; }
   const a = e.target.closest && e.target.closest('#app-writing [data-pid]');
-  if (a) ctxMd(a.dataset.pid);
+  if (a) { ctxMd(a.dataset.pid); ide.pane('det'); }
 });
 ctxFor(null);
 
@@ -230,12 +233,6 @@ function lcBest() {
 }
 lcBest();
 d.querySelectorAll('[data-launch]').forEach((b) => b.addEventListener('click', () => { openApp(b.dataset.launch, b); fromLauncher = true; }));
-d.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
-  openFromCli(b.dataset.go);
-  const t = b.dataset.tab;
-  if (t !== undefined) setTimeout(() => $('tab-' + t).click(), locked ? 1500 : 800);
-}));
-d.querySelectorAll('[data-run]').forEach((b) => b.addEventListener('click', () => { say(`<i>$</i> ${esc(b.dataset.run)}`, 'cmd'); run(b.dataset.run); }));
 $('indicator').addEventListener('click', goHome);
 let sy = null;
 $('indicator').addEventListener('pointerdown', (e) => { sy = e.clientY; });
@@ -368,6 +365,7 @@ $('copy').addEventListener('click', () => {
 function unlock(silent) {
   if (!locked) return;
   locked = false;
+  ide.show('home');
   lock.classList.add('gone');
   lock.inert = true;
   home.inert = false;
@@ -382,6 +380,7 @@ function doLock() {
   if (sheetOpen()) closeSheet(true);
   closeApp(false, true);
   locked = true;
+  ide.show('lock');
   root.classList.remove('skiplock');
   lock.classList.remove('gone');
   lock.inert = false;
@@ -597,6 +596,7 @@ $('c-reload').addEventListener('click', () => {
   toast.textContent = phone.dataset.toastReload;
   toast.classList.add('show');
   logLine('hot reload');
+  ide.reload();
   if (sheetOpen()) closeSheet(true);
   closeApp(false, true);
   boot();
@@ -650,6 +650,7 @@ function run(raw) {
 }
 $('cli').addEventListener('submit', (e) => {
   e.preventDefault();
+  ide.pane('con');
   const raw = cliIn.value.trim();
   cliIn.value = '';
   if (!raw) return;
@@ -684,6 +685,7 @@ if (!reduce && matchMedia('(hover: hover)').matches) {
 
 // intro
 locked = !root.classList.contains('skiplock');
+ide.show(locked ? 'lock' : 'home');
 lock.inert = !locked;
 home.inert = locked;
 if (!locked) lock.classList.add('gone');
@@ -727,3 +729,12 @@ if (!reduce && matchMedia('(hover: hover)').matches) {
     if (!run) { run = true; last = performance.now(); requestAnimationFrame(loop); }
   });
 }
+
+// file tree: open the matching screen on the phone
+d.querySelectorAll('.ide .tf').forEach((b) => b.addEventListener('click', () => {
+  const f = b.dataset.file;
+  if (f === 'readme') ide.show('readme');
+  else if (f === 'lock') doLock();
+  else if (f === 'home') { if (locked) unlock(); else goHome(); }
+  else openFromCli(f);
+}));

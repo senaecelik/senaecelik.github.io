@@ -749,5 +749,21 @@
     "back": "← Telefon görünümü",
     "path": "/ozgecmis/",
     "link": "Sade görünüm"
+  },
+  "ide": {
+    "console": "Console",
+    "detail": "Detay",
+    "files": "Dosyalar",
+    "readme": [
+      "# sena_portfolio",
+      "",
+      "Bu pencere bir simülasyon. Site Astro ile yazıldı.",
+      "Buradaki Dart kodu, telefondaki her ekranın Flutter",
+      "karşılığını anlatan örnektir. Telefonda bir uygulama",
+      "açınca ilgili dosya burada açılır.",
+      "",
+      "Yazı başlıkları, depo adları ve metinler canlı veridir."
+    ],
+    "hot": "hot reload"
   }
 }

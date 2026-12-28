@@ -749,5 +749,21 @@
     "back": "← Phone view",
     "path": "/en/resume/",
     "link": "Plain view"
+  },
+  "ide": {
+    "console": "Console",
+    "detail": "Details",
+    "files": "Files",
+    "readme": [
+      "# sena_portfolio",
+      "",
+      "This window is a simulation. The site is built with Astro.",
+      "The Dart code here is an illustrative Flutter version of",
+      "each screen on the phone. Open an app on the phone",
+      "and its file opens here.",
+      "",
+      "Article titles, repo names and texts are live data."
+    ],
+    "hot": "hot reload"
   }
 }
