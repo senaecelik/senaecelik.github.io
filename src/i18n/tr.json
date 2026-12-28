@@ -369,5 +369,123 @@
       "title": "Konuşalım",
       "text": "Flutter pozisyonları ve iş birlikleri için yazabilirsiniz."
     }
+  },
+  "sim": {
+    "window": "iPhone 16 Pro — iOS 18.2",
+    "ctrl": {
+      "home": "Ana ekran",
+      "appearance": "Görünümü değiştir",
+      "language": "Dili değiştir",
+      "reload": "Hot reload"
+    },
+    "inspector": "WIDGET INSPECTOR",
+    "console": "DEBUG CONSOLE",
+    "live": "canlı",
+    "inspectorNote": "Açık ekranın widget ağacı burada görünür.",
+    "consoleNote": "Her dokunuş buraya bir satır olarak düşer.",
+    "hint": "Bir uygulamaya dokun · alttaki çizgi ana ekrana döner",
+    "reloading": "Hot reload…",
+    "reloaded": "Yeniden yüklendi",
+    "hello": "Merhaba, ben Sena."
+  },
+  "home": {
+    "widget": "ŞİMDİ",
+    "locale": "tr-TR"
+  },
+  "apps": [
+    {
+      "id": "about",
+      "name": "Ben"
+    },
+    {
+      "id": "experience",
+      "name": "Deneyim"
+    },
+    {
+      "id": "skills",
+      "name": "Yetkinlikler"
+    },
+    {
+      "id": "projects",
+      "name": "Projeler"
+    },
+    {
+      "id": "writing",
+      "name": "Yazılar"
+    },
+    {
+      "id": "community",
+      "name": "Topluluk"
+    },
+    {
+      "id": "contact",
+      "name": "İletişim"
+    },
+    {
+      "id": "settings",
+      "name": "Ayarlar"
+    }
+  ],
+  "dock": [
+    {
+      "id": "mail",
+      "name": "E-posta"
+    },
+    {
+      "id": "github",
+      "name": "GitHub"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn"
+    },
+    {
+      "id": "medium",
+      "name": "Medium"
+    }
+  ],
+  "profile": {
+    "role": "Flutter Developer",
+    "eduLabel": "Eğitim"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "appearance": "Görünüm",
+    "dark": "Koyu",
+    "light": "Açık",
+    "language": "Dil",
+    "source": "Kaynak kodu GitHub’da",
+    "sourceUrl": "https://github.com/senaecelik/senaecelik.github.io"
+  },
+  "browser": {
+    "done": "Bitti",
+    "openIn": "Tarayıcıda aç",
+    "loading": "Yükleniyor…",
+    "readOn": "Medium’da oku",
+    "back": "Geri",
+    "embedNote": "Bu site başka sayfaların içinde açılmaya izin vermiyor. Bilgiler burada özetlendi.",
+    "mediumTitle": "Medium",
+    "mediumSub": "Sena Çelik’in yazıları",
+    "articles": "Yazılar",
+    "repos": "Depolar",
+    "cards": {
+      "linkedin": {
+        "title": "LinkedIn",
+        "name": "Sena Çelik",
+        "headline": "Flutter Developer | Mobile Software Engineer",
+        "text": "Sağlık teknolojileri alanında üretim ortamında çalışan Flutter uygulamaları geliştiriyorum.",
+        "cta": "LinkedIn’de görüntüle"
+      },
+      "github": {
+        "title": "GitHub",
+        "name": "senaecelik",
+        "headline": "Flutter Developer",
+        "text": "Açık kaynak ve kişisel projelerim.",
+        "cta": "GitHub’da görüntüle"
+      },
+      "generic": {
+        "cta": "Tarayıcıda aç"
+      }
+    }
   }
 }
