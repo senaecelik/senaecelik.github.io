@@ -488,6 +488,43 @@ $('t-air').classList.remove('on'); $('t-air').setAttribute('aria-pressed', 'fals
 $('s-bright').addEventListener('input', (e) => { glass.style.setProperty('--bright', (e.target.value / 100).toFixed(2)); });
 $('s-vol').addEventListener('input', (e) => { game.volume(e.target.value / 100); });
 
+// code panel
+const CODE = `// main.dart
+class SenaApp extends StatelessWidget {
+  const SenaApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Portfolio(
+      name: 'Sena Çelik',
+      role: 'Flutter Developer',
+      city: 'Ankara',
+      stack: ['Flutter', 'Dart', 'BLoC'],
+      theme: ThemeMode.system,
+    );
+  }
+}`;
+const codeEl = $('code');
+function hl(src) {
+  return src.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/(\/\/.*)|('[^']*')|(\b(?:class|extends|const|return|super|true|false|void)\b)|(@override)|(\b[A-Z]\w*\b)/g,
+      (m, c, st, k, a, t) => `<span class="${c ? 'c' : st ? 's' : k || a ? 'k' : 't'}">${m}</span>`);
+}
+let typeTimer = 0;
+function typeCode() {
+  if (!codeEl) return;
+  clearInterval(typeTimer);
+  if (reduce) { codeEl.innerHTML = hl(CODE); return; }
+  let n = 0;
+  codeEl.innerHTML = '<span class="cur"></span>';
+  typeTimer = setInterval(() => {
+    n += 2;
+    codeEl.innerHTML = hl(CODE.slice(0, n)) + '<span class="cur"></span>';
+    if (n >= CODE.length) { clearInterval(typeTimer); codeEl.innerHTML = hl(CODE) + '<span class="cur"></span>'; }
+  }, 28);
+}
+setTimeout(typeCode, 1400);
+
 // hot reload
 function boot() {
   d.body.classList.remove('booted');
@@ -499,6 +536,7 @@ $('c-reload').addEventListener('click', () => {
   toast.textContent = phone.dataset.toastReload;
   toast.classList.add('show');
   logLine('hot reload');
+  typeCode();
   if (sheetOpen()) closeSheet(true);
   closeApp(false, true);
   renderTree();
