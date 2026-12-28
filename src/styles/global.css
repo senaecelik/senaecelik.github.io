@@ -3,12 +3,12 @@
 @font-face{font-family:M;src:url(/fonts/jb.woff2) format("woff2");font-weight:100 800;font-display:swap}
 :root{
   --lime:#D6F54A;--acct:#D6F54A;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);--ios:cubic-bezier(.32,.72,0,1);
-  --bg:#0D0E10;--bga:#0D0E10e6;--ink:#F2F2EE;--mute:#8D8F93;--rule:#24262A;--pbg:#121416;--pbd:#2C2F34;
+  --bg:#0D0E10;--bga:#0D0E10e6;--ink:#F2F2EE;--mute:#8D8F93;--rule:#24262A;--pbg:#141619;--pbar:#1C1F23;--pbd:#2C2F34;
   --wall:#0E1012;--wall-ink:#F2F2EE;
   --app-bg:#0F1113;--app-ink:#F2F2EE;--app-mute:#9A9DA2;--app-rule:#26292D;--app-card:#17191C;--app-lime-ink:#D6F54A;
   color-scheme:dark}
 :root[data-theme=light]{
-  --acct:#41520A;--bg:#F4F5F1;--bga:#F4F5F1e6;--ink:#0D0E10;--mute:#5E625F;--rule:#D3D6CE;--pbg:#FBFBF8;--pbd:#D3D6CE;
+  --acct:#41520A;--bg:#F4F5F1;--bga:#F4F5F1e6;--ink:#0D0E10;--mute:#5E625F;--rule:#D3D6CE;--pbg:#FBFBF8;--pbar:#EDEDE7;--pbd:#D3D6CE;
   --wall:#E9EBE4;--wall-ink:#101412;
   --app-bg:#F5F5F0;--app-ink:#101412;--app-mute:#5E6863;--app-rule:#E3E3DC;--app-card:#FFFFFF;--app-lime-ink:#41520A;
   color-scheme:light}
@@ -465,3 +465,26 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .bar em{font-style:normal;color:var(--mute);text-align:right}
 .ctx a.pchip{display:inline-block}.ctx .pchips{margin-bottom:12px}
 @media(min-width:1260px){.col.cr{top:56px}}
+
+/* Xcode / macOS window style for the side panels */
+.panel{border-radius:10px;border:1px solid var(--pbd);box-shadow:0 22px 40px -26px #000c,0 0 0 .5px #0000001a;font-family:H,system-ui,sans-serif}
+.panel:before,.panel:after{content:none!important}
+.panel h4,.panel h4:before{all:unset}
+.panel h4{display:flex;align-items:center;gap:0;height:38px;padding:0 14px;border-bottom:1px solid var(--pbd);background:var(--pbar);border-radius:10px 10px 0 0;font:600 12.5px H,system-ui,sans-serif;color:var(--ink);letter-spacing:0;text-transform:none;box-sizing:border-box;width:100%}
+.panel h4:before{content:"";display:block;flex:none;width:11px;height:11px;border-radius:50%;background:#FF5F57;box-shadow:19px 0 0 #FEBC2E,38px 0 0 #28C840;margin-right:62px}
+.panel h4 span{flex:1;text-align:left}
+.panel h4 i{display:none}
+.panel .pb{padding:12px 14px}
+.kv dt{font:500 11.5px H,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
+.kv dd{font:500 12px/1.45 H,system-ui,sans-serif;color:var(--ink)}
+.ctx .cn{font:700 13.5px/1.35 H,system-ui,sans-serif}
+.ctx .cd{font:400 12.5px/1.55 H,system-ui,sans-serif}
+.ctx h5{font:700 11px H,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute);margin:14px 0 8px}
+.ctx h5:before{content:"▾";margin-right:6px;font-size:10px}
+.bar{font:500 12px H,system-ui,sans-serif}.bar u{border-radius:3px;overflow:hidden;height:6px}.bar u:after{background:#0A84FF}
+.pchip{border:0;border-radius:6px;background:var(--pbd);font:500 11.5px H,system-ui,sans-serif;padding:4px 9px}
+.pchip:hover{background:var(--pbd);color:var(--ink);filter:brightness(1.15)}
+.ctx a.pchip.cmd,.pchip.cmd{background:#0A84FF;color:#fff;border:0}.pchip.cmd:hover{background:#0A84FF;color:#fff;filter:brightness(1.1)}
+:root[data-theme=light] .pchip.cmd{color:#fff}
+#log{font-family:M,ui-monospace,monospace}
+#cli{border-top:1px solid var(--pbd)}

@@ -388,7 +388,7 @@
       "lock": "Lock screen"
     },
     "inspector": "WIDGET INSPECTOR",
-    "console": "DEBUG CONSOLE",
+    "console": "Debug Console",
     "live": "live",
     "inspectorNote": "The widget tree of the open screen shows up here.",
     "consoleNote": "Every tap lands here as a line. Try typing help.",
