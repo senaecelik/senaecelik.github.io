@@ -191,21 +191,6 @@ function hl(line) {
 }
 const lines = (src) => src.split('\n').map((l, i) => `<span class="ln">${i + 1}</span>${hl(l)}`).join('\n');
 
-const keyEl = (k) => document.querySelector(`.key[data-k="${CSS.escape(k)}"]`);
-export function press(k) {
-  const el = keyEl(k);
-  if (!el) return;
-  el.classList.add('dn');
-  setTimeout(() => el.classList.remove('dn'), 110);
-}
-const LETTERS = 'qwertyuıopğüasdfghjklşizxcvbnmöç'.split('');
-document.addEventListener('keydown', (e) => {
-  let k = e.key;
-  if (k.length === 1) k = k.toLocaleLowerCase('tr');
-  if (k === 'ArrowRight' || k === 'ArrowUp' || k === 'ArrowDown') k = 'ArrowLeft';
-  press(k);
-});
-
 export function createIde(D, reduce) {
   const code = document.getElementById('ide-code');
   const tabname = document.getElementById('ide-tabname');
@@ -232,8 +217,6 @@ export function createIde(D, reduce) {
     let n = 0;
     timer = setInterval(() => {
       n += 14;
-      press(LETTERS[Math.floor(Math.random() * LETTERS.length)]);
-      if (n % 56 === 0) press(' ');
       render(src.slice(0, n), name, full);
       code.scrollTop = code.scrollHeight;
       if (n >= src.length) { clearInterval(timer); render(src, name, full); code.scrollTop = 0; }

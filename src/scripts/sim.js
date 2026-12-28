@@ -738,3 +738,23 @@ d.querySelectorAll('.ide .tf').forEach((b) => b.addEventListener('click', () => 
   else if (f === 'home') { if (locked) unlock(); else goHome(); }
   else openFromCli(f);
 }));
+
+// desk photo: fit the 2000x1125 scene to the viewport (cover), biased toward the monitor and phone
+(() => {
+  const ph = $('ph');
+  if (!ph) return;
+  const mq = matchMedia('(min-width:1260px)');
+  function fit() {
+    if (!mq.matches) { ph.style.removeProperty('--k'); return; }
+    const vw = innerWidth, vh = innerHeight;
+    const k = Math.max(vw / 2000, vh / 1125);
+    const visW = vw / k, visH = vh / k;
+    const cx = Math.min(Math.max(1130, visW / 2), 2000 - visW / 2);
+    const cy = Math.min(Math.max(560, visH / 2), 1125 - visH / 2);
+    ph.style.setProperty('--k', k.toFixed(4));
+    ph.style.setProperty('--px', `${(-(cx - visW / 2) * k).toFixed(1)}px`);
+    ph.style.setProperty('--py', `${(-(cy - visH / 2) * k).toFixed(1)}px`);
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
