@@ -102,8 +102,6 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
         <i class="glare"></i>
       </div>
       <button type="button" class="lamp" id="lamp" aria-label={c.ide.lamp} title={c.ide.lamp}><i></i></button>
-      <i class="dim" id="dim"></i>
-      <span class="zhint" id="zhint" aria-hidden="true">{c.ide.zoom}</span>
     <div class="rig" id="rig">
       <div class="phone" id="phone" data-toast-reload={c.sim.reloading} data-toast-done={c.sim.reloaded}>
         <div class="glass" id="glass" data-names={JSON.stringify({ ...names, home: lang === 'tr' ? 'Ana ekran' : 'Home' })}>
@@ -349,8 +347,6 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
       <button type="button" id="c-lock" aria-label={c.sim.ctrl.lock} title={c.sim.ctrl.lock} set:html={ic('lock')} />
       <button type="button" id="c-reload" class="hot" aria-label={c.sim.ctrl.reload} title={c.sim.ctrl.reload} set:html={ic('zap')} />
     </div>
-
-    <button type="button" class="zclose" id="zclose">{c.ide.close} ✕</button>
 
     <p class="hint"><span aria-hidden="true">{c.sim.hint}</span> · <a href={c.resume.path}>{c.resume.link}</a></p>
   </main>
