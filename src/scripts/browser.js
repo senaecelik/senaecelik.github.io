@@ -1,0 +1,82 @@
+// Browser window on the monitor: shows a readable page for whatever is open on the phone.
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+export function createBrowser(S, D, reduce) {
+  const body = document.getElementById('bw-body');
+  const urlEl = document.getElementById('bw-url');
+  const T = S.bw;
+  const fdate = (iso, o) => (iso ? new Intl.DateTimeFormat(D.locale, o).format(new Date(iso)) : '');
+  const link = (l) => `<a class="bl" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`;
+  const links = `<div class="bls">${S.links.map(link).join('')}</div>`;
+  let cur = '', selRepo = null, selPost = null, timer = 0;
+
+  const intro = () => `<h1>${esc(S.name)}</h1><p class="br">${esc(S.role)}</p><p class="bl0">${esc(S.lead)}</p>${S.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${links}`;
+  const profile = () => `<h1>${esc(S.name)}</h1><p class="br">${esc(S.role)}</p>
+    <h2>${esc(S.tabs[0])}</h2>${S.exp.map((e) => `<div class="bit"><b>${esc(e.title)}</b><span>${esc(e.period)}</span><p>${esc(e.text)}</p></div>`).join('')}
+    <h2>${esc(S.tabs[1])}</h2>${S.edu.map((e) => `<div class="bit"><b>${esc(e[0])}</b><p>${esc(e[1] || '')}</p></div>`).join('')}
+    <h2>${esc(S.tabs[2])}</h2>${S.skills.map((k) => `<div class="bit"><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div>`).join('')}`;
+  const repoDetail = (r) => `<div class="bsel"><h2>${esc(r.name)}</h2><p>${esc(r.desc || '')}</p><dl class="bkv"><dt>${esc(D.gh.lang)}</dt><dd>${esc(r.lang || '—')}</dd><dt>${esc(D.gh.stars)}</dt><dd>${r.stars}</dd><dt>${esc(D.gh.updated)}</dt><dd>${esc(fdate(r.pushed, { day: 'numeric', month: 'long', year: 'numeric' }))}</dd></dl><a class="bl" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(T.openRepo)}</a></div>`;
+  const projects = () => {
+    const repos = D.repos || [];
+    const r = repos.find((x) => x.name === selRepo);
+    const by = {};
+    repos.forEach((x) => { const k = x.lang || '—'; by[k] = (by[k] || 0) + 1; });
+    const list = Object.entries(by).sort((a, b) => b[1] - a[1]);
+    const mx = list.length ? list[0][1] : 1;
+    return `<h1>GitHub</h1><p class="br">${esc(D.gh.count.replace('{n}', repos.length))}</p>` + (r ? repoDetail(r) : `<p class="bl0">${esc(T.pickGh)}</p>`) +
+      `<h2>${esc(D.gh.langs)}</h2>${list.map(([k, n]) => `<div class="bbar"><span>${esc(k)}</span><u style="--w:${(n / mx) * 100}%"></u><em>${n}</em></div>`).join('')}
+      <h2>${esc(T.repos)}</h2><div class="blist">${repos.map((x) => `<button type="button" data-r="${esc(x.name)}"${x.name === selRepo ? ' class="on"' : ''}>${esc(x.name)}</button>`).join('')}</div>`;
+  };
+  const writing = () => {
+    const posts = D.posts || [];
+    const p = posts.find((x) => x.id === selPost) || null;
+    const art = p ? `<article class="bsel"><h2>${esc(p.title)}</h2><p class="bmeta">${esc(fdate(p.date, { day: 'numeric', month: 'long', year: 'numeric' }))} · ${p.min} ${esc(D.md.min)}${p.cats && p.cats.length ? ' · ' + p.cats.slice(0, 4).map(esc).join(', ') : ''}</p><p>${esc(p.text || '')}…</p><a class="bl" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(T.readOn)}</a></article>` : `<p class="bl0">${esc(T.pickMd)}</p>`;
+    return `<h1>Medium</h1><p class="br">${esc(D.md.count.replace('{n}', posts.length))}</p>${art}<h2>${esc(T.posts)}</h2><div class="blist bcol">${posts.map((x) => `<button type="button" data-p="${esc(x.id)}"${x.id === selPost ? ' class="on"' : ''}>${esc(x.title)}</button>`).join('')}</div>`;
+  };
+  const contact = () => `<h1>${esc(S.name)}</h1><p class="br">${esc(S.role)}</p><dl class="bkv"><dt>${esc(T.email)}</dt><dd><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></dd></dl>${links}`;
+  const games = () => {
+    let v = 0;
+    try { v = Number(localStorage.getItem('bugbest') || 0); } catch (e) {}
+    return `<h1>${esc(T.gamesTitle)}</h1><p class="br">${esc(D.game.title)}</p><dl class="bkv">${D.game.rows.map((r) => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}${v > 0 ? `<dt>${esc(D.game.best)}</dt><dd>${v}</dd>` : ''}</dl>`;
+  };
+
+  const PAGES = {
+    lock: [intro, ''], home: [intro, ''], settings: [intro, ''], profile: [profile, '/ozgecmis/'],
+    projects: [projects, '#github'], writing: [writing, '#medium'], contact: [contact, '#contact'],
+    games: [games, '#games'], game: [games, '#games'], match: [games, '#games'],
+  };
+  function url(id) {
+    if (id === 'projects') return 'github.com/senaecelik' + (selRepo ? '/' + selRepo : '');
+    if (id === 'writing') return 'medium.com/@senaecelik';
+    if (id === 'profile') return 'senaecelik.github.io' + (S.r.path || '/ozgecmis/');
+    return 'senaecelik.github.io';
+  }
+  function render(id) {
+    const pg = PAGES[id] || PAGES.home;
+    body.innerHTML = pg[0]();
+    body.scrollTop = 0;
+    urlEl.textContent = url(id);
+    cur = id;
+  }
+  function show(id) {
+    if (id !== cur || !body.firstChild) {
+      if (id !== 'projects' && id !== 'writing') { selRepo = null; selPost = null; }
+      if (reduce) render(id);
+      else {
+        body.classList.add('sw');
+        clearTimeout(timer);
+        timer = setTimeout(() => { render(id); body.classList.remove('sw'); }, 110);
+      }
+    }
+  }
+  function pick(kind, key) {
+    if (kind === 'repo') { selRepo = key; if (cur !== 'projects') cur = ''; render('projects'); }
+    else { selPost = key; if (cur !== 'writing') cur = ''; render('writing'); }
+  }
+  body.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-r]'); if (r) { pick('repo', r.dataset.r); return; }
+    const p = e.target.closest('[data-p]'); if (p) pick('post', p.dataset.p);
+  });
+  return { show, pick, pane() {}, reload() { const c = cur; cur = ''; render(c || 'home'); } };
+}
