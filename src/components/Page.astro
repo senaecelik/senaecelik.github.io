@@ -38,7 +38,7 @@ const ctxData = {
 };
 
 const appIcon: Record<string, string> = {
-  profile: 'user-round', projects: 'folder-code', writing: 'pen-line', contact: 'mail', game: 'gamepad-2', games: 'gamepad-2', match: 'layers', settings: 'settings',
+  profile: 'user-round', projects: 'folder-code', writing: 'pen-line', contact: 'mail', settings: 'settings',
 };
 const dockIcon: Record<string, string> = { github: brand('github'), linkedin: linkedinMark };
 const dockHref: Record<string, string> = {
@@ -59,7 +59,6 @@ const gridApps = [
 const dockApps = [
   { id: 'store', name: byId('store').name, icon: lucide('layout-grid'), cls: 't7' },
   { id: 'contact', name: byId('contact').name, icon: lucide('mail'), cls: 't4' },
-  { id: 'games', name: byId('games').name, icon: lucide('gamepad-2'), cls: 't5' },
   { id: 'settings', name: byId('settings').name, icon: lucide('settings'), cls: 't6' },
 ];
 const sourceUrl = 'https://github.com/senaecelik/senaecelik.github.io';
@@ -110,7 +109,6 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
         <button type="button" data-dk="github" class="k-github" aria-label="GitHub"><span class="mi" set:html={brand('github')} /><em>GitHub</em></button>
       </nav>
       <button type="button" class="hs nb" id="nb" aria-label={c.bw.nb} title={c.bw.nb}><span class="tg">{c.bw.tagNb}</span></button>
-      <button type="button" class="hs fig" id="fig" aria-label={c.bw.fig} title={c.bw.fig}><span class="tg">{c.bw.tagFig}</span></button>
       <button type="button" class="lamp" id="lamp" aria-label={c.bw.lamp} title={c.bw.lamp}><i></i><span class="tg"><b>{c.bw.tagLamp}</b><u class="lsw"><s></s></u></span></button>
       <i class="flash" id="flash" aria-hidden="true"></i>
     <div class="rig" id="rig">
@@ -145,10 +143,6 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
                 <span class="ext" set:html={ic('arrow-up-right')} />
               </a>
             )}
-            <button class="latest gw" type="button" data-open="game" data-best={c.home.gw.best} data-none={c.home.gw.none}>
-              <span class="ll"><small>{c.home.gw.label}</small><b id="gw-best">{c.home.gw.none}</b></span>
-              <span class="ext" set:html={ic('gamepad-2')} />
-            </button>
             <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
             <div class="dock">
               {dockApps.map((a, i) => (
@@ -240,57 +234,6 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             </div>
           </section>
 
-          <section class="appscr" id="app-games" data-app="games" aria-label={names.games} inert data-best={c.games.best} data-none={c.games.none}>
-            <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.games}</h2></header>
-            <div class="body">
-              <p class="sub">{c.games.sub}</p>
-              <button class="gcard" type="button" data-launch="game">
-                <canvas id="l-bug" class="gban" width="72" height="30" aria-hidden="true"></canvas>
-                <span class="gmeta"><b>{c.games.bug[0]}</b><em>{c.games.bug[1]}</em><small id="lc-best">{c.games.none}</small></span>
-                <span class="gcta"><span set:html={ic('play')} />{c.games.play}</span>
-              </button>
-              <button class="gcard" type="button" data-launch="match">
-                <canvas id="l-match" class="gban" width="72" height="30" aria-hidden="true"></canvas>
-                <span class="gmeta"><b>{c.games.match[0]}</b><em>{c.games.match[1]}</em><small>{c.games.pairs}</small></span>
-                <span class="gcta"><span set:html={ic('play')} />{c.games.play}</span>
-              </button>
-            </div>
-          </section>
-
-          <section class="appscr" id="app-game" data-app="game" aria-label={names.game} inert>
-            <canvas id="g-canvas" width="179" height="84" role="img" aria-label={c.game.aria}></canvas>
-            <div class="ghud">
-              <button class="gbtn back" type="button" aria-label={c.game.exit} title={c.game.exit}><span set:html={ic('x')} /></button>
-              <div class="gscore"><span>{c.game.score} <b id="g-score">0</b></span><span>{c.game.best} <b id="g-best">0</b></span></div>
-              <div class="gright">
-                <button class="gbtn" id="g-sound" type="button" aria-pressed="true" aria-label={c.game.sound} title={c.game.sound}><span class="son" set:html={ic('volume-2')} /><span class="soff" set:html={ic('volume-x')} /></button>
-                <button class="gbtn" id="g-pausebtn" type="button" aria-label={c.game.pause} title={c.game.pause}><span set:html={ic('pause')} /></button>
-              </div>
-            </div>
-            <button class="gjump" id="g-jump" type="button" aria-label={c.game.jump}><span set:html={ic('chevron-up')} /></button>
-            <div class="gov" id="g-start">
-              <canvas id="g-hero" width="12" height="15" aria-hidden="true"></canvas>
-              <b class="gt">{c.game.title}</b><span class="gs">{c.game.tagline}</span>
-              <button class="gplay" id="g-play" type="button"><span set:html={ic('play')} />{c.game.start}</button>
-              <small>{c.game.hint}</small>
-            </div>
-            <div class="gov" id="g-pausemenu" hidden>
-              <b class="gt">{c.game.paused}</b>
-              <div class="grow">
-                <button class="gplay" id="g-resume" type="button"><span set:html={ic('play')} />{c.game.resume}</button>
-                <button class="gplay alt" id="g-restart" type="button"><span set:html={ic('rotate-ccw')} />{c.game.restart}</button>
-                <button class="gplay alt back" type="button"><span set:html={ic('house')} />{c.game.exit}</button>
-              </div>
-            </div>
-            <div class="gov" id="g-over" hidden>
-              <b class="gt">{c.game.over}</b><span class="gs" id="g-sub"></span><em id="g-rec">{c.game.record}</em>
-              <div class="grow">
-                <button class="gplay" id="g-again" type="button"><span set:html={ic('rotate-ccw')} />{c.game.again}</button>
-                <button class="gplay alt back" type="button"><span set:html={ic('house')} />{c.game.exit}</button>
-              </div>
-            </div>
-          </section>
-
           <section class="appscr" id="app-settings" data-app="settings" aria-label={names.settings} inert>
             <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.settings}</h2></header>
             <div class="body">
@@ -306,22 +249,6 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
               </div>
               <h3 class="sec">{c.settings.about}</h3>
               <a class="row plain" href={sourceUrl} target="_blank" rel="noopener"><span class="rt"><b>{c.cc.source}</b></span><span class="ext" set:html={ic('arrow-up-right')} /></a>
-            </div>
-          </section>
-
-          <section class="appscr" id="app-match" data-app="match" aria-label={names.match} inert>
-            <div class="ghud"><button class="gbtn back" type="button" aria-label={c.game.exit} title={c.game.exit}><span set:html={ic('x')} /></button></div>
-            <div class="gov match" id="g-match" data-cards={JSON.stringify(c.game.match.cards)} data-done={c.game.match.done} data-done-text={c.game.match.doneText}>
-              <div class="mgrid" id="m-grid"></div>
-              <aside class="mside">
-                <b class="gt">{c.game.match.title}</b>
-                <p id="m-fact" data-pick={c.game.match.pick}>{c.game.match.pick}</p>
-                <div class="mstats"><span>{c.game.match.moves} <b id="m-moves">0</b></span><span>{c.game.match.pairs} <b id="m-pairs">0</b></span></div>
-                <div class="grow">
-                  <button class="gplay" id="m-restart" type="button"><span set:html={ic('rotate-ccw')} />{c.game.match.restart}</button>
-                  <button class="gplay alt back" type="button"><span set:html={ic('house')} />{c.game.exit}</button>
-                </div>
-              </aside>
             </div>
           </section>
 

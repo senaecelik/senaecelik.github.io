@@ -1,6 +1,4 @@
-import { createGame, drawBanners } from './game.js';
 import { createBrowser } from './browser.js';
-import { createMatch } from './match.js';
 import { setVolume, beep } from './audio.js';
 const d = document;
 const root = d.documentElement;
@@ -20,9 +18,6 @@ const lang = stage.dataset.lang;
 const names = JSON.parse(glass.dataset.names);
 const mediumIndex = JSON.parse($('medium-index').textContent || '[]');
 
-const game = createGame($('app-game'));
-const match = createMatch($('app-match'));
-game.onEvent((k, sc) => logLine(k === 'start' ? 'game start' : `game over, score = ${sc}`));
 let current = null;
 let stack = [];
 let online = true;
@@ -66,8 +61,8 @@ tick();
 setInterval(tick, 15000);
 
 // inspector + console
-const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', store: 'StoreScreen', contact: 'ContactScreen', games: 'GamesScreen', game: 'GameScreen', match: 'MatchScreen', settings: 'SettingsScreen' };
-const alias = { apps: 'store', uygulamalar: 'store', play: 'store', about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing', github: 'projects', bulmaca: 'match', memory: 'match', arcade: 'games', oyunlar: 'games' };
+const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', store: 'StoreScreen', contact: 'ContactScreen', settings: 'SettingsScreen' };
+const alias = { apps: 'store', uygulamalar: 'store', play: 'store', about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing', github: 'projects' };
 const appId = (h) => (screens[h] ? h : alias[h] || null);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -111,8 +106,6 @@ function openApp(id, from, popped) {
   if (bd) bd.scrollTop = 0;
   scr.inert = false;
   scr.classList.add('open');
-  if (id === 'game') { game.open(); phone.classList.add('land'); }
-  if (id === 'match') { match.open(); phone.classList.add('land'); }
   home.classList.add('away');
   home.inert = true;
   glass.classList.add('in-app');
@@ -136,9 +129,6 @@ function closeApp(popped, silent) {
   home.inert = false;
   glass.classList.remove('in-app');
   const was = current;
-  if (was === 'game') { game.close(); phone.classList.remove('land'); gwBest(); }
-  if (was === 'match') { match.close(); phone.classList.remove('land'); }
-  if (was === 'games') lcBest();
   current = null;
   if (!silent) ctxFor(null);
   if (!silent) {
@@ -152,30 +142,11 @@ function closeApp(popped, silent) {
   }
 }
 function goHome() {
-  fromLauncher = false;
   if (sheetOpen()) { closeSheet(); return; }
   if (current) closeApp();
 }
 d.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => openApp(b.dataset.open, b)));
-let fromLauncher = false;
-function backFromGame() {
-  if (fromLauncher) {
-    fromLauncher = false;
-    closeApp(true, true);
-    openApp('games', null, true);
-    history.replaceState({ app: 'games' }, '', '#games');
-  } else goHome();
-}
-d.querySelectorAll('.appscr .back').forEach((b) => b.addEventListener('click', b.closest('#app-game, #app-match') ? backFromGame : goHome));
-drawBanners();
-function lcBest() {
-  let v = 0;
-  try { v = Number(localStorage.getItem('bugbest') || 0); } catch (e) {}
-  const el = $('lc-best'); const w = $('app-games');
-  el.textContent = v > 0 ? `${w.dataset.best} ${v}` : w.dataset.none;
-}
-lcBest();
-d.querySelectorAll('[data-launch]').forEach((b) => b.addEventListener('click', () => { openApp(b.dataset.launch, b); fromLauncher = true; }));
+d.querySelectorAll('.appscr .back').forEach((b) => b.addEventListener('click', goHome));
 $('indicator').addEventListener('click', goHome);
 let sy = null;
 $('indicator').addEventListener('pointerdown', (e) => { sy = e.clientY; });
@@ -460,16 +431,6 @@ grid.addEventListener('pointerdown', (e) => {
   addEventListener('pointercancel', up);
 });
 
-// game widget shows the saved best score
-function gwBest() {
-  const el = $('gw-best');
-  const w = el.closest('.gw');
-  let v = 0;
-  try { v = Number(localStorage.getItem('bugbest') || 0); } catch (e) {}
-  el.textContent = v > 0 ? `${w.dataset.best} ${v}` : w.dataset.none;
-}
-gwBest();
-
 // control center
 const cc = $('cc');
 const pull = $('pull');
@@ -686,7 +647,6 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   $('nbx').addEventListener('click', nbClose);
   nbo.addEventListener('click', (e) => { if (e.target === nbo) nbClose(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !nbo.hidden) { e.stopPropagation(); nbClose(); } }, true);
-  $('fig').addEventListener('click', () => openFromCli('games'));
   const dk = $('mdock');
   const dkSet = (b) => { dk.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); };
   dk.addEventListener('click', (e) => {
