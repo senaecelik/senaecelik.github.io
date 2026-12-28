@@ -427,7 +427,11 @@
     },
     {
       "id": "game",
-      "name": "Oyun"
+      "name": "Bug Koşusu"
+    },
+    {
+      "id": "match",
+      "name": "Bulmaca"
     },
     {
       "id": "settings",
@@ -537,7 +541,7 @@
       "help · bu liste",
       "open <uygulama> · profile,",
       "projects, writing, contact, settings",
-      "game",
+      "game, match",
       "home · lock · reload · clear",
       "theme dark|light · lang tr|en",
       "whoami · email · github",
@@ -624,7 +628,8 @@
           "label": "Mentor",
           "fact": "UP School'da Seyir Mentörü olarak teknolojiye geçen kadınlara destek oldum."
         }
-      ]
+      ],
+      "aria": "Bulmaca"
     }
   },
   "settings": {
@@ -636,5 +641,22 @@
     "sub": "github.com/senaecelik",
     "empty": "Depolar yüklenemedi, GitHub’da aç.",
     "open": "GitHub’da aç"
+  },
+  "hud": {
+    "online": "SİSTEM ÇEVRİMİÇİ",
+    "sys": "SİSTEM DURUMU",
+    "fps": "KARE HIZI",
+    "session": "OTURUM",
+    "viewport": "PENCERE",
+    "locale": "DİL",
+    "theme": "TEMA",
+    "net": "AĞ",
+    "screen": "EKRAN",
+    "build": "DERLEME",
+    "on": "AÇIK",
+    "off": "KAPALI",
+    "home": "Ana ekran",
+    "dark": "Koyu",
+    "light": "Açık"
   }
 }
