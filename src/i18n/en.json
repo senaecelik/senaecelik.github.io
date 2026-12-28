@@ -86,10 +86,10 @@
     "education": {
       "label": "Education",
       "items": [
-        "Hacettepe University — MSc Software Engineering (in progress)",
-        "Hacettepe University — BSc Mathematics",
-        "Pedagogical Formation (teaching certificate)",
-        "Business Administration — Second Bachelor’s Degree"
+        "Hacettepe University — MSc Software Engineering · Feb 2026 – present",
+        "Hacettepe University — BSc Mathematics · 2015 – 2020",
+        "Alanya Alaaddin Keykubat University — Pedagogical Formation · 2020",
+        "Anadolu University — BA Business Administration (Open Education)"
       ]
     }
   },
@@ -185,7 +185,7 @@
   "writing": {
     "label": "05",
     "title": "Writing and community",
-    "source": "Medium (Turkish)",
+    "source": "medium.com/@senaecelik",
     "items": [
       {
         "title": "Yapay Zekâya Kod Değil, Kural Yazdım: 3 Mobil Uygulamada 716 Endpoint’lik API Geçişi",
@@ -406,11 +406,11 @@
     },
     {
       "id": "projects",
-      "name": "Projects"
+      "name": "GitHub"
     },
     {
       "id": "writing",
-      "name": "Writing"
+      "name": "Medium"
     },
     {
       "id": "contact",
@@ -552,5 +552,11 @@
   "settings": {
     "title": "Settings",
     "about": "About"
+  },
+  "projects_label": "GitHub",
+  "gh": {
+    "sub": "github.com/senaecelik",
+    "empty": "Could not load repositories — open GitHub.",
+    "open": "Open on GitHub"
   }
 }

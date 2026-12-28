@@ -63,7 +63,7 @@ setInterval(tick, 15000);
 
 // inspector + console
 const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', game: 'GameScreen', settings: 'SettingsScreen' };
-const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing' };
+const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing', github: 'projects' };
 const appId = (h) => (screens[h] ? h : alias[h] || null);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function renderTree() {
@@ -530,7 +530,8 @@ function run(raw) {
   const parts = raw.trim().split(/\s+/);
   const cmd = parts[0].toLowerCase();
   const arg = (parts[1] || '').toLowerCase();
-  const link = (label) => d.querySelector(`.dock a[aria-label="${label}"]`);
+  const linkList = JSON.parse($('stage').dataset.links || '[]');
+  const link = (label) => ({ href: (linkList.find((l) => l.label === label) || {}).url });
   const apps = Object.keys(screens);
   if (cmd === 'help' || cmd === '?') (cli.help || []).forEach((l) => say(esc(l)));
   else if (cmd === 'open') appId(arg) ? openFromCli(appId(arg)) : say(esc(cli.openUsage));
@@ -543,7 +544,8 @@ function run(raw) {
   else if (cmd === 'lang') (arg === 'tr' || arg === 'en') ? (arg === lang ? say('ok') : (location.href = arg === 'tr' ? '/' : '/en/')) : say(esc(cli.langUsage));
   else if (cmd === 'whoami') say(esc(cli.whoami));
   else if (cmd === 'email') say(esc(stage.dataset.hireEmail));
-  else if (cmd === 'github' || cmd === 'linkedin') reveal(() => browse(link(cmd === 'github' ? 'GitHub' : 'LinkedIn').href));
+  else if (cmd === 'github') openFromCli('projects');
+  else if (cmd === 'linkedin') reveal(() => browse(link('LinkedIn').href));
   else if (cmd === 'medium') openFromCli('writing');
   else if (cmd === 'sudo') { say(esc(cli.hire)); openFromCli('contact'); }
   else say(esc((cli.notFound || '').replace('{cmd}', cmd)));
