@@ -401,7 +401,12 @@
     "widget": "NOW",
     "locale": "en-US",
     "latest": "LATEST POST",
-    "done": "Done"
+    "done": "Done",
+    "gw": {
+      "label": "GAME · BUG RUN",
+      "best": "Best",
+      "none": "Let’s play"
+    }
   },
   "apps": [
     {
@@ -583,7 +588,44 @@
     "exit": "Exit",
     "sound": "Sound",
     "record": "New record!",
-    "tagline": "Sena runs from the bugs"
+    "tagline": "Sena runs from the bugs",
+    "match": {
+      "btn": "Memory",
+      "title": "Get to know me",
+      "pick": "Flip two cards, learn something from every match.",
+      "moves": "MOVES",
+      "pairs": "PAIRS",
+      "restart": "Restart",
+      "back": "Menu",
+      "done": "You found them all!",
+      "doneText": "Now we have met. The Contact app is ready if you want to write.",
+      "cards": [
+        {
+          "label": "Flutter",
+          "fact": "I build mobile apps for iOS and Android with Flutter and Dart."
+        },
+        {
+          "label": "BLoC",
+          "fact": "For state management I have used BLoC/Cubit, Provider and GetX."
+        },
+        {
+          "label": "Firebase",
+          "fact": "I have worked with Firestore, Authentication and Cloud Messaging."
+        },
+        {
+          "label": "Hacettepe",
+          "fact": "I studied Mathematics at Hacettepe and I am doing my MSc in Software Engineering there."
+        },
+        {
+          "label": "Medium",
+          "fact": "I write on Medium about Flutter and AI-assisted development."
+        },
+        {
+          "label": "Mentor",
+          "fact": "At UP School I mentored women moving into tech."
+        }
+      ]
+    }
   },
   "settings": {
     "title": "Settings",

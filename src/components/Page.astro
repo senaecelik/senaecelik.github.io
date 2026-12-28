@@ -106,6 +106,10 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
                 <span class="ext" set:html={ic('arrow-up-right')} />
               </a>
             )}
+            <button class="latest gw" type="button" data-open="game" data-best={c.home.gw.best} data-none={c.home.gw.none}>
+              <span class="ll"><small>{c.home.gw.label}</small><b id="gw-best">{c.home.gw.none}</b></span>
+              <span class="ext" set:html={ic('gamepad-2')} />
+            </button>
             <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
             <div class="dock">
               {dockApps.map((a, i) => (
@@ -198,7 +202,10 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             <div class="gov" id="g-start">
               <canvas id="g-hero" width="12" height="15" aria-hidden="true"></canvas>
               <b class="gt">{c.game.title}</b><span class="gs">{c.game.tagline}</span>
-              <button class="gplay" id="g-play" type="button"><span set:html={ic('play')} />{c.game.start}</button>
+              <div class="grow">
+                <button class="gplay" id="g-play" type="button"><span set:html={ic('play')} />{c.game.start}</button>
+                <button class="gplay alt" id="g-matchbtn" type="button"><span set:html={ic('layers')} />{c.game.match.btn}</button>
+              </div>
               <small>{c.game.hint}</small>
             </div>
             <div class="gov" id="g-pausemenu" hidden>
@@ -208,6 +215,18 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
                 <button class="gplay alt" id="g-restart" type="button"><span set:html={ic('rotate-ccw')} />{c.game.restart}</button>
                 <button class="gplay alt back" type="button"><span set:html={ic('house')} />{c.game.exit}</button>
               </div>
+            </div>
+            <div class="gov match" id="g-match" hidden data-cards={JSON.stringify(c.game.match.cards)} data-done={c.game.match.done} data-done-text={c.game.match.doneText}>
+              <div class="mgrid" id="m-grid"></div>
+              <aside class="mside">
+                <b class="gt">{c.game.match.title}</b>
+                <p id="m-fact" data-pick={c.game.match.pick}>{c.game.match.pick}</p>
+                <div class="mstats"><span>{c.game.match.moves} <b id="m-moves">0</b></span><span>{c.game.match.pairs} <b id="m-pairs">0</b></span></div>
+                <div class="grow">
+                  <button class="gplay" id="m-restart" type="button"><span set:html={ic('rotate-ccw')} />{c.game.match.restart}</button>
+                  <button class="gplay alt" id="m-back" type="button"><span set:html={ic('chevron-left')} />{c.game.match.back}</button>
+                </div>
+              </aside>
             </div>
             <div class="gov" id="g-over" hidden>
               <b class="gt">{c.game.over}</b><span class="gs" id="g-sub"></span><em id="g-rec">{c.game.record}</em>

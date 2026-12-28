@@ -401,7 +401,12 @@
     "widget": "ŞİMDİ",
     "locale": "tr-TR",
     "latest": "SON YAZI",
-    "done": "Bitti"
+    "done": "Bitti",
+    "gw": {
+      "label": "OYUN · BUG KOŞUSU",
+      "best": "Rekor",
+      "none": "Hadi oyna"
+    }
   },
   "apps": [
     {
@@ -583,7 +588,44 @@
     "exit": "Çık",
     "sound": "Ses",
     "record": "Yeni rekor!",
-    "tagline": "Sena bug’lardan kaçıyor"
+    "tagline": "Sena bug’lardan kaçıyor",
+    "match": {
+      "btn": "Bulmaca",
+      "title": "Beni tanı",
+      "pick": "İki kartı çevir, eşleşenlerden bir şey öğren.",
+      "moves": "HAMLE",
+      "pairs": "EŞLEŞME",
+      "restart": "Yeniden",
+      "back": "Menü",
+      "done": "Hepsini buldun!",
+      "doneText": "Tanışmış olduk. Yazmak istersen İletişim uygulaması hazır.",
+      "cards": [
+        {
+          "label": "Flutter",
+          "fact": "Flutter ve Dart ile iOS ve Android için mobil uygulamalar geliştiriyorum."
+        },
+        {
+          "label": "BLoC",
+          "fact": "State management'ta BLoC/Cubit, Provider ve GetX kullandım."
+        },
+        {
+          "label": "Firebase",
+          "fact": "Firestore, Authentication ve Cloud Messaging ile çalıştım."
+        },
+        {
+          "label": "Hacettepe",
+          "fact": "Hacettepe'de Matematik lisansı yaptım, şimdi Yazılım Mühendisliği yüksek lisansındayım."
+        },
+        {
+          "label": "Medium",
+          "fact": "Medium'da Flutter ve yapay zekâ destekli geliştirme üzerine yazıyorum."
+        },
+        {
+          "label": "Mentor",
+          "fact": "UP School'da Seyir Mentörü olarak teknolojiye geçen kadınlara destek oldum."
+        }
+      ]
+    }
   },
   "settings": {
     "title": "Ayarlar",

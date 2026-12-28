@@ -128,7 +128,7 @@ function closeApp(popped, silent) {
   home.inert = false;
   glass.classList.remove('in-app');
   const was = current;
-  if (was === 'game') { game.close(); phone.classList.remove('land'); }
+  if (was === 'game') { game.close(); phone.classList.remove('land'); gwBest(); }
   current = null;
   if (!silent) {
     logLine(`pop /${was}`);
@@ -429,6 +429,16 @@ grid.addEventListener('pointerdown', (e) => {
   addEventListener('pointerup', up);
   addEventListener('pointercancel', up);
 });
+
+// game widget shows the saved best score
+function gwBest() {
+  const el = $('gw-best');
+  const w = el.closest('.gw');
+  let v = 0;
+  try { v = Number(localStorage.getItem('bugbest') || 0); } catch (e) {}
+  el.textContent = v > 0 ? `${w.dataset.best} ${v}` : w.dataset.none;
+}
+gwBest();
 
 // control center
 const cc = $('cc');
