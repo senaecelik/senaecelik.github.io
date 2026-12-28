@@ -86,10 +86,10 @@
     "education": {
       "label": "Eğitim",
       "items": [
-        "Hacettepe Üniversitesi — Yazılım Mühendisliği Yüksek Lisans (devam ediyor)",
-        "Hacettepe Üniversitesi — Matematik Lisans",
-        "Pedagojik Formasyon",
-        "İşletme — İkinci Lisans"
+        "Hacettepe Üniversitesi — Yazılım Mühendisliği Yüksek Lisans · Şubat 2026 – devam ediyor",
+        "Hacettepe Üniversitesi — Matematik Lisans · 2015 – 2020",
+        "Alanya Alaaddin Keykubat Üniversitesi — Pedagojik Formasyon · 2020",
+        "Anadolu Üniversitesi — İşletme Lisans (AÖF)"
       ]
     }
   },
@@ -185,7 +185,7 @@
   "writing": {
     "label": "05",
     "title": "Yazılar ve topluluk",
-    "source": "Medium",
+    "source": "medium.com/@senaecelik",
     "items": [
       {
         "title": "Yapay Zekâya Kod Değil, Kural Yazdım: 3 Mobil Uygulamada 716 Endpoint’lik API Geçişi",
@@ -406,11 +406,11 @@
     },
     {
       "id": "projects",
-      "name": "Projeler"
+      "name": "GitHub"
     },
     {
       "id": "writing",
-      "name": "Yazılar"
+      "name": "Medium"
     },
     {
       "id": "contact",
@@ -552,5 +552,11 @@
   "settings": {
     "title": "Ayarlar",
     "about": "Hakkında"
+  },
+  "projects_label": "GitHub",
+  "gh": {
+    "sub": "github.com/senaecelik",
+    "empty": "Depolar yüklenemedi, GitHub’da aç.",
+    "open": "GitHub’da aç"
   }
 }

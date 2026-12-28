@@ -26,6 +26,19 @@ const dockHref: Record<string, string> = {
   linkedin: c.links.find((l) => l.label === 'LinkedIn')!.url,
   medium: c.links.find((l) => l.label === 'Medium')!.url,
 };
+const linkUrl = (l: string) => c.links.find((x) => x.label === l)!.url;
+const byId = (id: string) => c.apps.find((a) => a.id === id)!;
+const gridApps = [
+  { id: 'profile', name: byId('profile').name, icon: lucide('user-round'), cls: 't1' },
+  { id: 'projects', name: byId('projects').name, icon: brand('github'), cls: 'd-github' },
+  { id: 'writing', name: byId('writing').name, icon: brand('medium'), cls: 'd-medium' },
+  { id: 'linkedin', name: 'LinkedIn', icon: linkedinMark, cls: 'd-linkedin', href: linkUrl('LinkedIn') },
+];
+const dockApps = [
+  { id: 'contact', name: byId('contact').name, icon: lucide('mail'), cls: 't4' },
+  { id: 'game', name: byId('game').name, icon: lucide('gamepad-2'), cls: 't5' },
+  { id: 'settings', name: byId('settings').name, icon: lucide('settings'), cls: 't6' },
+];
 const sourceUrl = 'https://github.com/senaecelik/senaecelik.github.io';
 const exp0 = c.experience.items[0];
 const widgetLines = exp0.title.split(', ');
@@ -45,7 +58,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
     </div>
   </header>
 
-  <main class="stage" id="stage" data-lang={lang} data-locale={c.home.locale} data-hello={c.sim.hello} data-cli={JSON.stringify(c.cli)} data-hire-email={c.contact.email}>
+  <main class="stage" id="stage" data-lang={lang} data-locale={c.home.locale} data-hello={c.sim.hello} data-cli={JSON.stringify(c.cli)} data-hire-email={c.contact.email} data-links={JSON.stringify(c.links)}>
     <aside class="panel pl" aria-hidden="true">
       <h4>{c.sim.inspector} <i>●</i></h4>
       <div class="pb"><pre id="tree"></pre><p class="note">{c.sim.inspectorNote}</p></div>
@@ -71,9 +84,13 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             <div class="widget"><small>{c.home.widget}</small><b>{widgetLines[0]}<br />{widgetLines[1]}</b><span>{exp0.period}</span></div>
             <button class="editdone" id="edit-done" type="button" hidden>{c.home.done}</button>
             <div class="grid">
-              {c.apps.map((a, i) => (
-                <button class={`app t${i + 1}`} type="button" data-open={a.id} style={`--i:${i}`}>
-                  <span class="ic" set:html={ic(appIcon[a.id])} />{a.name}
+              {gridApps.map((a, i) => a.href ? (
+                <a class={`app ${a.cls}`} href={a.href} target="_blank" rel="noopener" draggable="false" data-open={a.id} style={`--i:${i}`}>
+                  <span class="ic" set:html={a.icon} />{a.name}
+                </a>
+              ) : (
+                <button class={`app ${a.cls}`} type="button" data-open={a.id} style={`--i:${i}`}>
+                  <span class="ic" set:html={a.icon} />{a.name}
                 </button>
               ))}
             </div>
@@ -85,10 +102,10 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             )}
             <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
             <div class="dock">
-              {c.dock.map((d, i) => (
-                <a class={`app d-${d.id}`} href={dockHref[d.id]} aria-label={d.name} style={`--i:${i + 8}`} target="_blank" rel="noopener">
-                  <span class="ic" set:html={dockIcon[d.id]} />
-                </a>
+              {dockApps.map((a, i) => (
+                <button class={`app ${a.cls}`} type="button" data-open={a.id} aria-label={a.name} style={`--i:${i + 6}`}>
+                  <span class="ic" set:html={a.icon} />
+                </button>
               ))}
             </div>
           </div>
@@ -121,18 +138,15 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
           <section class="appscr" id="app-projects" data-app="projects" aria-label={names.projects} inert>
             <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.projects}</h2></header>
             <div class="body">
-              {c.projects.groups.map((g) => (
-                <>
-                  <h3 class="sec">{g.name}</h3>
-                  {g.items.map((it) => (
-                    <a class="row" href={it.url} target="_blank" rel="noopener" data-title={it.title} data-desc={it.text}>
-                      <span class="ti" set:html={ic('folder-code')} />
-                      <span class="rt"><b>{it.title}</b>{it.text && <em>{it.text}</em>}<small>{it.tech}</small></span>
-                      <span class="ext" set:html={ic('arrow-up-right')} />
-                    </a>
-                  ))}
-                </>
-              ))}
+              <p class="sub">{c.gh.sub}</p>
+              {repos.length ? repos.map((r) => (
+                <a class="row plain" href={r.url} target="_blank" rel="noopener" data-title={r.name} data-desc={r.description}>
+                  <span class="ti brandic" set:html={brand('github')} />
+                  <span class="rt"><b>{r.name}</b>{r.description && <em>{r.description}</em>}{r.language && <small>{r.language}</small>}</span><span class="ext" set:html={ic('chevron-right')} />
+                </a>
+              )) : (
+                <a class="row plain" href={linkUrl('GitHub')} target="_blank" rel="noopener"><span class="rt"><b>{c.gh.open}</b><em>{c.gh.empty}</em></span><span class="ext" set:html={ic('arrow-up-right')} /></a>
+              )}
             </div>
           </section>
 

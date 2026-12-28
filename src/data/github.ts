@@ -12,7 +12,7 @@ async function load(): Promise<Repo[]> {
     if (!Array.isArray(data)) return [];
     return data
       .filter((r) => !r.fork && !r.private && r.name !== 'senaecelik.github.io')
-      .slice(0, 6)
+      .slice(0, 30)
       .map((r) => ({ name: r.name, url: r.html_url, description: r.description || '', language: r.language || '' }));
   } catch {
     return [];
