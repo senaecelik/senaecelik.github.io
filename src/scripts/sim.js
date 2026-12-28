@@ -744,7 +744,7 @@ d.querySelectorAll('.ide .tf').forEach((b) => b.addEventListener('click', () => 
   const ph = $('ph');
   if (!ph) return;
   const mq = matchMedia('(min-width:1260px)');
-  const PH = { cx: 1359.5, cy: 478.5 };
+  const PH = { cx: 1359.5, cy: 459 };
   function setZoom(on) {
     if (!mq.matches) on = false;
     ph.classList.toggle('zoom', on);
