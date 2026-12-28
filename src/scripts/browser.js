@@ -41,26 +41,21 @@ export function createBrowser(S, D, reduce) {
     return `<h1>${esc(T.gamesTitle)}</h1><p class="br">${esc(D.game.title)}</p><dl class="bkv">${D.game.rows.map((r) => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}${v > 0 ? `<dt>${esc(D.game.best)}</dt><dd>${v}</dd>` : ''}</dl>`;
   };
 
-  const PAGES = {
-    lock: [intro, ''], home: [intro, ''], settings: [intro, ''], profile: [profile, '/ozgecmis/'],
-    projects: [projects, '#github'], writing: [writing, '#medium'], contact: [contact, '#contact'],
-    games: [games, '#games'], game: [games, '#games'], match: [games, '#games'],
-  };
-  function url(id) {
-    if (id === 'projects') return 'github.com/senaecelik' + (selRepo ? '/' + selRepo : '');
-    if (id === 'writing') return 'medium.com/@senaecelik';
-    if (id === 'profile') return 'senaecelik.github.io' + (S.r.path || '/ozgecmis/');
-    return 'senaecelik.github.io';
-  }
+  const all = () => `<h1>${esc(S.name)}</h1><p class="br">${esc(S.role)}</p><p class="bl0">${esc(S.lead)}</p>${S.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${links}
+    <h2>${esc(S.tabs[0])}</h2>${S.exp.map((e) => `<div class="bit"><b>${esc(e.title)}</b><span>${esc(e.period)}</span><p>${esc(e.text)}</p></div>`).join('')}
+    <h2>${esc(S.tabs[1])}</h2>${S.edu.map((e) => `<div class="bit"><b>${esc(e[0])}</b><p>${esc(e[1] || '')}</p></div>`).join('')}
+    <h2>${esc(S.tabs[2])}</h2>${S.skills.map((k) => `<div class="bit"><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div>`).join('')}
+    <h2>${esc(T.email)}</h2><dl class="bkv"><dt>${esc(T.email)}</dt><dd><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></dd></dl>`;
+  const PAGES = { home: [all] };
   function render(id) {
-    const pg = PAGES[id] || PAGES.home;
+    const pg = PAGES.home;
     body.innerHTML = pg[0]();
     body.scrollTop = 0;
-    urlEl.textContent = url(id);
+    urlEl.textContent = 'senaecelik.github.io';
     cur = id;
   }
   function show(id) {
-    if (id !== cur || !body.firstChild) {
+    if (!body.firstChild) {
       if (id !== 'projects' && id !== 'writing') { selRepo = null; selPost = null; }
       if (reduce) render(id);
       else {
@@ -78,5 +73,5 @@ export function createBrowser(S, D, reduce) {
     const r = e.target.closest('[data-r]'); if (r) { pick('repo', r.dataset.r); return; }
     const p = e.target.closest('[data-p]'); if (p) pick('post', p.dataset.p);
   });
-  return { show, pick, pane() {}, reload() { const c = cur; cur = ''; render(c || 'home'); } };
+  return { show, pick() {}, pane() {}, reload() {} };
 }

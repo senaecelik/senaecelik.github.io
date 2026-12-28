@@ -526,7 +526,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
   .glare{display:none}
   .ph .bg.d{opacity:0;transition:opacity .9s}
   :root[data-theme=light] .ph .bg.d{opacity:1}
-  .ph .rig{position:absolute;left:1179.5px;top:89px;width:360px;height:740px;margin:0;display:block;transform-origin:50% 50%;transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--sc,.88));transition:transform .75s cubic-bezier(.2,.8,.2,1);z-index:3}
+  .ph .rig{position:absolute;left:1110px;top:90px;width:360px;height:740px;margin:0;display:block;transform-origin:50% 50%;transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--sc,.92));transition:transform .75s cubic-bezier(.2,.8,.2,1);z-index:3}
   .ph:has(.phone.land) .rig{--sc:.74}
   .ph .rig:before{content:"";position:absolute;left:4%;right:4%;bottom:-10px;height:30px;border-radius:50%;background:#000;filter:blur(14px);opacity:.45;transition:opacity .5s}
   .lamp{display:block;position:absolute;left:90px;top:280px;width:215px;height:265px;border-radius:50%;z-index:1;cursor:pointer}
