@@ -768,6 +768,9 @@
     "best": "Best",
     "email": "Email",
     "hello": "Hi, I'm",
-    "lamp": "Toggle the lamp (theme)"
+    "lamp": "Toggle the lamp (theme)",
+    "back": "← About",
+    "nb": "Notebook — Medium articles",
+    "fig": "Games"
   }
 }

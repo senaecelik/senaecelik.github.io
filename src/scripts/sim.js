@@ -684,7 +684,7 @@ if (!reduce && matchMedia('(hover: hover)').matches) {
     const k = Math.max(kmin, Math.min(vw / 1850, vh / 1000));
     const visW = vw / k, visH = vh / k;
     const cx = Math.min(Math.max(1000, visW / 2), 2000 - visW / 2);
-    const cy = Math.min(Math.max(540, visH / 2), 1125 - visH / 2);
+    const cy = Math.min(Math.max(615, visH / 2), 1125 - visH / 2);
     const px = -(cx - visW / 2) * k, py = -(cy - visH / 2) * k;
     ph.style.setProperty('--pk', k.toFixed(4));
     ph.style.setProperty('--px', `${px.toFixed(1)}px`);
@@ -692,5 +692,7 @@ if (!reduce && matchMedia('(hover: hover)').matches) {
   }
   fit();
   addEventListener('resize', fit);
+  $('nb').addEventListener('click', () => ide.medium());
+  $('fig').addEventListener('click', () => openFromCli('games'));
   $('lamp').addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
 })();
