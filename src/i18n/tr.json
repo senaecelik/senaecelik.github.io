@@ -265,7 +265,7 @@
       "url": "https://medium.com/@senaecelik"
     }
   ],
-  "footer": "© {year} Sena Çelik",
+  "footer": "© {year} Sena Ercihan Çelik",
   "phone": {
     "names": {
       "profile": "Profil",
@@ -501,13 +501,13 @@
     "back": "Geri",
     "embedNote": "Bu site başka sayfaların içinde açılmaya izin vermiyor. Bilgiler burada özetlendi.",
     "mediumTitle": "Medium",
-    "mediumSub": "Sena Çelik’in yazıları",
+    "mediumSub": "Sena Ercihan Çelik’in yazıları",
     "articles": "Yazılar",
     "repos": "Depolar",
     "cards": {
       "linkedin": {
         "title": "LinkedIn",
-        "name": "Sena Çelik",
+        "name": "Sena Ercihan Çelik",
         "headline": "Flutter Developer | Mobile Software Engineer",
         "text": "Sağlık teknolojileri alanında üretim ortamında çalışan Flutter uygulamaları geliştiriyorum.",
         "cta": "LinkedIn’de görüntüle"
@@ -528,7 +528,7 @@
     "hint": "Açmak için yukarı kaydır",
     "app": "PORTFOLYO",
     "now": "şimdi",
-    "title": "Sena Çelik",
+    "title": "Sena Ercihan Çelik",
     "text": "Hoş geldin! Yukarı kaydır, uygulamaları keşfet.",
     "lang": {
       "app": "DİL",
@@ -552,7 +552,7 @@
       "linkedin · medium"
     ],
     "notFound": "komut bulunamadı: {cmd} (help yaz)",
-    "whoami": "Sena Çelik — Flutter Developer | Mobile Software Engineer",
+    "whoami": "Sena Ercihan Çelik — Flutter Developer | Mobile Software Engineer",
     "themeUsage": "kullanım: theme dark|light",
     "langUsage": "kullanım: lang tr|en",
     "openUsage": "kullanım: open <uygulama>",
@@ -736,9 +736,9 @@
     }
   },
   "resume": {
-    "title": "Sena Çelik — Özgeçmiş",
-    "desc": "Sena Çelik, Flutter geliştirici. Deneyim, eğitim ve yetkinlikler — sade görünüm.",
-    "h": "Sena Çelik",
+    "title": "Sena Ercihan Çelik — Özgeçmiş",
+    "desc": "Sena Ercihan Çelik, Flutter geliştirici. Deneyim, eğitim ve yetkinlikler — sade görünüm.",
+    "h": "Sena Ercihan Çelik",
     "role": "Flutter Developer | Mobile Software Engineer",
     "exp": "Deneyim",
     "edu": "Eğitim",

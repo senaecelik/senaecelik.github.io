@@ -265,7 +265,7 @@
       "url": "https://medium.com/@senaecelik"
     }
   ],
-  "footer": "© {year} Sena Çelik",
+  "footer": "© {year} Sena Ercihan Çelik",
   "phone": {
     "names": {
       "profile": "Profile",
@@ -501,13 +501,13 @@
     "back": "Back",
     "embedNote": "This site doesn’t allow itself to be opened inside other pages. The details are summarised here.",
     "mediumTitle": "Medium",
-    "mediumSub": "Articles by Sena Çelik",
+    "mediumSub": "Articles by Sena Ercihan Çelik",
     "articles": "Articles",
     "repos": "Repositories",
     "cards": {
       "linkedin": {
         "title": "LinkedIn",
-        "name": "Sena Çelik",
+        "name": "Sena Ercihan Çelik",
         "headline": "Flutter Developer | Mobile Software Engineer",
         "text": "I build Flutter apps that run in production in healthcare technology.",
         "cta": "View on LinkedIn"
@@ -528,7 +528,7 @@
     "hint": "Swipe up to open",
     "app": "PORTFOLIO",
     "now": "now",
-    "title": "Sena Çelik",
+    "title": "Sena Ercihan Çelik",
     "text": "Welcome! Swipe up and explore the apps.",
     "lang": {
       "app": "LANGUAGE",
@@ -552,7 +552,7 @@
       "linkedin · medium"
     ],
     "notFound": "command not found: {cmd} (try help)",
-    "whoami": "Sena Çelik — Flutter Developer | Mobile Software Engineer",
+    "whoami": "Sena Ercihan Çelik — Flutter Developer | Mobile Software Engineer",
     "themeUsage": "usage: theme dark|light",
     "langUsage": "usage: lang tr|en",
     "openUsage": "usage: open <app>",
@@ -736,9 +736,9 @@
     }
   },
   "resume": {
-    "title": "Sena Çelik — Résumé",
-    "desc": "Sena Çelik, Flutter developer. Experience, education and skills — plain view.",
-    "h": "Sena Çelik",
+    "title": "Sena Ercihan Çelik — Résumé",
+    "desc": "Sena Ercihan Çelik, Flutter developer. Experience, education and skills — plain view.",
+    "h": "Sena Ercihan Çelik",
     "role": "Flutter Developer | Mobile Software Engineer",
     "exp": "Experience",
     "edu": "Education",
