@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import tr from '../i18n/tr.json';
+import en from '../i18n/en.json';
+
+const { lang } = Astro.props as { lang: 'tr' | 'en' };
+const c = lang === 'tr' ? tr : en;
+const home = lang === 'tr' ? '/' : '/en/';
+const year = new Date().getFullYear();
+const mark = (s: string, tag = 'u') => s.replace(/\{([^}]+)\}/g, `<${tag}>$1</${tag}>`);
+const ext = (url: string) => (url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+const p = c.phone;
+const order = ['profil', 'hakkinda', 'deneyim', 'yetkinlik', 'projeler', 'yazilar'];
+---
+<Base lang={lang}>
+  <a class="skip" href="#about">{c.ui.skip}</a>
+  <canvas id="spark" aria-hidden="true"></canvas>
+
+  <header id="site-header">
+    <div class="wrap">
+      <a class="logo" href={home}><span class="seal" aria-hidden="true">SÇ</span>Sena Çelik</a>
+      <div class="panel" id="panel">
+        <nav aria-label="Ana menü">
+          {c.nav.map((n) => <a href={`#${n.id}`}>{n.label}</a>)}
+        </nav>
+        <div class="tools">
+          <div class="langs" role="group" aria-label={c.ui.langLabel}>
+            <a href="/" lang="tr" hreflang="tr" aria-current={lang === 'tr' ? 'true' : undefined}>TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/" lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+          </div>
+          <button class="theme" id="theme" type="button" data-to-light={c.ui.toLight} data-to-dark={c.ui.toDark} data-light={c.ui.themeLight} data-dark={c.ui.themeDark}>{c.ui.themeLight}</button>
+        </div>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="panel" data-open={c.ui.menuOpen} data-close={c.ui.menuClose}>{c.ui.menuOpen}</button>
+    </div>
+  </header>
+
+  <div class="wrap shell" id="top">
+    <main class="col" id="main">
+      <section class="hero" data-view="profil" aria-label="Sena Çelik">
+        <div class="lab fade" lang="en" style="--d:0">{c.hero.eyebrow}</div>
+        <h1>
+          {c.hero.headline.map((line, i) => <span class="ln"><span style={`--i:${i}`} set:html={mark(line)} /></span>)}
+        </h1>
+        <div class="btns fade" style="--d:3"><a class="btn" href="#contact">{c.hero.cta}</a><a class="link" href="#projects">{c.hero.ctaSecondary}</a></div>
+        <div class="meta fade" style="--d:4">
+          {c.links.map((l) => <a href={l.url} {...ext(l.url)}>{l.label}</a>)}
+        </div>
+      </section>
+
+      <section id="about" data-view="hakkinda" aria-labelledby="h-about">
+        <div class="lab rv">{c.about.label}</div>
+        <h2 class="rv" id="h-about">{c.about.title}</h2>
+        <p class="lead rv" set:html={mark(c.about.lead, 'em')} />
+        {c.about.paragraphs.map((t) => <p class="txt rv">{t}</p>)}
+      </section>
+
+      <section id="experience" data-view="deneyim" aria-labelledby="h-exp">
+        <div class="lab rv">{c.experience.label}</div>
+        <h2 class="rv" id="h-exp">{c.experience.title}</h2>
+        {c.experience.items.map((e) => (
+          <div class="erow rv"><div class="yr" aria-hidden="true">{e.year}</div><div><h3>{e.title}</h3><div class="sub">{e.period}</div><p>{e.text}</p></div></div>
+        ))}
+        <div class="edu rv"><h3>{c.experience.education.label}</h3>{c.experience.education.items.map((t) => <p>{t}</p>)}</div>
+      </section>
+
+      <section id="skills" data-view="yetkinlik" aria-labelledby="h-skills">
+        <div class="lab rv">{c.skills.label}</div>
+        <h2 class="rv" id="h-skills">{c.skills.title}</h2>
+        <div class="sk rv">
+          {c.skills.items.map((s, i) => <div><small>{String(i + 1).padStart(2, '0')}</small><h3>{s.title}</h3><p>{s.text}</p></div>)}
+        </div>
+      </section>
+
+      <section id="projects" data-view="projeler" aria-labelledby="h-prj">
+        <div class="lab rv">{c.projects.label}</div>
+        <h2 class="rv" id="h-prj">{c.projects.title}</h2>
+        {(() => { let n = 0; return c.projects.groups.map((g) => (
+          <>
+            <div class="grp rv">{g.name}</div>
+            {g.items.map((it) => {
+              n += 1;
+              const inner = (
+                <>
+                  <span class="n">{String(n).padStart(2, '0')}</span>
+                  <div><h3>{it.title}</h3>{it.text && <p>{it.text}</p>}<div class="t">{it.tech}</div></div>
+                  <span class="go" aria-hidden="true">{it.url ? '↗' : ''}</span>
+                </>
+              );
+              return it.url ? <a class="prj rv" href={it.url} {...ext(it.url)}>{inner}</a> : <div class="prj rv">{inner}</div>;
+            })}
+          </>
+        )); })()}
+      </section>
+
+      <section id="writing" data-view="yazilar" aria-labelledby="h-wr">
+        <div class="lab rv">{c.writing.label}</div>
+        <h2 class="rv" id="h-wr">{c.writing.title}</h2>
+        {c.writing.items.map((a) => <a class="art rv" href={a.url} {...ext(a.url)}><b lang="tr">{a.title}</b><span>{c.writing.source} ↗</span></a>)}
+        <div class="comm rv">
+          <h3>{c.writing.communityTitle}</h3>
+          {c.writing.community.map((m) => <p>{m.text} <a href={m.url} {...ext(m.url)}>{m.linkLabel} ↗</a></p>)}
+        </div>
+      </section>
+    </main>
+
+    <aside class="dock" aria-hidden="true">
+      <div class="phone" id="phone" data-view="profil" data-names={JSON.stringify(p.names)} data-order={JSON.stringify(order)}>
+        <div class="screen"><div class="notch"></div>
+          <div class="bar"><b id="ptitle">{p.names.profil}</b><span class="mini">SÇ</span></div>
+          <div class="views">
+            <div class="v v-profil"><div class="who"><div class="av">SÇ</div><div><b>Sena Çelik</b><span>{p.role}</span></div></div>
+              {p.profile.map((x) => <div class="pcard"><small>{x.tag}</small><b>{x.title}</b><p>{x.text}</p></div>)}</div>
+            <div class="v v-hakkinda"><div class="pcard"><small>{p.about.tag}</small><b>{p.about.title}</b><p>{p.about.text}</p></div><div class="chips">{p.about.chips.map((x) => <i>{x}</i>)}</div></div>
+            <div class="v v-deneyim">{p.experience.map((x) => <div class="pcard"><small>{x.tag}</small><b>{x.title}</b><p>{x.text}</p></div>)}</div>
+            <div class="v v-yetkinlik"><div class="chips">{p.skills.map((x) => <i>{x}</i>)}</div></div>
+            <div class="v v-projeler">{p.projects.map((x) => <div class="pcard"><small>{x.tag}</small><b>{x.title}</b></div>)}</div>
+            <div class="v v-yazilar">{p.writing.map((x) => <div class="pcard"><small>{x.tag}</small><b>{x.title}</b></div>)}</div>
+          </div>
+          <div class="dots">{order.map((o, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <div class="lab">{c.contact.label}</div>
+      <h2 id="h-contact">{c.contact.title}</h2>
+      <a class="mail" href={`mailto:${c.contact.email}`}>{c.contact.email}</a>
+      <div class="cl">{c.links.map((l) => <a href={l.url} {...ext(l.url)}>{l.label} ↗</a>)}</div>
+      <div class="foot"><span>{c.footer.replace('{year}', String(year))}</span><a href="#top">{c.ui.top} ↑</a></div>
+    </div>
+  </section>
+</Base>

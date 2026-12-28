@@ -1,6 +1,4 @@
-.dart_tool/
-build/
-.flutter-plugins*
-.packages
-*.iml
-pubspec.lock.bak
+node_modules/
+dist/
+.astro/
+.DS_Store
