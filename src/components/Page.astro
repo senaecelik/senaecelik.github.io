@@ -15,6 +15,12 @@ const mark = (s: string, tag = 'u') => s.replace(/\{([^}]+)\}/g, `<${tag}>$1</${
 const posts = await getPosts();
 const repos = await getRepos();
 const mediumIndex = posts.map((p) => ({ id: p.id, title: p.title, date: p.date, url: p.url }));
+const ctxData = {
+  ...c.ctx,
+  locale: c.home.locale,
+  repos: repos.map((r) => ({ name: r.name, desc: r.description, lang: r.language, stars: r.stars, pushed: r.pushed, url: r.url })),
+  posts: posts.map((p) => ({ id: p.id, title: p.title, date: p.date, cats: p.cats, min: p.min, url: p.url })),
+};
 
 const appIcon: Record<string, string> = {
   profile: 'user-round', projects: 'folder-code', writing: 'pen-line', contact: 'mail', game: 'gamepad-2', games: 'gamepad-2', match: 'layers', settings: 'settings',
@@ -61,18 +67,12 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
 
   <main class="stage" id="stage" data-lang={lang} data-locale={c.home.locale} data-hello={c.sim.hello} data-cli={JSON.stringify(c.cli)} data-hire-email={c.contact.email} data-links={JSON.stringify(c.links)}>
     <div class="col cl">
-      <aside class="panel" aria-label={c.hud2.profile.title}>
-        <h4><span>{c.hud2.profile.title}</span><i>●</i></h4>
-        <div class="pb"><dl class="kv">{c.hud2.profile.rows.map((r) => <><dt>{r[0]}</dt><dd>{r[1]}</dd></>)}</dl></div>
-      </aside>
-      <aside class="panel" aria-label={c.hud2.timeline.title}>
-        <h4><span>{c.hud2.timeline.title}</span><i>↗</i></h4>
-        <div class="pb tlist">{c.hud2.timeline.items.map((t) => <button type="button" class="tli" data-go="profile" data-tab={t[2]} title={c.hud2.hint}><b>{t[0]}</b><span>{t[1]}</span></button>)}</div>
-      </aside>
-      <aside class="panel" aria-label={c.hud2.skills.title}>
-        <h4><span>{c.hud2.skills.title}</span><i>↗</i></h4>
-        <div class="pb"><div class="pchips">{c.hud2.skills.items.map((x) => <button type="button" class="pchip" data-go="profile" data-tab="2" title={c.hud2.hint}>{x}</button>)}</div></div>
-      </aside>
+    <aside class="panel" aria-label={c.sim.console}>
+      <h4>{c.sim.console} <i>● {c.sim.live}</i></h4>
+      <div class="pb"><div id="log" aria-live="off"></div>
+        <form id="cli" autocomplete="off"><span aria-hidden="true">$</span><input id="cli-in" type="text" placeholder={c.cli.placeholder} aria-label={c.cli.placeholder} spellcheck="false" autocapitalize="off" /></form>
+        <p class="note">{c.sim.consoleNote}</p></div>
+    </aside>
     </div>
 
     <div class="win" aria-hidden="true">
@@ -161,7 +161,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             <div class="body">
               <p class="sub">{c.gh.sub}</p>
               {repos.length ? repos.map((r) => (
-                <a class="row plain" href={r.url} target="_blank" rel="noopener" data-title={r.name} data-desc={r.description}>
+                <a class="row plain" href={r.url} target="_blank" rel="noopener" data-title={r.name} data-desc={r.description} data-repo={r.name}>
                   <span class="ti brandic" set:html={brand('github')} />
                   <span class="rt"><b>{r.name}</b>{r.description && <em>{r.description}</em>}{r.language && <small>{r.language}</small>}</span><span class="ext" set:html={ic('chevron-right')} />
                 </a>
@@ -175,8 +175,8 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             <header class="nav"><button class="back" type="button" aria-label={c.browser.back}><span set:html={ic('chevron-left')} /></button><h2>{names.writing}</h2></header>
             <div class="body">
               <p class="sub">{c.writing.source}</p>
-              {(posts.length ? posts.map((p) => ({ title: p.title, url: p.url, date: new Intl.DateTimeFormat(c.home.locale, { month: 'long', year: 'numeric' }).format(new Date(p.date)) })) : c.writing.items.map((a) => ({ title: a.title, url: a.url, date: '' }))).map((a) => (
-                <a class="row plain" href={a.url} target="_blank" rel="noopener" lang="tr" data-title={a.title}>
+              {(posts.length ? posts.map((p) => ({ id: p.id, title: p.title, url: p.url, date: new Intl.DateTimeFormat(c.home.locale, { month: 'long', year: 'numeric' }).format(new Date(p.date)) })) : c.writing.items.map((a) => ({ title: a.title, url: a.url, date: '' }))).map((a) => (
+                <a class="row plain" href={a.url} target="_blank" rel="noopener" lang="tr" data-title={a.title} data-pid={a.id}>
                   <span class="rt"><b>{a.title}</b>{a.date && <small>{a.date}</small>}</span><span class="ext" set:html={ic('chevron-right')} />
                 </a>
               ))}
@@ -324,15 +324,9 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
     </div>
 
     <div class="col cr">
-    <aside class="panel" aria-label={c.sim.console}>
-      <h4>{c.sim.console} <i>● {c.sim.live}</i></h4>
-      <div class="pb"><div id="log" aria-live="off"></div>
-        <form id="cli" autocomplete="off"><span aria-hidden="true">$</span><input id="cli-in" type="text" placeholder={c.cli.placeholder} aria-label={c.cli.placeholder} spellcheck="false" autocapitalize="off" /></form>
-        <p class="note">{c.sim.consoleNote}</p></div>
-    </aside>
-      <aside class="panel" aria-label={c.hud2.cmds.title}>
-        <h4><span>{c.hud2.cmds.title}</span><i>⌘</i></h4>
-        <div class="pb"><div class="pchips">{c.hud2.cmds.items.map((x) => <button type="button" class="pchip cmd" data-run={x[1]}>{x[0]}</button>)}</div></div>
+      <aside class="panel ctx" id="ctx" aria-live="polite">
+        <h4><span id="ctx-title"></span><i>●</i></h4>
+        <div class="pb" id="ctx-body"></div>
       </aside>
     </div>
 
@@ -363,5 +357,6 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
       </div>
     ))}
   </div>
+  <script type="application/json" id="ctx-data" set:html={JSON.stringify(ctxData)} />
   <script type="application/json" id="medium-index" set:html={JSON.stringify(mediumIndex)} />
 </Base>

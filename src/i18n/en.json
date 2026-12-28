@@ -791,5 +791,79 @@
         ]
       ]
     }
+  },
+  "ctx": {
+    "how": {
+      "title": "How to use",
+      "rows": [
+        [
+          "Tap",
+          "Open an app"
+        ],
+        [
+          "Press and hold",
+          "Rearrange icons"
+        ],
+        [
+          "Swipe up",
+          "Open the lock screen"
+        ],
+        [
+          "Pull from the top",
+          "Control Center"
+        ],
+        [
+          "Bottom bar",
+          "Back to Home"
+        ],
+        [
+          "Console",
+          "type help"
+        ]
+      ]
+    },
+    "gh": {
+      "title": "GitHub",
+      "count": "{n} public repositories",
+      "langs": "Languages",
+      "pick": "Hover a repository to see its details here.",
+      "stars": "Stars",
+      "updated": "Last updated",
+      "lang": "Language",
+      "open": "Open repository ↗"
+    },
+    "md": {
+      "title": "Medium",
+      "count": "{n} articles",
+      "tags": "Topics",
+      "pick": "Hover an article to see its details here.",
+      "date": "Date",
+      "read": "Reading time",
+      "min": "min",
+      "topics": "Topics",
+      "open": "Open article ↗"
+    },
+    "game": {
+      "title": "Game controls",
+      "rows": [
+        [
+          "Space · ↑ · tap",
+          "Jump"
+        ],
+        [
+          "P",
+          "Pause"
+        ],
+        [
+          "Esc",
+          "Exit"
+        ],
+        [
+          "Memory",
+          "Tap a card to flip it"
+        ]
+      ],
+      "best": "Best"
+    }
   }
 }
