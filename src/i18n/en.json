@@ -426,6 +426,10 @@
       "name": "Contact"
     },
     {
+      "id": "games",
+      "name": "Games"
+    },
+    {
       "id": "game",
       "name": "Bug Run"
     },
@@ -541,7 +545,7 @@
       "help · this list",
       "open <app> · profile,",
       "projects, writing, contact, settings",
-      "game, match",
+      "games",
       "home · lock · reload · clear",
       "theme dark|light · lang tr|en",
       "whoami · email · github",
@@ -658,5 +662,134 @@
     "home": "Home",
     "dark": "Dark",
     "light": "Light"
+  },
+  "games": {
+    "sub": "Small games from Sena’s world.",
+    "play": "Play",
+    "bug": [
+      "Bug Run",
+      "Sena runs from the bugs. Jump and survive."
+    ],
+    "match": [
+      "Memory",
+      "Match the cards, get to know Sena."
+    ],
+    "best": "Best",
+    "none": "Not played yet",
+    "pairs": "6 pairs"
+  },
+  "hud2": {
+    "hint": "Tap to open it on the phone",
+    "profile": {
+      "title": "Profile",
+      "rows": [
+        [
+          "Name",
+          "Sena Çelik"
+        ],
+        [
+          "Role",
+          "Flutter Developer"
+        ],
+        [
+          "Location",
+          "Ankara, Türkiye"
+        ],
+        [
+          "Focus",
+          "Healthcare apps, AI-assisted development"
+        ],
+        [
+          "English",
+          "B1–B2"
+        ]
+      ]
+    },
+    "timeline": {
+      "title": "Timeline",
+      "items": [
+        [
+          "2026 →",
+          "MSc Software Eng. · Hacettepe",
+          1
+        ],
+        [
+          "2025 →",
+          "Flutter Developer · Sosmart",
+          0
+        ],
+        [
+          "2022–25",
+          "Flutter Developer · MİA Teknoloji",
+          0
+        ],
+        [
+          "2020",
+          "Pedagogical Formation · ALKÜ",
+          1
+        ],
+        [
+          "2015–20",
+          "BSc Mathematics · Hacettepe",
+          1
+        ]
+      ]
+    },
+    "skills": {
+      "title": "Skills",
+      "items": [
+        "Flutter",
+        "Dart",
+        "Kotlin",
+        "Swift",
+        "Clean Architecture",
+        "MVVM",
+        "BLoC",
+        "Provider",
+        "Dio",
+        "Firebase",
+        "SignalR",
+        "SQLite",
+        "Cursor",
+        "Claude"
+      ]
+    },
+    "cmds": {
+      "title": "Commands",
+      "items": [
+        [
+          "Profile",
+          "open profile"
+        ],
+        [
+          "GitHub",
+          "open projects"
+        ],
+        [
+          "Medium",
+          "open writing"
+        ],
+        [
+          "Games",
+          "open games"
+        ],
+        [
+          "Lock",
+          "lock"
+        ],
+        [
+          "Dark",
+          "theme dark"
+        ],
+        [
+          "Light",
+          "theme light"
+        ],
+        [
+          "Email",
+          "email"
+        ]
+      ]
+    }
   }
 }

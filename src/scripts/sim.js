@@ -1,4 +1,4 @@
-import { createGame } from './game.js';
+import { createGame, drawBanners } from './game.js';
 import { createMatch } from './match.js';
 import { setVolume } from './audio.js';
 const d = document;
@@ -65,11 +65,12 @@ tick();
 setInterval(tick, 15000);
 
 // inspector + console
-const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', game: 'GameScreen', match: 'MatchScreen', settings: 'SettingsScreen' };
-const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing', github: 'projects', bulmaca: 'match', memory: 'match' };
+const screens = { profile: 'ProfileScreen', projects: 'ProjectsScreen', writing: 'ArticlesScreen', contact: 'ContactScreen', games: 'GamesScreen', game: 'GameScreen', match: 'MatchScreen', settings: 'SettingsScreen' };
+const alias = { about: 'profile', experience: 'profile', skills: 'profile', community: 'writing', medium: 'writing', github: 'projects', bulmaca: 'match', memory: 'match', arcade: 'games', oyunlar: 'games' };
 const appId = (h) => (screens[h] ? h : alias[h] || null);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function renderTree() {
+  if (!$('tree')) return;
   let lines;
   if (locked) {
     lines = ['Scaffold', '├ *LockScreen', '│ ├ ClockWidget', '│ └ NotificationCard', '└ HomeIndicator'];
@@ -134,6 +135,7 @@ function closeApp(popped, silent) {
   const was = current;
   if (was === 'game') { game.close(); phone.classList.remove('land'); gwBest(); }
   if (was === 'match') { match.close(); phone.classList.remove('land'); }
+  if (was === 'games') lcBest();
   current = null;
   if (!silent) {
     logLine(`pop /${was}`);
@@ -147,11 +149,36 @@ function closeApp(popped, silent) {
   }
 }
 function goHome() {
+  fromLauncher = false;
   if (sheetOpen()) { closeSheet(); return; }
   if (current) closeApp();
 }
 d.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => openApp(b.dataset.open, b)));
-d.querySelectorAll('.appscr .back').forEach((b) => b.addEventListener('click', goHome));
+let fromLauncher = false;
+function backFromGame() {
+  if (fromLauncher) {
+    fromLauncher = false;
+    closeApp(true, true);
+    openApp('games', null, true);
+    history.replaceState({ app: 'games' }, '', '#games');
+  } else goHome();
+}
+d.querySelectorAll('.appscr .back').forEach((b) => b.addEventListener('click', b.closest('#app-game, #app-match') ? backFromGame : goHome));
+drawBanners();
+function lcBest() {
+  let v = 0;
+  try { v = Number(localStorage.getItem('bugbest') || 0); } catch (e) {}
+  const el = $('lc-best'); const w = $('app-games');
+  el.textContent = v > 0 ? `${w.dataset.best} ${v}` : w.dataset.none;
+}
+lcBest();
+d.querySelectorAll('[data-launch]').forEach((b) => b.addEventListener('click', () => { openApp(b.dataset.launch, b); fromLauncher = true; }));
+d.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
+  openFromCli(b.dataset.go);
+  const t = b.dataset.tab;
+  if (t !== undefined) setTimeout(() => $('tab-' + t).click(), locked ? 1500 : 800);
+}));
+d.querySelectorAll('[data-run]').forEach((b) => b.addEventListener('click', () => { say(`<i>$</i> ${esc(b.dataset.run)}`, 'cmd'); run(b.dataset.run); }));
 $('indicator').addEventListener('click', goHome);
 let sy = null;
 $('indicator').addEventListener('pointerdown', (e) => { sy = e.clientY; });

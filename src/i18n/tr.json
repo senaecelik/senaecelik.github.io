@@ -426,6 +426,10 @@
       "name": "İletişim"
     },
     {
+      "id": "games",
+      "name": "Oyunlar"
+    },
+    {
       "id": "game",
       "name": "Bug Koşusu"
     },
@@ -541,7 +545,7 @@
       "help · bu liste",
       "open <uygulama> · profile,",
       "projects, writing, contact, settings",
-      "game, match",
+      "games",
       "home · lock · reload · clear",
       "theme dark|light · lang tr|en",
       "whoami · email · github",
@@ -658,5 +662,134 @@
     "home": "Ana ekran",
     "dark": "Koyu",
     "light": "Açık"
+  },
+  "games": {
+    "sub": "Küçük oyunlar, Sena’nın dünyasından.",
+    "play": "Oyna",
+    "bug": [
+      "Bug Koşusu",
+      "Sena bug’lardan kaçıyor. Zıpla, hayatta kal."
+    ],
+    "match": [
+      "Bulmaca",
+      "Kartları eşleştir, Sena’yı tanı."
+    ],
+    "best": "Rekor",
+    "none": "Henüz oynamadın",
+    "pairs": "6 çift"
+  },
+  "hud2": {
+    "hint": "Dokun, telefonda açılsın",
+    "profile": {
+      "title": "Profil",
+      "rows": [
+        [
+          "Ad",
+          "Sena Çelik"
+        ],
+        [
+          "Rol",
+          "Flutter Developer"
+        ],
+        [
+          "Konum",
+          "Ankara, Türkiye"
+        ],
+        [
+          "Odak",
+          "Sağlık uygulamaları, yapay zekâ destekli geliştirme"
+        ],
+        [
+          "İngilizce",
+          "B1–B2"
+        ]
+      ]
+    },
+    "timeline": {
+      "title": "Zaman çizelgesi",
+      "items": [
+        [
+          "2026 →",
+          "Yazılım Müh. Yüksek Lisans · Hacettepe",
+          1
+        ],
+        [
+          "2025 →",
+          "Flutter Developer · Sosmart",
+          0
+        ],
+        [
+          "2022–25",
+          "Flutter Developer · MİA Teknoloji",
+          0
+        ],
+        [
+          "2020",
+          "Pedagojik Formasyon · ALKÜ",
+          1
+        ],
+        [
+          "2015–20",
+          "Matematik Lisans · Hacettepe",
+          1
+        ]
+      ]
+    },
+    "skills": {
+      "title": "Yetkinlikler",
+      "items": [
+        "Flutter",
+        "Dart",
+        "Kotlin",
+        "Swift",
+        "Clean Architecture",
+        "MVVM",
+        "BLoC",
+        "Provider",
+        "Dio",
+        "Firebase",
+        "SignalR",
+        "SQLite",
+        "Cursor",
+        "Claude"
+      ]
+    },
+    "cmds": {
+      "title": "Komutlar",
+      "items": [
+        [
+          "Profil",
+          "open profile"
+        ],
+        [
+          "GitHub",
+          "open projects"
+        ],
+        [
+          "Medium",
+          "open writing"
+        ],
+        [
+          "Oyunlar",
+          "open games"
+        ],
+        [
+          "Kilitle",
+          "lock"
+        ],
+        [
+          "Koyu",
+          "theme dark"
+        ],
+        [
+          "Açık",
+          "theme light"
+        ],
+        [
+          "E-posta",
+          "email"
+        ]
+      ]
+    }
   }
 }
