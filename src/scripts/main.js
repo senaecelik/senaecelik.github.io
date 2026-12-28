@@ -1,28 +1,15 @@
 const d = document;
 const root = d.documentElement;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const body = d.body;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // intro
-const start = () => {
-  body.classList.add('go');
-  setTimeout(() => body.classList.add('ready'), 2300);
-};
-(d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(start));
-
-// reveal on scroll
-const reveal = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        reveal.unobserve(e.target);
-      }
-    });
-  },
-  { rootMargin: '0px 0px -8% 0px' },
+(d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(() =>
+  requestAnimationFrame(() => {
+    body.classList.add('go');
+    setTimeout(() => body.classList.add('ready'), 2300);
+  }),
 );
-d.querySelectorAll('.rv').forEach((el) => reveal.observe(el));
 
 // theme
 const themeBtn = d.getElementById('theme');
@@ -30,8 +17,6 @@ function syncTheme() {
   const light = root.dataset.theme === 'light';
   themeBtn.textContent = light ? themeBtn.dataset.dark : themeBtn.dataset.light;
   themeBtn.setAttribute('aria-label', light ? themeBtn.dataset.toDark : themeBtn.dataset.toLight);
-  const meta = d.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', light ? '#F4F5F1' : '#0D0E10');
 }
 themeBtn.addEventListener('click', () => {
   const next = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -41,57 +26,68 @@ themeBtn.addEventListener('click', () => {
 });
 syncTheme();
 
-// mobile menu
-const header = d.getElementById('site-header');
-const menuBtn = d.getElementById('menu-btn');
-function setMenu(open) {
-  header.classList.toggle('open', open);
-  menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.textContent = open ? menuBtn.dataset.close : menuBtn.dataset.open;
-}
-menuBtn.addEventListener('click', () => setMenu(!header.classList.contains('open')));
-d.querySelectorAll('#panel nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-d.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-
-// phone sync + nav highlight
+// views
+const order = ['profile', 'about', 'experience', 'projects', 'writing', 'contact'];
+const views = Object.fromEntries([...d.querySelectorAll('.view')].map((v) => [v.dataset.view, v]));
+const pv = Object.fromEntries([...d.querySelectorAll('.v')].map((v) => [v.dataset.v, v]));
+const app = d.getElementById('app');
+const pane = d.getElementById('pane');
 const phone = d.getElementById('phone');
-const title = d.getElementById('ptitle');
-const dots = d.querySelectorAll('.dots i');
-const names = JSON.parse(phone.dataset.names);
-const order = JSON.parse(phone.dataset.order);
-const links = d.querySelectorAll('#panel nav a');
-const sections = d.querySelectorAll('.col section');
-const sectionObs = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const v = e.target.dataset.view;
-      phone.dataset.view = v;
-      title.textContent = names[v];
-      dots.forEach((x, i) => x.classList.toggle('on', order[i] === v));
-      links.forEach((a) => a.classList.toggle('on', e.target.id && a.getAttribute('href') === `#${e.target.id}`));
-    });
-  },
-  { rootMargin: '-45% 0px -45% 0px' },
-);
-sections.forEach((s) => sectionObs.observe(s));
+const ptitle = d.getElementById('ptitle');
+const names = JSON.parse(phone.dataset.names || '{}');
+let current = null;
 
-// phone tilt
-if (!reduce) {
-  let ticking = false;
-  addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const h = root.scrollHeight - innerHeight;
-      const p = Math.min(1, scrollY / Math.max(1, h));
-      phone.style.setProperty('--tilt', `${3 - 8 * p}deg`);
-      ticking = false;
-    });
-  }, { passive: true });
+function show(name, push) {
+  if (!order.includes(name) || name === current) return;
+  const idx = order.indexOf(name);
+  current = name;
+  root.dataset.view = name;
+  app.dataset.view = name;
+  order.forEach((v, i) => {
+    views[v].classList.toggle('active', v === name);
+    pv[v].classList.toggle('active', v === name);
+    pv[v].classList.toggle('before', i < idx);
+  });
+  d.querySelectorAll('[data-go]').forEach((el) => {
+    const on = el.dataset.go === name;
+    el.classList.toggle('on', on && !el.classList.contains('logo'));
+    if (on && el.tagName === 'A' && !el.classList.contains('logo')) el.setAttribute('aria-current', 'page');
+    else el.removeAttribute('aria-current');
+  });
+  ptitle.textContent = names[name] || '';
+  pane.scrollTop = 0;
+  if (innerWidth <= 960) scrollTo({ top: 0, behavior: 'instant' });
+  if (push) history.pushState({ v: name }, '', name === 'profile' ? location.pathname : `#${name}`);
 }
 
-// wand sparks in the hero
+d.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-go]');
+  if (!el) return;
+  e.preventDefault();
+  show(el.dataset.go, true);
+});
+addEventListener('popstate', () => {
+  const h = location.hash.slice(1);
+  show(order.includes(h) ? h : 'profile', false);
+});
+d.addEventListener('keydown', (e) => {
+  if (e.target.closest('input,textarea,[contenteditable]') || e.altKey || e.ctrlKey || e.metaKey) return;
+  const i = order.indexOf(current);
+  if (e.key === 'ArrowRight' && i < order.length - 1 && innerWidth > 960) show(order[i + 1], true);
+  if (e.key === 'ArrowLeft' && i > 0 && innerWidth > 960) show(order[i - 1], true);
+});
+const first = location.hash.slice(1);
+show(order.includes(first) ? first : 'profile', false);
+
+// scale the phone to the viewport height
+function fit() {
+  const s = Math.min(1.1, Math.max(0.55, (innerHeight - 68 - 56) / 640));
+  phone.style.setProperty('--s', s.toFixed(3));
+}
+fit();
+addEventListener('resize', fit);
+
+// wand sparks on the profile view
 if (!reduce && matchMedia('(hover: hover)').matches) {
   const cv = d.getElementById('spark');
   const cx = cv.getContext('2d');
@@ -127,7 +123,7 @@ if (!reduce && matchMedia('(hover: hover)').matches) {
     else { run = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
   };
   addEventListener('mousemove', (e) => {
-    if (scrollY > innerHeight * 0.9) return;
+    if (current !== 'profile') return;
     for (let i = 0; i < 2; i++) {
       P.push({ x: e.clientX + (Math.random() - 0.5) * 8, y: e.clientY + (Math.random() - 0.5) * 8, vx: (Math.random() - 0.5) * 50, vy: -10 - Math.random() * 40, l: 1, r: 1 + Math.random() * 1.8, w: Math.random() < 0.35 });
     }
