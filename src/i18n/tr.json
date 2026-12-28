@@ -388,7 +388,7 @@
       "lock": "Ekranı kilitle"
     },
     "inspector": "WIDGET INSPECTOR",
-    "console": "DEBUG CONSOLE",
+    "console": "Debug Console",
     "live": "canlı",
     "inspectorNote": "Açık ekranın widget ağacı burada görünür.",
     "consoleNote": "Her dokunuş buraya bir satır olarak düşer. help yazabilirsin.",
