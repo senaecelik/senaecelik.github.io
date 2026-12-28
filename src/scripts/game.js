@@ -250,3 +250,30 @@ export function createGame(root) {
     close() { isOpen = false; cancelAnimationFrame(raf); raf = 0; state = 'idle'; },
   };
 }
+
+export function drawBanners() {
+  const bug = document.getElementById('l-bug');
+  if (bug) {
+    const g = bug.getContext('2d');
+    g.fillStyle = '#1A1D21'; g.fillRect(0, 0, 72, 30);
+    g.fillStyle = '#24282D';
+    for (let x = 0; x < 72; x++) g.fillRect(x, 21 - (6 + Math.round(4 * Math.sin(x * 0.2))), 1, 12);
+    g.fillStyle = '#0D0E10'; g.fillRect(0, 22, 72, 8);
+    g.fillStyle = '#D6F54A'; g.fillRect(0, 22, 72, 1);
+    g.fillStyle = '#F2F2EE'; [[6, 4], [20, 8], [34, 3], [50, 7], [64, 4]].forEach(([x, y]) => g.fillRect(x, y, 1, 1));
+    draw(g, SENA_HEAD.concat(SENA_LEGS.run1), 10, 22 - 15);
+    draw(g, BUG, 46, 22 - 6);
+  }
+  const m = document.getElementById('l-match');
+  if (m) {
+    const g = m.getContext('2d');
+    g.fillStyle = '#0D0E10'; g.fillRect(0, 0, 72, 30);
+    const cells = [[0, 1], [1, 0], [1, 0], [0, 1]];
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
+      const on = cells[c][r];
+      g.fillStyle = on ? '#D6F54A' : '#1A1D21';
+      g.fillRect(6 + c * 16, 3 + r * 13, 13, 11);
+      if (!on) { g.fillStyle = '#F2F2EE55'; g.fillRect(11 + c * 16, 7 + r * 13, 3, 3); g.fillStyle = '#1A1D21'; g.fillRect(12 + c * 16, 8 + r * 13, 1, 1); }
+    }
+  }
+}
