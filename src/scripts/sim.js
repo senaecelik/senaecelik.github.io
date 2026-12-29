@@ -675,6 +675,7 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     };
     ml.addEventListener('click', open);
   }
+  $('onleft-btn')?.addEventListener('click', () => ide.info());
   const flash = $('flash');
   $('lamp').addEventListener('click', () => {
     setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');

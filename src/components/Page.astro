@@ -27,6 +27,10 @@ const ctxData = {
     exp: c.experience.items.map((e) => ({ title: e.title, period: e.period, text: e.text })),
     edu: c.experience.education.items.map((x) => x.split(' — ')),
     skills: c.skills.items,
+    men: c.profile.mentoring,
+    menTitle: c.profile.menTitle,
+    certs: c.profile.certs,
+    certTitle: c.profile.certTitle,
     tabs: c.profile.tabs,
     links: c.links,
     email: c.contact.email,
@@ -149,6 +153,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             <div class="body">
               <div class="who"><div class="av" aria-hidden="true">SÇ</div><div><b>Sena Ercihan Çelik</b><span>{c.profile.role}</span></div></div>
               <p class="lead" set:html={mark(c.about.lead, 'em')} />
+              <div class="onleft"><p>{c.bw.onleft}</p><button type="button" id="onleft-btn">{c.bw.onleftBtn}</button></div>
               <div class="tabs" role="tablist" aria-label={names.profile}>
                 {c.profile.tabs.map((t, i) => <button class="tab" type="button" role="tab" id={`tab-${i}`} aria-controls={`pan-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t}</button>)}
               </div>
