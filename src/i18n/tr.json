@@ -681,7 +681,9 @@
     "nbThin": "İnce uç",
     "nbMid": "Orta uç",
     "nbThick": "Kalın uç",
-    "nbClear": "Sayfayı sil"
+    "nbClear": "Sayfayı sil",
+    "nbBug": "Böceği düzelt",
+    "nbRocket": "Roketi fırlat"
   },
   "store": {
     "sub": "Geliştirdiğim mobil uygulamalar. Google Play'de açılır.",

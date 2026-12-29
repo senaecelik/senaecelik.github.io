@@ -681,7 +681,9 @@
     "nbThin": "Thin tip",
     "nbMid": "Medium tip",
     "nbThick": "Thick tip",
-    "nbClear": "Clear page"
+    "nbClear": "Clear page",
+    "nbBug": "Fix the bug",
+    "nbRocket": "Launch the rocket"
   },
   "store": {
     "sub": "Mobile apps I have built. Opens on Google Play.",
