@@ -419,7 +419,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* IDE window */
 .studio,.ph,.scr{display:contents}
-.bgx,.steam,.ph .bg,.glare,.lamp,.hs,.nbo,.flash,.scr .bw,.mlock{display:none}
+.bgx,.dlinks,.steam,.ph .bg,.glare,.lamp,.hs,.nbo,.flash,.scr .bw,.mlock{display:none}
 .bw{display:flex;flex-direction:column;width:100%;height:100%;background:var(--bwbg,#fff);color:var(--bwink,#1d1d1f);font:400 16px/1.55 H,system-ui,sans-serif}
 :root:not([data-theme=light]) .bw{--bwbg:#1c1c1e;--bwink:#ececf0;--bwmute:#9a9aa3;--bwline:#ffffff1c;--bwbar:#2a2a2d;--bwchip:#ffffff14}
 :root[data-theme=light] .bw{--bwmute:#6c6c74;--bwline:#0000001a;--bwbar:#ececee;--bwchip:#0000000d}
@@ -455,8 +455,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   :root[data-theme=light] .ph .bg.d{opacity:1}
   .ph .rig{position:absolute;left:1172px;top:223px;width:360px;height:740px;margin:0;display:block;transform-origin:50% 50%;transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--sc,.92));transition:transform .75s cubic-bezier(.2,.8,.2,1);z-index:3}
   .scr .bw{display:flex}
-  .mlock:not([hidden]){display:flex;flex-direction:column;align-items:center;position:absolute;left:384px;top:262px;width:1230px;height:700px;z-index:6;color:#fff;cursor:pointer;background:#0b0c0e url(/img/lock-night.webp) center/100% 100% no-repeat;font-family:H,system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease}
-  :root[data-theme=light] .mlock:not([hidden]){background-image:url(/img/lock-day.webp);color:#1d1d1f}
+  .mlock:not([hidden]){display:flex;flex-direction:column;align-items:center;position:absolute;left:384px;top:262px;width:1230px;height:700px;z-index:6;color:#fff;cursor:pointer;background:#0b0c0e url(/img/lock-night.webp?v=3) center/100% 100% no-repeat;font-family:H,system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease}
+  :root[data-theme=light] .mlock:not([hidden]){background-image:url(/img/lock-day.webp?v=3);color:#1d1d1f}
   :root[data-theme=light] .ml-p svg{stroke:#1d1d1f}
   .mlock.out{opacity:0;transform:scale(1.04);pointer-events:none}
   .ml-t{margin-top:96px;font:700 150px/1 H,system-ui,sans-serif;letter-spacing:-.04em}
@@ -482,6 +482,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .lamp{display:block;position:absolute;left:20px;top:455px;width:320px;height:260px;border-radius:50%;z-index:1;cursor:pointer}
   .lamp>i{position:absolute;left:55%;top:82%;width:26px;height:26px;margin:-13px;border-radius:50%;border:2px solid #FFD9A0;opacity:.8;animation:lp 2.2s ease-out infinite}
   .lamp:hover i,.lamp:focus-visible i{opacity:1;border-color:#fff}
+  .hs.nb .tg{bottom:auto;top:-16px}
+  .dlinks{display:flex;position:fixed;right:16px;bottom:12px;z-index:30;gap:4px;font:500 13px H,system-ui,sans-serif}
+  .dlinks a{padding:5px 11px;border-radius:999px;background:#000000a6;color:#fff;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .dlinks a:hover,.dlinks a:focus-visible{background:#0A84FF}
   .hs.nb>i{position:absolute;left:50%;top:46%;width:26px;height:26px;margin:-13px;border-radius:50%;border:2px solid #fff;opacity:.8;animation:lp 2.2s ease-out infinite;pointer-events:none}
   :root[data-theme=light] .hs.nb>i{border-color:#2b2d31}
   .steam{display:block;position:absolute;left:200px;top:870px;width:140px;height:180px;pointer-events:none;z-index:1}
@@ -498,17 +502,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .nbo:not([hidden]){display:grid;position:fixed;inset:0;z-index:40;place-items:center;background:#000000b3;animation:nbfade .25s ease both}
   .nbo{perspective:1600px}
   .nbo.out{animation:nbfade .3s ease reverse both}.nbo.out .nbp{animation:nbshut .3s ease-in both}
-  .nbp{position:relative;container-type:inline-size;width:min(1120px,94vw,calc(86vh * 1.5));aspect-ratio:1248/832;background:url(/img/notebook.webp) center/100% 100% no-repeat;border-radius:10px;box-shadow:0 40px 90px -20px #000;color:#2a2622;transform-origin:0% 60%;animation:nbzoom .55s cubic-bezier(.2,.8,.2,1) both}
-  .nbc{list-style:none;margin:0;padding:0;position:absolute;top:15.1%;height:72%;overflow:hidden}
+  .nbp{position:relative;container-type:inline-size;width:min(1120px,94vw,calc(86vh * 1.5));aspect-ratio:1248/832;background:url(/img/notebook.webp?v=3) center/100% 100% no-repeat;border-radius:10px;box-shadow:0 40px 90px -20px #000;color:#2a2622;transform-origin:0% 60%;animation:nbzoom .55s cubic-bezier(.2,.8,.2,1) both}
+  .nbc{list-style:none;margin:0;padding:0;position:absolute;top:13.4%;height:72%;overflow:hidden}
   .nbc.a{left:18.6%;width:29.4%}.nbc.b{left:56.5%;width:25%}
-  .nbc li{height:6.12cqw}
+  .nbc li{height:6.144cqw}
   .nbc li button{display:block;width:100%;height:100%;text-align:left;color:inherit;cursor:pointer;border-radius:3px;padding:0 .4cqw}
-  .nbc li button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 1.42cqw/1.53cqw H,system-ui,sans-serif;letter-spacing:-.005em}
-  .nbc li button em{display:block;font:500 1.15cqw/1.53cqw H,system-ui,sans-serif;font-style:normal;color:#6f6759;margin-top:.1cqw}
+  .nbc li button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 1.4cqw/1.536cqw H,system-ui,sans-serif;letter-spacing:-.005em}
+  .nbc li button em{display:block;font:500 1.15cqw/1.536cqw H,system-ui,sans-serif;font-style:normal;color:#6f6759;margin-top:.1cqw}
   .nbc li button:hover,.nbc li button:focus-visible{background:#d6f54a66;outline:0}
   .nbx{position:absolute;right:1.2cqw;top:1.2cqw;width:38px;height:38px;border-radius:50%;font-size:26px;line-height:1;color:#fff;background:#00000099;cursor:pointer}.nbx:hover{background:#000000cc}
   @keyframes nbfade{from{opacity:0}to{opacity:1}}
   @keyframes nbzoom{0%{opacity:0;transform:translateY(34vh) scale(.35) rotateY(-75deg)}60%{opacity:1}100%{opacity:1;transform:none}}
   @keyframes nbshut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(34vh) scale(.35) rotateY(-75deg)}}
 }
-@media(prefers-reduced-motion:reduce){.nbp,.nbo{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.nbp,.nbo,.steam b,.hs.nb>i,.lamp>i{animation:none!important}.steam{display:none!important}}

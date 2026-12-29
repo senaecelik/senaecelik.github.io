@@ -1,4 +1,5 @@
 ---
+const V = '3';
 import Base from '../layouts/Base.astro';
 import tr from '../i18n/tr.json';
 import en from '../i18n/en.json';
@@ -81,9 +82,9 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
       <span class="tl3"><i></i><i></i><i></i></span><b>{c.sim.window.split(' — ')[0]}</b> — {c.sim.window.split(' — ')[1]}
     </div>
 
-    <div class="studio"><img class="bgx n" src="/img/desk-night.webp" alt="" aria-hidden="true" /><img class="bgx d" src="/img/desk-day.webp" alt="" aria-hidden="true" loading="lazy" /><div class="ph" id="ph">
-      <img class="bg n" src="/img/desk-night.webp" alt="" width="2000" height="1333" decoding="async" />
-      <img class="bg d" src="/img/desk-day.webp" alt="" width="2000" height="1333" decoding="async" loading="lazy" />
+    <div class="studio"><img class="bgx n" src={`/img/desk-night.webp?v=${V}`} alt="" aria-hidden="true" /><img class="bgx d" src={`/img/desk-day.webp?v=${V}`} alt="" aria-hidden="true" loading="lazy" /><div class="ph" id="ph">
+      <img class="bg n" src={`/img/desk-night.webp?v=${V}`} alt="" width="2000" height="1333" decoding="async" />
+      <img class="bg d" src={`/img/desk-day.webp?v=${V}`} alt="" width="2000" height="1333" decoding="async" loading="lazy" />
         <div class="scr">
     <section class="bw" aria-label="Browser">
       <div class="bw-bar"><span class="tl3"><i></i><i></i><i></i></span><span class="bw-nav" aria-hidden="true">‹ ›</span><div class="bw-url"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="bw-url">senaecelik.github.io</span></div></div>
@@ -286,6 +287,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
 
     <div class="nbo" id="nbo" hidden><div class="nbp" role="dialog" aria-modal="true" aria-label={c.bw.nbh}><button type="button" class="nbx" id="nbx" aria-label={c.bw.nbx}>×</button><h3 class="vh">{c.bw.nbh}</h3><ol id="nbl" class="nbc a"></ol><ol id="nbl2" class="nbc b"></ol></div></div>
 
+    <nav class="dlinks" aria-label="Links"><a href={c.resume.path}>{c.resume.link}</a><a href={lang === 'tr' ? '/en/' : '/'} hreflang={lang === 'tr' ? 'en' : 'tr'} lang={lang === 'tr' ? 'en' : 'tr'}>{lang === 'tr' ? 'English' : 'Türkçe'}</a></nav>
     <p class="hint"><span aria-hidden="true">{c.sim.hint}</span> · <a href={c.resume.path}>{c.resume.link}</a></p>
   </main>
 
