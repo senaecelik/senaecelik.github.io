@@ -568,14 +568,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mdesk{position:absolute;left:384px;top:294px;width:1230px;height:600px;z-index:1}
 .di{position:absolute;left:1146px;width:80px;padding:6px 4px 4px;border:0;border-radius:8px;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font:600 15px H,system-ui,sans-serif;cursor:default;text-shadow:0 1px 3px #000c}
 .di span{padding:1px 6px;border-radius:5px;max-width:78px;overflow:hidden;text-overflow:ellipsis}.di.on span{background:#0A84FF}.di.on{background:#ffffff22}.di:focus-visible{outline:2px solid #0A84FF}
-.dk{position:absolute;top:911px;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:url(/img/desk-night.webp?v=3) 0 0/2000px 1333px no-repeat;cursor:pointer;z-index:5;transition:transform .16s cubic-bezier(.3,1.5,.5,1)}
-:root[data-theme=light] .dk{background-image:url(/img/desk-day.webp?v=3)}
-.dk:hover,.dk:focus-visible{transform:translateY(-14px) scale(1.5);outline:0}.dk:focus-visible{box-shadow:0 0 0 3px #0A84FF}
-.dk.bn{animation:dkb .5s ease-in-out 2}
-.dk:after{content:attr(data-l);position:absolute;bottom:118%;left:50%;transform:translateX(-50%) scale(.67);padding:4px 14px;border-radius:8px;background:#000000d0;color:#fff;font:500 18px H,system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.dk{position:absolute;top:908px;width:46px;height:52px;padding:0;border:0;border-radius:11px;background:none;cursor:pointer;z-index:5;transition:background .15s}
+.dk:hover{background:#ffffff1f}.dk:focus-visible{outline:0;box-shadow:0 0 0 3px #0A84FF}
+.dk.bn{animation:dkp .35s ease-out}@keyframes dkp{0%{background:#ffffff55}100%{background:none}}
+.dk:after{content:attr(data-l);position:absolute;bottom:112%;left:50%;transform:translateX(-50%);padding:4px 14px;border-radius:8px;background:#000000d0;color:#fff;font:500 18px H,system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .dk:hover:after,.dk:focus-visible:after{opacity:1}
 .hs.fig{left:1660px;top:925px;width:200px;height:240px;border-radius:30px}.hs.fig:hover{background:none;box-shadow:none}
 .sp-st{position:absolute;z-index:9;width:18px;height:18px;margin:-9px;pointer-events:none;background:#FFD98A;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spk .9s ease-out forwards}
 @keyframes spk{from{transform:translate(0,0) scale(.4) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(200deg);opacity:0}}
 }
 @media(prefers-reduced-motion:reduce){.scr,.dk,.spot{transition:none!important;animation:none!important}}
+:root[data-theme=light] .di{color:#1d1d1f;text-shadow:0 1px 2px #ffffffb0}:root[data-theme=light] .di.on span{color:#fff;text-shadow:none}
