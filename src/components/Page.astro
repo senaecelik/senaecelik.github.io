@@ -135,7 +135,6 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
           <section class="st-sec st-end" id="s-contact">
             <h2>{c.contact.title}</h2>
             <p><a class="st-mail" href={`mailto:${c.contact.email}`}>{c.contact.email}</a></p>
-            <div class="st-cta">{c.links.map((l) => <a class="st-btn" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div>
           </section>
         </div>
       </section>
