@@ -475,13 +475,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .nbo:not([hidden]){display:grid;position:fixed;inset:0;z-index:40;place-items:center;background:#000000b3;animation:nbfade .25s ease both}
   .nbo{perspective:1600px}
   .nbo.out{animation:nbfade .3s ease reverse both}.nbo.out .nbp{animation:nbshut .3s ease-in both}
-  .nbp{position:relative;container-type:inline-size;width:min(1120px,94vw,calc(86vh * 1.5));aspect-ratio:1248/832;background:url(/img/notebook.webp?v=3) center/100% 100% no-repeat;border-radius:10px;box-shadow:0 40px 90px -20px #000;color:#2a2622;transform-origin:0% 60%;animation:nbzoom .55s cubic-bezier(.2,.8,.2,1) both}
-  .nbc{list-style:none;margin:0;padding:0;position:absolute;top:13.4%;height:72%;overflow:hidden}
-  .nbc.a{left:18.6%;width:29.4%}.nbc.b{left:56.5%;width:25%}
-  .nbc li{height:6.144cqw}
+  .nbp{position:relative;container-type:inline-size;width:min(1120px,94vw,calc(86vh * 1.5));aspect-ratio:1248/832;background:url(/img/notebook.webp?v=4) center/100% 100% no-repeat;border-radius:10px;box-shadow:0 40px 90px -20px #000;color:#2a2622;transform-origin:0% 60%;animation:nbzoom .55s cubic-bezier(.2,.8,.2,1) both}
+  .nbc{list-style:none;margin:0;padding:0;position:absolute;top:18.87%;height:70%;overflow:hidden}
+  .nbc.a{left:19.6%;width:28.2%}.nbc.b{left:52.1%;top:19.11%;width:28.4%}
+  .nbc li{height:6.827cqw}
   .nbc li button{display:block;width:100%;height:100%;text-align:left;color:inherit;cursor:pointer;border-radius:3px;padding:0 .4cqw}
-  .nbc li button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 1.4cqw/1.536cqw H,system-ui,sans-serif;letter-spacing:-.005em}
-  .nbc li button em{display:block;font:500 1.15cqw/1.536cqw H,system-ui,sans-serif;font-style:normal;color:#6f6759;margin-top:.1cqw}
+  .nbc li button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 1.5cqw/1.707cqw H,system-ui,sans-serif;letter-spacing:-.005em}
+  .nbc li button em{display:block;font:500 1.2cqw/1.707cqw H,system-ui,sans-serif;font-style:normal;color:#6f6759;margin-top:.1cqw}
   .nbc li button:hover,.nbc li button:focus-visible{background:#d6f54a66;outline:0}
   .nbx{position:absolute;right:1.2cqw;top:1.2cqw;width:38px;height:38px;border-radius:50%;font-size:26px;line-height:1;color:#fff;background:#00000099;cursor:pointer}.nbx:hover{background:#000000cc}
   @keyframes nbfade{from{opacity:0}to{opacity:1}}
