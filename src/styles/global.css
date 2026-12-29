@@ -545,13 +545,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .st-post:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--sacc)}
 .st-post small{color:var(--smute);font:600 13px M,ui-monospace,monospace}.st-post h4{margin:0;font:700 19px/1.3 H,system-ui,sans-serif}.st-post p{margin:0;color:var(--smute);font-size:15px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .st-post span{margin-top:auto;padding-top:4px;color:var(--sink);font:700 14px H,system-ui,sans-serif}
-.hl{animation:hl 2.2s ease-out}@keyframes hl{0%,60%{box-shadow:0 0 0 4px var(--sacc)}100%{box-shadow:0 0 0 4px #0000}}
 .st-end{padding-bottom:60px!important}.st-mail{font:800 34px/1.2 H,system-ui,sans-serif;letter-spacing:-.03em;color:inherit;text-decoration:underline;text-decoration-color:var(--sacc);text-decoration-thickness:4px;text-underline-offset:6px}
 .sp-st{position:absolute;z-index:9;width:18px;height:18px;margin:-9px;pointer-events:none;background:#FFD98A;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spk .9s ease-out forwards}
 @keyframes spk{from{transform:translate(0,0) scale(.4) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(200deg);opacity:0}}
 .hs.ph-hs{border-radius:26px;transition:opacity .4s}.ph.po .hs.ph-hs{opacity:0;pointer-events:none}
 }
-@media(prefers-reduced-motion:reduce){.nbd path,.nbd text{animation:none!important;stroke-dashoffset:0!important;opacity:1}.nbd .d-dep{opacity:0}.nbd.go .d-dep{opacity:1}.site,.ph,.ph .rig,.pscrim{transition:none!important}.hl,.sp-st{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.nbd path,.nbd text{animation:none!important;stroke-dasharray:none;opacity:1}.nbd .ck path{opacity:0}.nbd.c0 .ck0 path,.nbd.c1 .ck1 path,.nbd.c2 .ck2 path{opacity:1}.nbd .d-dep{opacity:0}.nbd.go .d-dep{opacity:1}.site,.ph,.ph .rig,.pscrim{transition:none!important}.hl,.sp-st{animation:none!important}}
 
 @media(min-width:1260px){
   .term{display:flex;flex-direction:column;position:absolute;left:433px;top:158px;width:1140px;height:651px;z-index:3;background:#0b0c0e;color:#d6f54a;font:500 18px/1.55 M,ui-monospace,monospace;clip-path:polygon(0 0,100% 0,100% 555px,1068px 555px,1059px 564px,1056px 577px,1051px 100%,0 100%);animation:nbfade .25s ease both}

@@ -152,12 +152,11 @@ addEventListener('popstate', () => {
 });
 d.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (e.target && e.target.id === 'cli-in') { e.target.blur(); return; }
     if (ccOpen()) { closeCC(); return; }
     if (editing) { setEditing(false); return; }
     goHome();
   }
-  if (e.key === 'ArrowUp' && locked && !(e.target && e.target.id === 'cli-in')) unlock();
+  if (e.key === 'ArrowUp' && locked) unlock();
 });
 
 // in-phone browser
@@ -272,7 +271,7 @@ $('copy').addEventListener('click', () => {
 function unlock(silent) {
   if (!locked) return;
   locked = false;
-  ide.show('home');
+  if (!silent) ide.show('home');
   lock.classList.add('gone');
   lock.inert = true;
   home.inert = false;
@@ -502,64 +501,6 @@ function hotReload() {
 
 
 // interactive console
-const cli = JSON.parse(stage.dataset.cli || '{}');
-const cliIn = $('cli-in');
-const hist = [];
-let hi = 0;
-function say(html, cls) {
-  const row = d.createElement('div');
-  if (cls) row.className = cls;
-  row.innerHTML = html;
-  logEl.appendChild(row);
-  while (logEl.children.length > 40) logEl.removeChild(logEl.firstChild);
-}
-function reveal(fn) {
-  if (locked) { unlock(); setTimeout(fn, 650); } else fn();
-}
-function openFromCli(id) {
-  reveal(() => { if (sheetOpen()) closeSheet(true); openApp(id, home.querySelector(`[data-open="${id}"]`)); });
-}
-function run(raw) {
-  const parts = raw.trim().split(/\s+/);
-  const cmd = parts[0].toLowerCase();
-  const arg = (parts[1] || '').toLowerCase();
-  const linkList = JSON.parse($('stage').dataset.links || '[]');
-  const link = (label) => ({ href: (linkList.find((l) => l.label === label) || {}).url });
-  const apps = Object.keys(screens);
-  if (cmd === 'help' || cmd === '?') (cli.help || []).forEach((l) => say(esc(l)));
-  else if (cmd === 'open') appId(arg) ? openFromCli(appId(arg)) : say(esc(cli.openUsage));
-  else if (apps.includes(cmd) || alias[cmd]) openFromCli(appId(cmd));
-  else if (cmd === 'home') reveal(() => { if (sheetOpen()) closeSheet(true); closeApp(); });
-  else if (cmd === 'lock') doLock();
-  else if (cmd === 'reload') hotReload();
-  else if (cmd === 'clear') logEl.innerHTML = '';
-  else if (cmd === 'theme') (arg === 'dark' || arg === 'light') ? setTheme(arg) : say(esc(cli.themeUsage));
-  else if (cmd === 'lang') (arg === 'tr' || arg === 'en') ? (arg === lang ? say('ok') : (location.href = arg === 'tr' ? '/' : '/en/')) : say(esc(cli.langUsage));
-  else if (cmd === 'whoami') say(esc(cli.whoami));
-  else if (cmd === 'email') say(esc(stage.dataset.hireEmail));
-  else if (cmd === 'github') openFromCli('projects');
-  else if (cmd === 'linkedin') reveal(() => browse(link('LinkedIn').href));
-  else if (cmd === 'medium') openFromCli('writing');
-  else if (cmd === 'sudo') { say(esc(cli.hire)); openFromCli('contact'); }
-  else say(esc((cli.notFound || '').replace('{cmd}', cmd)));
-  logEl.scrollTop = logEl.scrollHeight;
-}
-$('cli').addEventListener('submit', (e) => {
-  e.preventDefault();
-  ide.pane('con');
-  const raw = cliIn.value.trim();
-  cliIn.value = '';
-  if (!raw) return;
-  hist.push(raw);
-  hi = hist.length;
-  say(`<i>$</i> ${esc(raw)}`, 'cmd');
-  run(raw);
-});
-cliIn.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowUp' && hist.length) { hi = Math.max(0, hi - 1); cliIn.value = hist[hi]; e.preventDefault(); }
-  if (e.key === 'ArrowDown' && hist.length) { hi = Math.min(hist.length, hi + 1); cliIn.value = hist[hi] || ''; e.preventDefault(); }
-});
-
 // fit + tilt
 function fit() {
   if (mobile()) { phone.style.removeProperty('--s'); return; }
@@ -632,7 +573,7 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   let panRaf = 0;
   const panStep = () => {
     panRaf = 0;
-    if (!view) return;
+    if (!view || ph.classList.contains('po')) return;
     cur = reduce ? tgt : cur + (tgt - cur) * 0.09;
     if (Math.abs(tgt - cur) < 0.002) cur = tgt; else panRaf = requestAnimationFrame(panStep);
     ph.classList.add('panning');
@@ -725,14 +666,15 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   const tsay = (html, cls) => { const r = d.createElement('div'); if (cls) r.className = cls; r.innerHTML = html; tout.appendChild(r); tout.scrollTop = tout.scrollHeight; };
   const openTerm = () => {
     term.hidden = false;
+    $('site').inert = true;
     if (!tout.children.length) tsay(esc(T.hi), 'm');
     beep(620, 0.05, 'square', 0.03);
     setTimeout(() => tin.focus({ preventScroll: true }), 30);
   };
-  const closeTerm = () => { term.hidden = true; $('kb').focus({ preventScroll: true }); beep(300, 0.05, 'triangle', 0.04); };
+  const closeTerm = () => { term.hidden = true; $('site').inert = false; $('kb').focus({ preventScroll: true }); beep(300, 0.05, 'triangle', 0.04); };
   const SEC = { about: 'about', hakkimda: 'about', hakkında: 'about', experience: 'experience', deneyim: 'experience', projects: 'projects', projeler: 'projects', writing: 'writing', yazilar: 'writing', yazılar: 'writing', contact: 'contact', iletisim: 'contact', iletişim: 'contact' };
   const trun = (raw) => {
-    const [c0, a0] = raw.trim().split(/\s+/), cmd = (c0 || '').toLowerCase(), arg = (a0 || '').toLowerCase();
+    const [c0, a0] = raw.trim().split(/\s+/), cmd = (c0 || '').toLocaleLowerCase(lang).normalize('NFC'), arg = (a0 || '').toLocaleLowerCase(lang);
     const links = JSON.parse($('stage').dataset.links || '[]');
     const ext = (label) => { const l = links.find((x) => x.label === label); if (l) { tsay(esc(T.open.replace('{x}', label)), 'm'); window.open(l.url, '_blank', 'noopener'); } };
     if (cmd === 'help' || cmd === '?') T.help.forEach((l) => tsay(esc(l), 'm'));

@@ -526,24 +526,6 @@
       "match": "en"
     }
   },
-  "cli": {
-    "placeholder": "type a command, e.g. help",
-    "help": [
-      "help · this list",
-      "open <app> · profile,",
-      "projects, writing, contact, settings",
-      "home · lock · reload · clear",
-      "theme dark|light · lang tr|en",
-      "whoami · email · github",
-      "linkedin · medium"
-    ],
-    "notFound": "command not found: {cmd} (try help)",
-    "whoami": "Sena Ercihan Çelik — Flutter Developer | Mobile Software Engineer",
-    "themeUsage": "usage: theme dark|light",
-    "langUsage": "usage: lang tr|en",
-    "openUsage": "usage: open <app>",
-    "hire": "permission granted → opening contact"
-  },
   "cc": {
     "label": "Control Center",
     "appearance": "Appearance",

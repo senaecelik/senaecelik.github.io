@@ -61,7 +61,7 @@ const person = {
       try { if ((sessionStorage.getItem('unlocked') && !/[?&]lock\b/.test(location.search)) || location.hash.length > 1) d.classList.add('skiplock'); } catch (e) {}
     })();
   </script>
-  <noscript><style>.appscr{position:static!important;visibility:visible!important;transform:none!important;opacity:1!important;margin:24px 0;border-radius:24px}.panel,.ctrls,.win,.hint{display:none}.phone{height:auto!important;transform:none!important;opacity:1!important}.glass{height:auto!important}.lock{display:none!important}</style></noscript>
+  <noscript><style>.ph.pre{filter:none!important}.ph.pre .site{opacity:1!important}.appscr{position:static!important;visibility:visible!important;transform:none!important;opacity:1!important;margin:24px 0;border-radius:24px}.panel,.ctrls,.win,.hint{display:none}.phone{height:auto!important;transform:none!important;opacity:1!important}.glass{height:auto!important}.lock{display:none!important}</style></noscript>
 </head>
 <body>
   <slot />
