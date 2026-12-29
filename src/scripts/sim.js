@@ -692,13 +692,21 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     else if (b.dataset.clear !== undefined) { cx.clearRect(0, 0, cv.width, cv.height); try { sessionStorage.removeItem('sketch'); } catch (er) {} beep(260, 0.06, 'triangle', 0.04); }
   });
   const shut = () => {
+    aim();
     if (reduce) { nbo.hidden = true; return; }
     nbo.classList.add('out');
     beep(300, 0.05, 'triangle', 0.04);
     setTimeout(() => { nbo.hidden = true; nbo.classList.remove('out'); }, 300);
   };
   const nbClose = () => { shut(); $('nb').focus({ preventScroll: true }); };
+  const aim = () => {
+    // grow out of (and shrink back into) the notebook on the desk
+    const r = $('nb').getBoundingClientRect(), p = nbo.querySelector('.nbp');
+    p.style.setProperty('--fx', `${(r.left + r.width / 2 - innerWidth / 2).toFixed(0)}px`);
+    p.style.setProperty('--fy', `${(r.top + r.height / 2 - innerHeight / 2).toFixed(0)}px`);
+  };
   $('nb').addEventListener('click', () => {
+    aim();
     nbo.hidden = false;
     sizeCv();
     beep(520, 0.05, 'triangle', 0.04);

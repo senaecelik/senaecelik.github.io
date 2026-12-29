@@ -477,7 +477,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .nbo:not([hidden]){display:grid;position:fixed;inset:0;z-index:40;place-items:center;background:#000000b3;animation:nbfade .25s ease both}
   .nbo{perspective:1600px}
   .nbo.out{animation:nbfade .3s ease reverse both}.nbo.out .nbp{animation:nbshut .3s ease-in both}
-  .nbp{position:relative;container-type:inline-size;width:min(1120px,94vw,calc(86vh * 1.5));aspect-ratio:1248/832;background:url(/img/notebook.webp?v=4) center/100% 100% no-repeat;border-radius:10px;box-shadow:0 40px 90px -20px #000;color:#2a2622;transform-origin:0% 60%;animation:nbzoom .55s cubic-bezier(.2,.8,.2,1) both}
+  .nbp{position:relative;container-type:inline-size;width:min(1120px,94vw,calc(86vh * 1.5));aspect-ratio:1248/832;background:url(/img/notebook.webp?v=4) center/100% 100% no-repeat;border-radius:10px;box-shadow:0 40px 90px -20px #000;color:#2a2622;transform-origin:50% 50%;animation:nbzoom .6s cubic-bezier(.2,.8,.2,1) both}
   .nbd{position:absolute;left:16.6%;top:13.6%;width:67.4%;height:73.4%;cursor:crosshair;touch-action:none;border-radius:6px;outline:0}
   .nbd:focus-visible{outline:2px solid #d6f54a;outline-offset:3px}
   .nbt{position:absolute;left:50%;bottom:1.4%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#000000b3;color:#fff}
@@ -488,8 +488,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .nbs:focus-visible,.nbw:focus-visible,.nbclr:focus-visible{outline:2px solid #d6f54a;outline-offset:2px}
   .nbx{position:absolute;right:1.2cqw;top:1.2cqw;width:38px;height:38px;border-radius:50%;font-size:26px;line-height:1;color:#fff;background:#00000099;cursor:pointer}.nbx:hover{background:#000000cc}
   @keyframes nbfade{from{opacity:0}to{opacity:1}}
-  @keyframes nbzoom{0%{opacity:0;transform:translateY(34vh) scale(.35) rotateY(-75deg)}60%{opacity:1}100%{opacity:1;transform:none}}
-  @keyframes nbshut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(34vh) scale(.35) rotateY(-75deg)}}
+  @keyframes nbzoom{0%{opacity:0;transform:translate(var(--fx,0px),var(--fy,34vh)) scale(.22)}50%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes nbshut{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--fx,0px),var(--fy,34vh)) scale(.22)}}
 }
 @media(prefers-reduced-motion:reduce){.nbp,.nbo,.steam b,.hs.nb>i,.hs.ph-hs>i,.lamp>i,.lglow{animation:none!important}.steam{display:none!important}}
 
