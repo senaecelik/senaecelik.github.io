@@ -612,8 +612,9 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   function fit() {
     if (!mq.matches) { ph.style.removeProperty('--pk'); return; }
     const vw = innerWidth, vh = innerHeight;
-    const k = Math.min(vw / 2000, vh / 1125);
-    const px = (vw - 2000 * k) / 2, py = (vh - 1125 * k) / 2;
+    const k = Math.min(Math.max(vw / 2000, vh / 1333), vh / 1120);
+    const px = (vw - 2000 * k) / 2;
+    const py = Math.min(0, Math.max(vh - 1333 * k, vh / 2 - 715 * k));
     ph.style.setProperty('--pk', k.toFixed(4));
     ph.style.setProperty('--px', `${px.toFixed(1)}px`);
     ph.style.setProperty('--py', `${py.toFixed(1)}px`);
