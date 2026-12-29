@@ -419,7 +419,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* IDE window */
 .studio,.ph,.scr{display:contents}
-.ph .bg,.glare,.lamp,.hs,.nbo,.flash,.scr .bw,.mdock,.mlock{display:none}
+.bgx,.steam,.ph .bg,.glare,.lamp,.hs,.nbo,.flash,.scr .bw,.mdock,.mlock{display:none}
 .bw{display:flex;flex-direction:column;width:100%;height:100%;background:var(--bwbg,#fff);color:var(--bwink,#1d1d1f);font:400 16px/1.55 H,system-ui,sans-serif}
 :root:not([data-theme=light]) .bw{--bwbg:#1c1c1e;--bwink:#ececf0;--bwmute:#9a9aa3;--bwline:#ffffff1c;--bwbar:#2a2a2d;--bwchip:#ffffff14}
 :root[data-theme=light] .bw{--bwmute:#6c6c74;--bwline:#0000001a;--bwbar:#ececee;--bwchip:#0000000d}
@@ -446,7 +446,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .stage:before{display:none}
   .studio{display:block;position:fixed;inset:0;overflow:clip;z-index:0;background:#0f0f0e;transition:background .9s}:root[data-theme=light] .studio{background:#b9b7ad}
   .ph{display:block;position:absolute;left:0;top:0;width:2000px;height:1125px;transform-origin:0 0;transform:translate(var(--px,0),var(--py,0)) scale(var(--pk,.8))}
-  .ph .bg{display:block;position:absolute;inset:0;width:2000px;height:1125px;user-select:none;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50px,#000 calc(100% - 50px),transparent),linear-gradient(180deg,transparent,#000 50px,#000 calc(100% - 50px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 50px,#000 calc(100% - 50px),transparent),linear-gradient(180deg,transparent,#000 50px,#000 calc(100% - 50px),transparent);mask-composite:intersect}
+  .bgx{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:blur(28px);user-select:none;pointer-events:none;z-index:0}
+  .bgx.d{opacity:0;transition:opacity .9s}:root[data-theme=light] .bgx.d{opacity:1}
+  .ph .bg{display:block;position:absolute;inset:0;width:2000px;height:1125px;user-select:none;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent),linear-gradient(180deg,transparent,#000 10px,#000 calc(100% - 10px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent),linear-gradient(180deg,transparent,#000 10px,#000 calc(100% - 10px),transparent);mask-composite:intersect}
   .scr{display:block;position:absolute;left:443px;top:167px;width:664px;height:585px;overflow:hidden;border-radius:9px;background:#000}
   .glare{display:none}
   .ph .bg.d{opacity:0;transition:opacity .9s}
@@ -468,18 +470,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .mdock button{position:relative;flex:none;width:34px;height:34px;border-radius:10px;cursor:pointer;transform-origin:50% 100%;transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
   .mdock button:hover,.mdock button:focus-visible{transform:scale(1.55) translateY(-3px);z-index:2}
   .mdock button:hover+button,.mdock button:has(+button:hover){transform:scale(1.22)}
-  .mi{display:grid;place-items:center;width:100%;height:100%;border-radius:10px;box-shadow:0 2px 6px #0006}
-  .mi svg{width:20px;height:20px;fill:#fff;stroke:none}.mi svg.brand{fill:#fff}
-  .k-finder .mi{background:#2F8CFF}.k-finder .mi svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .k-chrome .mi{background:#fff}.k-chrome .mi svg{fill:#4285F4}
-  .k-xcode .mi{background:#147EFB}.k-cursor .mi{background:#111}.k-claude .mi{background:#D97757}.k-figma .mi{background:#1E1E1E}.k-github .mi{background:#24292F}
-  .k-settings .mi{background:#8E8E93}.k-launchpad .mi{background:#E9E9EE}.k-safari .mi{background:#1E90FF}.k-mail .mi{background:#2F8CFF}.k-notes .mi{background:#FFD43B}.k-trash .mi{background:#9AA0A6}
-  .k-settings .mi svg,.k-launchpad .mi svg,.k-safari .mi svg,.k-mail .mi svg,.k-notes .mi svg,.k-trash .mi svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .k-launchpad .mi svg,.k-notes .mi svg{stroke:#2b2d31}
-  .k-cal .mi{background:#fff;flex-direction:column;gap:0}.k-cal .mi b{font:700 8px/1 H,system-ui,sans-serif;color:#E5484D;text-transform:uppercase;display:block}.k-cal .mi u{text-decoration:none;font:600 17px/1 H,system-ui,sans-serif;color:#1d1d1f;display:block}
+  .mi{display:block;width:100%;height:100%;border-radius:22%;box-shadow:0 2px 6px #0006}.mi img{display:block;width:100%;height:100%;border-radius:22%;pointer-events:none}
   .dsep{width:1px;height:30px;align-self:center;background:#ffffff55;margin:0 3px}
   .mdock button.wob{animation:wob .5s ease}@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}}
-  .k-sim .mi{background:#555B63}.k-sim .mi svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .mdock em{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:3px 9px;border-radius:7px;background:#000000cc;color:#fff;font:600 13px H,system-ui,sans-serif;font-style:normal;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
   .mdock button:hover em,.mdock button:focus-visible em{opacity:1}
   .mdock button.on:after{content:"";position:absolute;left:50%;bottom:-6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff}
@@ -499,6 +492,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .lamp{display:block;position:absolute;left:0px;top:262px;width:300px;height:285px;border-radius:50%;z-index:1;cursor:pointer}
   .lamp>i{position:absolute;left:55%;top:82%;width:26px;height:26px;margin:-13px;border-radius:50%;border:2px solid #FFD9A0;opacity:.8;animation:lp 2.2s ease-out infinite}
   .lamp:hover i,.lamp:focus-visible i{opacity:1;border-color:#fff}
+  .hs.nb>i{position:absolute;left:50%;top:46%;width:26px;height:26px;margin:-13px;border-radius:50%;border:2px solid #fff;opacity:.8;animation:lp 2.2s ease-out infinite;pointer-events:none}
+  :root[data-theme=light] .hs.nb>i{border-color:#2b2d31}
+  .steam{position:absolute;left:250px;top:700px;width:110px;height:170px;pointer-events:none;z-index:1}
+  .steam b{position:absolute;bottom:0;left:40px;width:26px;height:90px;border-radius:50%;background:radial-gradient(ellipse,#fff9 0,#fff0 70%);filter:blur(7px);opacity:0;animation:stm 4.2s ease-in infinite}
+  .steam b:nth-child(2){left:20px;animation-delay:1.4s;animation-duration:4.8s}.steam b:nth-child(3){left:58px;animation-delay:2.7s;animation-duration:4.5s}
+  @keyframes stm{0%{opacity:0;transform:translate(0,30px) scale(.6)}25%{opacity:.5}100%{opacity:0;transform:translate(14px,-120px) scale(1.5,1.8)}}
   @keyframes lp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
   :root[data-theme=light] .lamp i{border-color:#2b2d31}
   .win,.hint{display:none}
