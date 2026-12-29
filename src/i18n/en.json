@@ -714,6 +714,23 @@
         "writing": "Writing",
         "contact": "Contact"
       }
+    },
+    "nbp": {
+      "title": "my path",
+      "m1": "Mathematics",
+      "m1d": "2015–2020",
+      "m2a": "Flutter",
+      "m2b": "developer",
+      "m3": "MSc",
+      "m3d": "ongoing",
+      "flag": "goals",
+      "goals": "goals",
+      "g1": "Senior Flutter engineer",
+      "g2": "Open-source contributions",
+      "g3": "Writing and talks",
+      "g4": "Master's thesis",
+      "g5": "Mentoring",
+      "dep": "deployed!"
     }
   },
   "store": {

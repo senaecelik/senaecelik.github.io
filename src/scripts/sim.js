@@ -686,7 +686,11 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   };
   const nbClose = () => { shut(); $('nb').focus({ preventScroll: true }); };
   const nbd = nbo.querySelector('.nbd');
-  $('nbh-bug').addEventListener('click', () => { nbd.classList.toggle('fixed'); beep(nbd.classList.contains('fixed') ? 880 : 330, 0.07, 'sine', 0.04); });
+  nbo.querySelectorAll('.nbg').forEach((b) => b.addEventListener('click', () => {
+    const on = nbd.classList.toggle('c' + b.dataset.g);
+    b.setAttribute('aria-pressed', String(on));
+    beep(on ? 880 : 330, 0.07, 'sine', 0.04);
+  }));
   $('nbh-rk').addEventListener('click', () => {
     if (nbd.classList.contains('go')) return;
     nbd.classList.add('go');
@@ -701,7 +705,7 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   };
   $('nb').addEventListener('click', () => {
     aim();
-    nbd.classList.remove('fixed', 'go');
+    nbd.classList.remove('go');
     nbo.hidden = false;
     beep(520, 0.05, 'triangle', 0.04);
     $('nbx').focus({ preventScroll: true });
