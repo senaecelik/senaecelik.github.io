@@ -471,6 +471,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .mdock button:hover,.mdock button:focus-visible{transform:scale(1.55) translateY(-3px);z-index:2}
   .mdock button:hover+button,.mdock button:has(+button:hover){transform:scale(1.22)}
   .mi{display:block;width:100%;height:100%;border-radius:22%;box-shadow:0 2px 6px #0006}.mi img{display:block;width:100%;height:100%;border-radius:22%;pointer-events:none}
+  .mi.cal{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#fff,#f1f1f3);border-radius:22%}.mi.cal b{font:700 7.5px/1 H,system-ui,sans-serif;color:#E5484D;text-transform:uppercase;letter-spacing:.02em;display:block;margin-top:1px}.mi.cal u{text-decoration:none;font:500 19px/1 H,system-ui,sans-serif;color:#1d1d1f;display:block}
   .dsep{width:1px;height:30px;align-self:center;background:#ffffff55;margin:0 3px}
   .mdock button.wob{animation:wob .5s ease}@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}}
   .mdock em{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:3px 9px;border-radius:7px;background:#000000cc;color:#fff;font:600 13px H,system-ui,sans-serif;font-style:normal;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}

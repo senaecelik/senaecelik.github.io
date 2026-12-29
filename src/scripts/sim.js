@@ -670,6 +670,9 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     ml.addEventListener('click', open);
   }
   const dk = $('mdock');
+  const cn = new Date();
+  $('cal-d').textContent = new Intl.DateTimeFormat(CTX.locale, { weekday: 'short' }).format(cn).replace('.', '');
+  $('cal-n').textContent = String(cn.getDate());
 
   const dkSet = (b) => { dk.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); };
   dk.addEventListener('click', (e) => {
@@ -687,7 +690,6 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     else if (k === 'xcode') ide.card([0, 1], 'Xcode');
     else if (k === 'launchpad') { if (locked) unlock(); else goHome(); }
     else if (k === 'settings') openFromCli('settings');
-    else if (k === 'mail') openFromCli('contact');
     else if (k === 'cal') ide.exp();
     else if (k === 'notes') $('nb').click();
     else if (k === 'cursor') ide.card([5], 'Cursor');
