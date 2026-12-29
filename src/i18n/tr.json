@@ -714,6 +714,23 @@
         "writing": "Yazılar",
         "contact": "İletişim"
       }
+    },
+    "nbp": {
+      "title": "yolculuk",
+      "m1": "Matematik",
+      "m1d": "2015–2020",
+      "m2a": "Flutter",
+      "m2b": "geliştirici",
+      "m3": "Yüksek lisans",
+      "m3d": "devam ediyor",
+      "flag": "hedefler",
+      "goals": "hedefler",
+      "g1": "Kıdemli Flutter mühendisi",
+      "g2": "Açık kaynağa katkı",
+      "g3": "Teknik yazı ve konuşma",
+      "g4": "Yüksek lisans tezi",
+      "g5": "Mentorluk",
+      "dep": "yayında!"
     }
   },
   "store": {
