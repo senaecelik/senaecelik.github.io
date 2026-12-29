@@ -670,6 +670,9 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     ml.addEventListener('click', open);
   }
   const dk = $('mdock');
+  const cn = new Date();
+  $('cal-d').textContent = new Intl.DateTimeFormat(CTX.locale, { weekday: 'short' }).format(cn);
+  $('cal-n').textContent = String(cn.getDate());
   const dkSet = (b) => { dk.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); };
   dk.addEventListener('click', (e) => {
     const b = e.target.closest('[data-dk]');
@@ -680,14 +683,17 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     b.classList.add('bounce');
     beep(460, 0.04, 'triangle', 0.03);
     dkSet(b);
-    if (k === 'finder') ide.info();
+    if (k === 'finder' || k === 'safari') ide.info();
     else if (k === 'chrome') ide.medium();
     else if (k === 'xcode') ide.card([0, 1], 'Xcode');
-    else if (k === 'sim') { if (locked) unlock(); else goHome(); }
+    else if (k === 'launchpad') { if (locked) unlock(); else goHome(); }
+    else if (k === 'settings') openFromCli('settings');
+    else if (k === 'mail') openFromCli('contact');
+    else if (k === 'cal') ide.exp();
+    else if (k === 'notes') $('nb').click();
     else if (k === 'cursor') ide.card([5], 'Cursor');
     else if (k === 'claude') ide.card([5], 'Claude');
-    else if (k === 'figma') ide.card([6], 'Figma');
-    else if (k === 'github') openFromCli('projects');
+    else if (k === 'trash') { b.classList.remove('wob'); void b.offsetWidth; b.classList.add('wob'); b.classList.remove('on'); }
   });
   const flash = $('flash');
   $('lamp').addEventListener('click', () => {
