@@ -661,9 +661,13 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     let seen = false;
     try { seen = sessionStorage.getItem('mlock') === '1'; } catch (e) {}
     if (seen) ml.hidden = true;
+    const scrEl = d.querySelector('.scr');
+    const wide = matchMedia('(min-width:1260px)').matches;
+    if (!ml.hidden && wide) { scrEl?.setAttribute('inert', ''); setTimeout(() => ml.focus({ preventScroll: true }), 50); }
     const open = () => {
       if (ml.hidden) return;
       try { sessionStorage.setItem('mlock', '1'); } catch (e) {}
+      d.querySelector('.scr')?.removeAttribute('inert');
       ml.classList.add('out');
       beep(560, 0.05, 'triangle', 0.04);
       setTimeout(() => { ml.hidden = true; ml.classList.remove('out'); }, reduce ? 0 : 520);
