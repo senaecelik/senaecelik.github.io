@@ -1,5 +1,5 @@
 ---
-const V = '3';
+const V = '4';
 import Base from '../layouts/Base.astro';
 import tr from '../i18n/tr.json';
 import en from '../i18n/en.json';
@@ -13,12 +13,13 @@ const home = lang === 'tr' ? '/' : '/en/';
 const year = new Date().getFullYear();
 const mark = (s: string, tag = 'u') => s.replace(/\{([^}]+)\}/g, `<${tag}>$1</${tag}>`);
 
+const excerpt = (h: string) => h.replace(/<(h[1-6]|figure|pre|blockquote|li)[^>]*>.*?<\/\1>/gs, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 190);
+const fmtDate = (iso: string) => new Intl.DateTimeFormat(c.home.locale, { month: 'short', year: 'numeric' }).format(new Date(iso));
 const posts = await getPosts();
 const repos = await getRepos();
 const mediumIndex = posts.map((p) => ({ id: p.id, title: p.title, date: p.date, url: p.url }));
 const ctxData = {
   ...c.ctx,
-  mac: c.mac,
   locale: c.home.locale,
   site: {
     name: 'Sena Ercihan Çelik',
@@ -87,26 +88,65 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
       <span class="tl3"><i></i><i></i><i></i></span><b>{c.sim.window.split(' — ')[0]}</b> — {c.sim.window.split(' — ')[1]}
     </div>
 
-    <div class="studio"><img class="bgx n" src={`/img/desk-night.webp?v=${V}`} alt="" aria-hidden="true" /><img class="bgx d" src={`/img/desk-day.webp?v=${V}`} alt="" aria-hidden="true" loading="lazy" /><div class="ph" id="ph">
-      <img class="bg n" src={`/img/desk-night.webp?v=${V}`} alt="" width="2000" height="1333" decoding="async" />
-      <img class="bg d" src={`/img/desk-day.webp?v=${V}`} alt="" width="2000" height="1333" decoding="async" loading="lazy" />
-        <div class="scr">
-    <section class="bw" aria-label="Browser">
-      <div class="bw-bar"><span class="tl3"><i></i><i></i><i></i></span><span class="bw-nav" aria-hidden="true">‹ ›</span><div class="bw-url"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="bw-url">senaecelik.github.io</span></div></div>
-      <div class="bw-body" id="bw-body" tabindex="0"></div>
+    <div class="studio"><img class="bgx n" src={`/img/room-night.webp?v=${V}`} alt="" aria-hidden="true" /><img class="bgx d" src={`/img/room-day.webp?v=${V}`} alt="" aria-hidden="true" loading="lazy" /><div class="ph pre" id="ph">
+      <img class="bg n" src={`/img/room-night.webp?v=${V}`} alt="" width="2000" height="1333" decoding="async" />
+      <img class="bg d" src={`/img/room-day.webp?v=${V}`} alt="" width="2000" height="1333" decoding="async" loading="lazy" />
+      <i class="lglow" aria-hidden="true"></i>
+      <section class="site" id="site" aria-label={c.bw.siteLabel}>
+        <header class="st-nav">
+          <b class="st-logo">Sena Ercihan Çelik</b>
+          <nav aria-label={c.bw.skip}>{c.nav.map((n) => <a href={`#s-${n.id}`} data-s={n.id}>{n.label}</a>)}</nav>
+        </header>
+        <div class="st-body" id="st-body" tabindex="0">
+          <section class="st-hero" id="s-about">
+            <p class="st-eyebrow">{c.hero.eyebrow}</p>
+            <p class="st-name">Sena Ercihan Çelik</p>
+            <p class="st-lead" set:html={mark(c.about.lead, 'em')} />
+            {c.about.paragraphs.map((t) => <p class="st-p">{t}</p>)}
+            <div class="st-cta">
+              {c.links.map((l) => <a class="st-btn" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
+              <a class="st-btn alt" href={c.resume.path}>{c.resume.link}</a>
+            </div>
+          </section>
+          <section class="st-sec" id="s-experience">
+            <h2>{c.experience.title}</h2>
+            <div class="st-tl">{c.experience.items.map((e) => <article><small>{e.period}</small><h3>{e.title}</h3><p>{e.text}</p></article>)}</div>
+            <h3 class="st-h3">{c.experience.education.label}</h3>
+            <div class="st-grid">{c.experience.education.items.map((t) => { const [a, b] = t.split(' — '); return <article class="st-card"><h4>{a}</h4>{b && <p>{b}</p>}</article>; })}</div>
+            <h3 class="st-h3">{c.skills.title}</h3>
+            <div class="st-skills">{c.skills.items.map((g) => <div><h4>{g.title}</h4><ul class="st-chips">{g.text.split(/,\s*(?![^()]*\))/).map((x) => <li>{x}</li>)}</ul></div>)}</div>
+            <h3 class="st-h3">{c.profile.certTitle}</h3>
+            <div class="st-grid">{c.profile.certs.map((x) => <article class="st-card"><h4>{x.title}</h4><p>{x.sub}</p></article>)}</div>
+            <h3 class="st-h3">{c.profile.menTitle}</h3>
+            <div class="st-grid">{c.profile.mentoring.map((m) => <article class="st-card"><small>{m.period}</small><h4>{m.title}</h4><p>{m.text}</p></article>)}</div>
+          </section>
+          <section class="st-sec" id="s-projects">
+            <h2>{c.projects.title}</h2>
+            {c.projects.groups.map((g) => (
+              <div><h3 class="st-h3">{g.name}</h3><div class="st-grid">{g.items.map((it) => <article class="st-card"><h4>{it.title}</h4><p>{it.text}</p>{it.tech && <small>{it.tech}</small>}</article>)}</div></div>
+            ))}
+            <h3 class="st-h3">GitHub</h3>
+            <ul class="st-repos">{repos.map((r) => <li><a href={r.url} target="_blank" rel="noopener" data-repo={r.name} title={r.description}>{r.name}{r.language && <small>{r.language}</small>}</a></li>)}</ul>
+          </section>
+          <section class="st-sec" id="s-writing">
+            <h2>{c.writing.title}</h2>
+            <div class="st-posts">{posts.map((p) => <a class="st-post" href={p.url} target="_blank" rel="noopener" data-pid={p.id}><small>{fmtDate(p.date)} · {p.min} dk</small><h4>{p.title}</h4><p>{excerpt(p.html)}…</p><span>{c.bw.readOn} ↗</span></a>)}</div>
+          </section>
+          <section class="st-sec st-end" id="s-contact">
+            <h2>{c.contact.title}</h2>
+            <p><a class="st-mail" href={`mailto:${c.contact.email}`}>{c.contact.email}</a></p>
+            <div class="st-cta">{c.links.map((l) => <a class="st-btn" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div>
+          </section>
+        </div>
+      </section>
       <div hidden><div id="log" aria-live="off"></div><form id="cli" autocomplete="off"><input id="cli-in" type="text" aria-label={c.cli.placeholder} /></form></div>
-    </section>
-        <i class="glare"></i>
-      </div>
       <button type="button" class="hs nb" id="nb" aria-label={c.bw.nb} title={c.bw.nb}><i></i><span class="tg">{c.bw.tagNb}</span></button>
+      <button type="button" class="hs ph-hs" id="phs" aria-label={c.bw.phone} title={c.bw.phone}><i></i><span class="tg">{c.bw.tagPhone}</span></button>
+      <button type="button" class="hs fig" id="fig" aria-label="Harry"></button>
       <div class="steam" aria-hidden="true"><b></b><b></b><b></b></div>
       <button type="button" class="lamp" id="lamp" aria-label={c.bw.lamp} title={c.bw.lamp}><i></i><span class="tg"><b>{c.bw.tagLamp}</b><u class="lsw"><s></s></u></span></button>
-      <button type="button" class="mlock" id="mlock" aria-label={c.bw.mlk}>
-        <span class="ml-t" id="ml-time"></span><span class="ml-d" id="ml-date"></span>
-        <span class="ml-av" aria-hidden="true">SÇ</span><b class="ml-n">Sena Ercihan Çelik</b>
-        <span class="ml-p"><span set:html={ic('lock')} />{c.bw.mlk}</span>
-      </button>
       <i class="flash" id="flash" aria-hidden="true"></i>
+      <div class="pscrim" id="pscrim" aria-hidden="true"></div>
     <div class="rig" id="rig">
       <div class="phone" id="phone" data-toast-reload={c.sim.reloading} data-toast-done={c.sim.reloaded}>
         <div class="glass" id="glass" data-names={JSON.stringify({ ...names, home: lang === 'tr' ? 'Ana ekran' : 'Home' })}>

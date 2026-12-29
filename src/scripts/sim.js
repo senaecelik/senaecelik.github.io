@@ -1,6 +1,5 @@
-import { createBrowser } from './browser.js';
+import { createSite } from './site.js';
 import { setVolume, beep } from './audio.js';
-import { initMac } from './macos.js';
 const d = document;
 const root = d.documentElement;
 const $ = (id) => d.getElementById(id);
@@ -78,17 +77,10 @@ function logLine(msg) {
 
 // browser window on the monitor: a readable page that follows the phone
 const CTX = JSON.parse(($('ctx-data') || { textContent: '{}' }).textContent);
-const ide = createBrowser(CTX.site, CTX, reduce);
+const ide = createSite(reduce);
 function ctxFor(id) { ide.show(locked && !id ? 'lock' : id || 'home'); }
 const fdate = (iso, o) => (iso ? new Intl.DateTimeFormat(CTX.locale, o).format(new Date(iso)) : '');
-const hoverPick = (e) => {
-  const r = e.target.closest && e.target.closest('#app-projects [data-repo]');
-  if (r) { ide.pick('repo', r.dataset.repo); return; }
-  const a = e.target.closest && e.target.closest('#app-writing [data-pid]');
-  if (a) ide.pick('post', a.dataset.pid);
-};
-d.addEventListener('pointerover', hoverPick);
-d.addEventListener('focusin', hoverPick);
+
 ctxFor(null);
 
 // apps
@@ -605,11 +597,14 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   }),
 );
 
-// desk photo: fit the 2000x1125 scene to the viewport; lamp = theme switch
+// desk photo: fit the 2000x1333 scene to the viewport; lamp = theme switch; phone = prop that opens
 (() => {
   const ph = $('ph');
   if (!ph) return;
   const mq = matchMedia('(min-width:1260px)');
+  const rig = $('rig'), scrim = $('pscrim'), phs = $('phs');
+  const PX = 1563, PY = 870; // phone prop centre in scene space
+  let open = false;
   function fit() {
     if (!mq.matches) { ph.style.removeProperty('--pk'); return; }
     const vw = innerWidth, vh = innerHeight;
@@ -620,9 +615,41 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     ph.style.setProperty('--pk', k.toFixed(4));
     ph.style.setProperty('--px', `${px.toFixed(1)}px`);
     ph.style.setProperty('--py', `${py.toFixed(1)}px`);
+    const cx = 1000, cy = top + visH / 2;
+    ph.style.setProperty('--rx', `${(cx - 180).toFixed(1)}px`);
+    ph.style.setProperty('--ry', `${(cy - 370).toFixed(1)}px`);
+    ph.style.setProperty('--cx', `${(PX - cx).toFixed(1)}px`);
+    ph.style.setProperty('--cy', `${(PY - cy).toFixed(1)}px`);
+    ph.style.setProperty('--sc', Math.min(1.35, (visH * 0.9) / (740 * 0.88)).toFixed(3));
   }
   fit();
   addEventListener('resize', fit);
+
+  // phone prop
+  rig.setAttribute('inert', '');
+  const close = d.createElement('button');
+  close.type = 'button'; close.className = 'pclose'; close.textContent = '×'; close.setAttribute('aria-label', CTX.site.bw.nbx || 'Close');
+  rig.appendChild(close);
+  const setPhone = (on) => {
+    if (open === on) return;
+    open = on;
+    ph.classList.toggle('po', on);
+    if (on) {
+      rig.removeAttribute('inert');
+      if (locked) unlock(true);
+      beep(520, 0.05, 'triangle', 0.04);
+      setTimeout(() => close.focus({ preventScroll: true }), reduce ? 0 : 500);
+    } else {
+      rig.setAttribute('inert', '');
+      beep(300, 0.05, 'triangle', 0.04);
+      phs.focus({ preventScroll: true });
+    }
+  };
+  phs.addEventListener('click', () => setPhone(true));
+  scrim.addEventListener('click', () => setPhone(false));
+  close.addEventListener('click', () => setPhone(false));
+
+  // notebook overlay
   const nbo = $('nbo');
   const shut = () => {
     if (reduce) { nbo.hidden = true; return; }
@@ -648,41 +675,13 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   });
   $('nbx').addEventListener('click', nbClose);
   nbo.addEventListener('click', (e) => { if (e.target === nbo) nbClose(); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !nbo.hidden) { e.stopPropagation(); nbClose(); } }, true);
-  let relock = () => {};
-  const ml = $('mlock');
-  if (ml) {
-    const tm = $('ml-time'), dt = $('ml-date');
-    const tick2 = () => {
-      const n = new Date();
-      tm.textContent = new Intl.DateTimeFormat(CTX.locale, { hour: '2-digit', minute: '2-digit', hour12: false }).format(n);
-      dt.textContent = new Intl.DateTimeFormat(CTX.locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(n);
-    };
-    tick2();
-    setInterval(tick2, 15000);
-    let seen = false;
-    try { seen = sessionStorage.getItem('mlock') === '1'; } catch (e) {}
-    if (seen) ml.hidden = true;
-    const scrEl = d.querySelector('.scr');
-    const wide = matchMedia('(min-width:1260px)').matches;
-    if (!ml.hidden && wide) { scrEl?.setAttribute('inert', ''); setTimeout(() => ml.focus({ preventScroll: true }), 50); }
-    const open = () => {
-      if (ml.hidden) return;
-      try { sessionStorage.setItem('mlock', '1'); } catch (e) {}
-      d.querySelector('.scr')?.removeAttribute('inert');
-      ml.classList.add('out');
-      beep(560, 0.05, 'triangle', 0.04);
-      setTimeout(() => { ml.hidden = true; ml.classList.remove('out'); }, reduce ? 0 : 520);
-      if (locked) unlock();
-    };
-    relock = () => { try { sessionStorage.removeItem('mlock'); } catch (e) {} ml.hidden = false; ml.classList.remove('out'); d.querySelector('.scr')?.setAttribute('inert', ''); ml.focus({ preventScroll: true }); };
-    ml.addEventListener('click', open);
-  }
-  $('onleft-btn')?.addEventListener('click', () => ide.info());
-  let macOn = false;
-  const startMac = () => { if (macOn || !mq.matches) return; macOn = true; initMac({ ph, ide, CTX, root, relock, reduce }); };
-  startMac();
-  mq.addEventListener('change', startMac);
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!nbo.hidden) { e.stopPropagation(); nbClose(); }
+    else if (open) { e.stopPropagation(); setPhone(false); }
+  }, true);
+
+  // lamp = theme switch
   const flash = $('flash');
   $('lamp').addEventListener('click', () => {
     setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
@@ -693,4 +692,29 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     beep(root.dataset.theme === 'light' ? 380 : 620, 0.06, 'square', 0.04);
     setTimeout(() => beep(root.dataset.theme === 'light' ? 250 : 880, 0.05, 'square', 0.035), 70);
   });
+
+  // little figure: sparkles
+  $('fig').addEventListener('click', (e) => {
+    [660, 784, 988, 1318].forEach((f, i) => setTimeout(() => beep(f, 0.08, 'sine', 0.03), i * 70));
+    if (reduce) return;
+    const r = ph.getBoundingClientRect(), k = r.width / 2000, x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+    for (let i = 0; i < 12; i++) {
+      const s = d.createElement('i'); s.className = 'sp-st';
+      const a = (Math.PI * 2 * i) / 12 + Math.random() * 0.4, m = 50 + Math.random() * 60;
+      s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.setProperty('--dx', Math.cos(a) * m + 'px'); s.style.setProperty('--dy', Math.sin(a) * m - 30 + 'px');
+      ph.appendChild(s); setTimeout(() => s.remove(), 950);
+    }
+  });
+
+  // opening sequence + gentle mouse pan
+  let seen = false;
+  try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (e) {}
+  setTimeout(() => ph.classList.remove('pre'), reduce ? 0 : seen ? 150 : 700);
+  if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    let raf = 0, tx = 0, ty = 0;
+    addEventListener('pointermove', (e) => {
+      tx = (e.clientX / innerWidth - 0.5) * -14; ty = (e.clientY / innerHeight - 0.5) * -8;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; ph.style.setProperty('--ox', tx.toFixed(1) + 'px'); ph.style.setProperty('--oy', ty.toFixed(1) + 'px'); });
+    }, { passive: true });
+  }
 })();
