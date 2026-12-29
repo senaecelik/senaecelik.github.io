@@ -683,7 +683,38 @@
     "nbThick": "Kalın uç",
     "nbClear": "Sayfayı sil",
     "nbBug": "Böceği düzelt",
-    "nbRocket": "Roketi fırlat"
+    "nbRocket": "Roketi fırlat",
+    "tagKb": "Terminal",
+    "tagMs": "Fare",
+    "kb": "Klavye — terminali aç",
+    "ms": "Fare — siteyi gezdir",
+    "termTitle": "terminal",
+    "termClose": "Terminali kapat",
+    "termIn": "komut yaz, örn. help",
+    "term": {
+      "hi": "Merhaba! Komutları görmek için help yaz.",
+      "help": [
+        "help · bu liste",
+        "hakkimda · deneyim · projeler · yazilar · iletisim",
+        "github · linkedin · medium · bağlantıyı açar",
+        "tema dark|light · clear · exit",
+        "whoami"
+      ],
+      "whoami": "Sena Ercihan Çelik — Flutter Developer | Mobile Software Engineer",
+      "go": "{x} bölümüne gidiliyor…",
+      "open": "açılıyor → {x}",
+      "nf": "komut bulunamadı: {cmd} (help yaz)",
+      "themeU": "kullanım: tema dark|light",
+      "sudo": "izin verildi → iletişim bölümüne gidiliyor",
+      "bye": "görüşürüz!",
+      "lines": {
+        "about": "Biraz benden",
+        "experience": "Deneyim",
+        "projects": "Projeler",
+        "writing": "Yazılar",
+        "contact": "İletişim"
+      }
+    }
   },
   "store": {
     "sub": "Geliştirdiğim mobil uygulamalar. Google Play'de açılır.",

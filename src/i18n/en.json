@@ -683,7 +683,38 @@
     "nbThick": "Thick tip",
     "nbClear": "Clear page",
     "nbBug": "Fix the bug",
-    "nbRocket": "Launch the rocket"
+    "nbRocket": "Launch the rocket",
+    "tagKb": "Terminal",
+    "tagMs": "Mouse",
+    "kb": "Keyboard — open the terminal",
+    "ms": "Mouse — tour the site",
+    "termTitle": "terminal",
+    "termClose": "Close terminal",
+    "termIn": "type a command, e.g. help",
+    "term": {
+      "hi": "Hello! Type help to see the commands.",
+      "help": [
+        "help · this list",
+        "about · experience · projects · writing · contact",
+        "github · linkedin · medium · opens the link",
+        "theme dark|light · clear · exit",
+        "whoami"
+      ],
+      "whoami": "Sena Ercihan Çelik — Flutter Developer | Mobile Software Engineer",
+      "go": "going to {x}…",
+      "open": "opening → {x}",
+      "nf": "command not found: {cmd} (type help)",
+      "themeU": "usage: theme dark|light",
+      "sudo": "permission granted → going to contact",
+      "bye": "see you!",
+      "lines": {
+        "about": "About",
+        "experience": "Experience",
+        "projects": "Projects",
+        "writing": "Writing",
+        "contact": "Contact"
+      }
+    }
   },
   "store": {
     "sub": "Mobile apps I have built. Opens on Google Play.",
