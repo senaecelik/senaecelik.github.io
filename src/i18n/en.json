@@ -724,6 +724,12 @@
         "icon": "/img/apps/mia-med.webp"
       },
       {
+        "name": "Mia-Med Health",
+        "desc": "Comprehensive health management app",
+        "url": "https://play.google.com/store/apps/details?id=com.miateknoloji.miaMedHealth",
+        "icon": "/img/apps/mia-med-health.webp"
+      },
+      {
         "name": "TOBB ETÜ Health",
         "desc": "Comprehensive health management app",
         "url": "https://play.google.com/store/apps/details?id=com.miateknoloji.health.tobbetu",
