@@ -710,9 +710,78 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   nbo.addEventListener('click', (e) => { if (e.target === nbo) nbClose(); });
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (!nbo.hidden) { e.stopPropagation(); nbClose(); }
+    if (!term.hidden) { e.stopPropagation(); closeTerm(); }
+    else if (!nbo.hidden) { e.stopPropagation(); nbClose(); }
     else if (open) { e.stopPropagation(); setPhone(false); }
   }, true);
+
+  // keyboard = little terminal on the monitor
+  const term = $('term'), tout = $('tm-out'), tin = $('tm-i');
+  const TB = CTX.site.bw, T = TB.term;
+  const tsay = (html, cls) => { const r = d.createElement('div'); if (cls) r.className = cls; r.innerHTML = html; tout.appendChild(r); tout.scrollTop = tout.scrollHeight; };
+  const openTerm = () => {
+    term.hidden = false;
+    if (!tout.children.length) tsay(esc(T.hi), 'm');
+    beep(620, 0.05, 'square', 0.03);
+    setTimeout(() => tin.focus({ preventScroll: true }), 30);
+  };
+  const closeTerm = () => { term.hidden = true; $('kb').focus({ preventScroll: true }); beep(300, 0.05, 'triangle', 0.04); };
+  const SEC = { about: 'about', hakkimda: 'about', hakkında: 'about', experience: 'experience', deneyim: 'experience', projects: 'projects', projeler: 'projects', writing: 'writing', yazilar: 'writing', yazılar: 'writing', contact: 'contact', iletisim: 'contact', iletişim: 'contact' };
+  const trun = (raw) => {
+    const [c0, a0] = raw.trim().split(/\s+/), cmd = (c0 || '').toLowerCase(), arg = (a0 || '').toLowerCase();
+    const links = JSON.parse($('stage').dataset.links || '[]');
+    const ext = (label) => { const l = links.find((x) => x.label === label); if (l) { tsay(esc(T.open.replace('{x}', label)), 'm'); window.open(l.url, '_blank', 'noopener'); } };
+    if (cmd === 'help' || cmd === '?') T.help.forEach((l) => tsay(esc(l), 'm'));
+    else if (SEC[cmd]) {
+      const id = SEC[cmd];
+      tsay(esc(T.go.replace('{x}', T.lines[id])), 'm');
+      if (id === 'writing') (CTX.posts || []).slice(0, 5).forEach((x) => tsay('· ' + esc(x.title), 'm'));
+      if (id === 'contact') tsay(esc($('stage').dataset.hireEmail || ''), 'm');
+      ide.go(id);
+      setTimeout(closeTerm, reduce ? 0 : 900);
+    }
+    else if (cmd === 'github') ext('GitHub');
+    else if (cmd === 'linkedin') ext('LinkedIn');
+    else if (cmd === 'medium') ext('Medium');
+    else if (cmd === 'whoami') tsay(esc(T.whoami));
+    else if (cmd === 'clear') tout.innerHTML = '';
+    else if (cmd === 'theme' || cmd === 'tema') (arg === 'dark' || arg === 'light') ? setTheme(arg) : tsay(esc(T.themeU), 'e');
+    else if (cmd === 'sudo') { tsay(esc(T.sudo), 'm'); ide.go('contact'); setTimeout(closeTerm, reduce ? 0 : 900); }
+    else if (cmd === 'exit' || cmd === 'quit') { tsay(esc(T.bye), 'm'); setTimeout(closeTerm, reduce ? 0 : 400); }
+    else tsay(esc(T.nf.replace('{cmd}', cmd)), 'e');
+  };
+  $('tm-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = tin.value.trim(); tin.value = '';
+    if (!raw) return;
+    tsay('<i>$</i>' + esc(raw), 'c');
+    trun(raw);
+  });
+  tin.addEventListener('keydown', () => beep(780 + Math.random() * 260, 0.018, 'square', 0.012));
+  $('kb').addEventListener('click', openTerm);
+  $('tm-x').addEventListener('click', closeTerm);
+
+  // mouse = guided tour of the site (a cursor clicks the next menu item)
+  const vcur = $('vcur'), siteEl = $('site');
+  let tour = 0, tourT = 0;
+  $('ms').addEventListener('click', () => {
+    const links = [...siteEl.querySelectorAll('.st-nav a[data-s]')];
+    if (!links.length) return;
+    const a = links[tour++ % links.length];
+    const pr = ph.getBoundingClientRect(), k = pr.width / 2000, r = a.getBoundingClientRect();
+    const x = (r.left + r.width * 0.55 - pr.left) / k, y = (r.top + r.height * 0.6 - pr.top) / k;
+    vcur.classList.add('on');
+    vcur.style.transform = `translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;
+    beep(520, 0.03, 'square', 0.02);
+    clearTimeout(tourT);
+    setTimeout(() => {
+      const rip = d.createElement('i'); rip.className = 'vrip'; rip.style.left = x.toFixed(0) + 'px'; rip.style.top = y.toFixed(0) + 'px';
+      ph.appendChild(rip); setTimeout(() => rip.remove(), 700);
+      beep(300, 0.04, 'square', 0.03);
+      a.click();
+    }, reduce ? 0 : 800);
+    tourT = setTimeout(() => vcur.classList.remove('on'), reduce ? 400 : 2600);
+  });
 
   // lamp = theme switch
   const flash = $('flash');
