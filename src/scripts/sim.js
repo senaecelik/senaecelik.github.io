@@ -608,9 +608,10 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   function fit() {
     if (!mq.matches) { ph.style.removeProperty('--pk'); return; }
     const vw = innerWidth, vh = innerHeight;
-    const k = Math.min(vw / 2000, vh / 1150);
+    // cover the window; never crop the lamp/figure sideways (>=1900 scene px wide) or the notebook (>=1100 tall)
+    const k = Math.min(Math.max(vw / 2000, vh / 1333), vw / 1900, vh / 1100);
     const visH = vh / k;
-    const top = visH >= 1150 ? Math.min(Math.max(715 - visH / 2, 0), Math.max(0, 1333 - visH)) : 140;
+    const top = visH >= 1333 ? (1333 - visH) / 2 : Math.max(0, Math.min(140, 1333 - visH));
     const px = (vw - 2000 * k) / 2, py = -top * k;
     ph.style.setProperty('--pk', k.toFixed(4));
     ph.style.setProperty('--px', `${px.toFixed(1)}px`);
@@ -641,6 +642,7 @@ logLine(`locale = ${locale.replace('-', '_')}`);
       setTimeout(() => close.focus({ preventScroll: true }), reduce ? 0 : 500);
     } else {
       rig.setAttribute('inert', '');
+      doLock();
       beep(300, 0.05, 'triangle', 0.04);
       phs.focus({ preventScroll: true });
     }
@@ -649,8 +651,46 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   scrim.addEventListener('click', () => setPhone(false));
   close.addEventListener('click', () => setPhone(false));
 
-  // notebook overlay
-  const nbo = $('nbo');
+  // notebook = sketchpad
+  const nbo = $('nbo'), cv = $('nbc'), cx = cv.getContext('2d');
+  const tools = nbo.querySelector('.nbt');
+  let ink = '#1f2a44', wd = 2.4, drawing = false, lx = 0, ly2 = 0;
+  const saveSketch = () => { try { sessionStorage.setItem('sketch', cv.toDataURL('image/png')); } catch (e) {} };
+  const sizeCv = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+    if (!w || (cv.width === w && cv.height === h)) return;
+    const old = cv.width ? cv.toDataURL() : sessionStorage.getItem('sketch');
+    cv.width = w; cv.height = h;
+    cx.lineCap = cx.lineJoin = 'round';
+    if (old) { const im = new Image(); im.onload = () => cx.drawImage(im, 0, 0, w, h); im.src = old; }
+  };
+  const pt = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  cv.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    drawing = true; cv.setPointerCapture(e.pointerId);
+    [lx, ly2] = pt(e);
+    cx.strokeStyle = ink; cx.lineWidth = wd * (cv.width / cv.getBoundingClientRect().width);
+    cx.beginPath(); cx.moveTo(lx, ly2); cx.lineTo(lx + 0.01, ly2); cx.stroke();
+    e.preventDefault();
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!drawing) return;
+    const [x, y] = pt(e);
+    cx.strokeStyle = ink;
+    cx.beginPath(); cx.moveTo(lx, ly2); cx.lineTo(x, y); cx.stroke();
+    lx = x; ly2 = y;
+  });
+  const endDraw = () => { if (drawing) { drawing = false; saveSketch(); } };
+  cv.addEventListener('pointerup', endDraw);
+  cv.addEventListener('pointercancel', endDraw);
+  tools.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.c) { ink = b.dataset.c; tools.querySelectorAll('[data-c]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }
+    else if (b.dataset.w) { wd = +b.dataset.w; tools.querySelectorAll('[data-w]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }
+    else if (b.dataset.clear !== undefined) { cx.clearRect(0, 0, cv.width, cv.height); try { sessionStorage.removeItem('sketch'); } catch (er) {} beep(260, 0.06, 'triangle', 0.04); }
+  });
   const shut = () => {
     if (reduce) { nbo.hidden = true; return; }
     nbo.classList.add('out');
@@ -659,20 +699,12 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   };
   const nbClose = () => { shut(); $('nb').focus({ preventScroll: true }); };
   $('nb').addEventListener('click', () => {
-    const ps = CTX.posts || [], half = Math.ceil(ps.length / 2);
-    const li = (x, i) => `<li><button type="button" data-p="${esc(x.id)}"><span>${esc(x.title)}</span><em>${i + 1} · ${esc(fdate(x.date, { month: 'short', year: 'numeric' }))}</em></button></li>`;
-    $('nbl').innerHTML = ps.slice(0, half).map((x, i) => li(x, i)).join('');
-    $('nbl2').innerHTML = ps.slice(half).map((x, i) => li(x, i + half)).join('');
     nbo.hidden = false;
+    sizeCv();
     beep(520, 0.05, 'triangle', 0.04);
-    nbo.querySelector('button[data-p]')?.focus({ preventScroll: true });
+    cv.focus({ preventScroll: true });
   });
-  nbo.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-p]');
-    if (!b) return;
-    ide.pick('post', b.dataset.p);
-    shut();
-  });
+  addEventListener('resize', () => { if (!nbo.hidden) sizeCv(); });
   $('nbx').addEventListener('click', nbClose);
   nbo.addEventListener('click', (e) => { if (e.target === nbo) nbClose(); });
   addEventListener('keydown', (e) => {
