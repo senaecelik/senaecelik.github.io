@@ -648,7 +648,10 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   addEventListener('resize', fit);
 
   // phone prop
-  rig.setAttribute('inert', '');
+  // the phone is only a closed desk prop on the wide stage; below that it is the whole screen
+  const syncInert = () => { if (!mq.matches || open) rig.removeAttribute('inert'); else rig.setAttribute('inert', ''); };
+  syncInert();
+  mq.addEventListener('change', () => { syncInert(); fit(); });
   const close = d.createElement('button');
   close.type = 'button'; close.className = 'pclose'; close.textContent = '×'; close.setAttribute('aria-label', CTX.site.bw.nbx || 'Close');
   rig.appendChild(close);
@@ -662,7 +665,7 @@ logLine(`locale = ${locale.replace('-', '_')}`);
       beep(520, 0.05, 'triangle', 0.04);
       setTimeout(() => close.focus({ preventScroll: true }), reduce ? 0 : 500);
     } else {
-      rig.setAttribute('inert', '');
+      syncInert();
       doLock();
       beep(300, 0.05, 'triangle', 0.04);
       phs.focus({ preventScroll: true });
