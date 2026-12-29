@@ -608,10 +608,10 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   function fit() {
     if (!mq.matches) { ph.style.removeProperty('--pk'); return; }
     const vw = innerWidth, vh = innerHeight;
-    // cover the window; never crop the lamp/figure sideways (>=1900 scene px wide) or the notebook (>=1100 tall)
-    const k = Math.min(Math.max(vw / 2000, vh / 1333), vw / 1900, vh / 1100);
+    // always cover the window (crop the bottom instead of leaving bars); only very extreme shapes keep bars
+    const k = Math.min(Math.max(vw / 2000, vh / 1333), vw / 1900, vh / 850);
     const visH = vh / k;
-    const top = visH >= 1333 ? (1333 - visH) / 2 : Math.max(0, Math.min(140, 1333 - visH));
+    const top = visH >= 1333 ? (1333 - visH) / 2 : Math.max(0, Math.min(130, 1333 - visH));
     const px = (vw - 2000 * k) / 2, py = -top * k;
     ph.style.setProperty('--pk', k.toFixed(4));
     ph.style.setProperty('--px', `${px.toFixed(1)}px`);
