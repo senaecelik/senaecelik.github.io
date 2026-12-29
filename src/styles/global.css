@@ -435,7 +435,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .ph .rig{position:absolute;left:var(--rx,820px);top:var(--ry,300px);width:360px;height:740px;margin:0;display:block;transform-origin:50% 50%;transform:scale(var(--sc,1));transition:transform .8s cubic-bezier(.2,.85,.2,1),opacity .45s,visibility 0s;z-index:6}
   .ph:not(.po) .rig{transform:translate(var(--cx,0px),var(--cy,0px)) perspective(1100px) rotateY(-5deg) rotate(3.2deg) scale(.425);pointer-events:none;transition:transform .55s cubic-bezier(.5,0,.8,.4)}
   .ph:not(.po) .rig .phone{background:none;box-shadow:none}.ph:not(.po) .rig .phone:before,.ph:not(.po) .rig .phone:after{display:none}
-  .ph:not(.po) .rig .glass{filter:brightness(.92)}.ph:not(.po) .rig .pclose{display:none}
+  .ph.panning .rig{transition:none!important}.ph:not(.po) .rig .glass{filter:brightness(.92)}.ph:not(.po) .rig .pclose{display:none}
   @keyframes dkb{0%,100%{transform:translateY(0)}35%{transform:translateY(-20px)}65%{transform:translateY(-4px)}}
   .hs{display:block;position:absolute;border-radius:14px;cursor:pointer;z-index:2;transition:background .2s,box-shadow .2s}.hs:hover,.hs:focus-visible{background:#ffffff1c;box-shadow:0 0 0 2px #ffffff66}
   .tg{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#000000b3;color:#fff;font:600 15px H,system-ui,sans-serif;white-space:nowrap;pointer-events:none;transition:background .2s,transform .2s}
@@ -478,14 +478,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .nbo{perspective:1600px}
   .nbo.out{animation:nbfade .3s ease reverse both}.nbo.out .nbp{animation:nbshut .3s ease-in both}
   .nbp{position:relative;container-type:inline-size;width:min(1120px,94vw,calc(86vh * 1.5));aspect-ratio:1248/832;background:url(/img/notebook.webp?v=4) center/100% 100% no-repeat;border-radius:10px;box-shadow:0 40px 90px -20px #000;color:#2a2622;transform-origin:50% 50%;animation:nbzoom .6s cubic-bezier(.2,.8,.2,1) both}
-  .nbd{position:absolute;left:16.6%;top:13.6%;width:67.4%;height:73.4%;cursor:crosshair;touch-action:none;border-radius:6px;outline:0}
-  .nbd:focus-visible{outline:2px solid #d6f54a;outline-offset:3px}
-  .nbt{position:absolute;left:50%;bottom:1.4%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#000000b3;color:#fff}
-  .nbs{width:22px;height:22px;border-radius:50%;background:var(--c);border:2px solid #fff6;cursor:pointer}.nbs[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #0008}
-  .nbw{width:30px;height:26px;border-radius:8px;display:grid;place-items:center;cursor:pointer}.nbw i{display:block;width:16px;height:var(--h);border-radius:3px;background:#fff}.nbw[aria-pressed=true]{background:#ffffff33}
-  .nbsep{width:1px;height:20px;background:#fff4}
-  .nbclr{font:600 13px H,system-ui,sans-serif;color:#fff;padding:5px 10px;border-radius:999px;cursor:pointer}.nbclr:hover{background:#ffffff26}
-  .nbs:focus-visible,.nbw:focus-visible,.nbclr:focus-visible{outline:2px solid #d6f54a;outline-offset:2px}
+  .nbd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.92;mix-blend-mode:multiply}
   .nbx{position:absolute;right:1.2cqw;top:1.2cqw;width:38px;height:38px;border-radius:50%;font-size:26px;line-height:1;color:#fff;background:#00000099;cursor:pointer}.nbx:hover{background:#000000cc}
   @keyframes nbfade{from{opacity:0}to{opacity:1}}
   @keyframes nbzoom{0%{opacity:0;transform:translate(var(--fx,0px),var(--fy,34vh)) scale(.22)}50%{opacity:1}100%{opacity:1;transform:none}}
