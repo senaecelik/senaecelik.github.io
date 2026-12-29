@@ -666,7 +666,9 @@
     "nbx": "Kapat",
     "tagLamp": "Lamba",
     "tagNb": "Defter",
-    "mlk": "Giriş yapmak için tıkla"
+    "mlk": "Giriş yapmak için tıkla",
+    "onleft": "Deneyim, eğitim ve yetkinliklerin tamamı soldaki pencerede.",
+    "onleftBtn": "Soldaki pencerede aç"
   },
   "store": {
     "sub": "Geliştirdiğim mobil uygulamalar. Google Play'de açılır.",

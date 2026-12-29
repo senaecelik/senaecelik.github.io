@@ -666,7 +666,9 @@
     "nbx": "Close",
     "tagLamp": "Lamp",
     "tagNb": "Notebook",
-    "mlk": "Click to log in"
+    "mlk": "Click to log in",
+    "onleft": "Experience, education and skills are in the window on the left.",
+    "onleftBtn": "Open in the left window"
   },
   "store": {
     "sub": "Mobile apps I have built. Opens on Google Play.",

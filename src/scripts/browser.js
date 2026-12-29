@@ -15,7 +15,7 @@ export function createBrowser(S, D, reduce) {
   const profile = () => `<h2 class="bh1">${esc(S.name)}</h2><p class="br">${esc(S.role)}</p>
     <h2>${esc(S.tabs[0])}</h2>${S.exp.map((e) => `<div class="bit"><b>${esc(e.title)}</b><span>${esc(e.period)}</span><p>${esc(e.text)}</p></div>`).join('')}
     <h2>${esc(S.tabs[1])}</h2>${S.edu.map((e) => `<div class="bit"><b>${esc(e[0])}</b><p>${esc(e[1] || '')}</p></div>`).join('')}
-    <h2>${esc(S.tabs[2])}</h2>${S.skills.map((k) => `<div class="bit"><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div>`).join('')}`;
+    <h2>${esc(S.tabs[2])}</h2>${S.skills.map((k) => `<div class="bit"><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div>`).join('')}${S.men && S.men.length ? `<h2>${esc(S.menTitle)}</h2>` + S.men.map((e) => `<div class="bit"><b>${esc(e.title)}</b><span>${esc(e.period)}</span><p>${esc(e.text)}</p></div>`).join('') : ''}${S.certs && S.certs.length ? `<h2>${esc(S.certTitle)}</h2>` + S.certs.map((e) => `<div class="bit"><b>${esc(e.title)}</b><p>${esc(e.sub)}</p></div>`).join('') : ''}`;
   const repoDetail = (r) => `<div class="bsel"><h2>${esc(r.name)}</h2><p>${esc(r.desc || '')}</p><dl class="bkv"><dt>${esc(D.gh.lang)}</dt><dd>${esc(r.lang || '—')}</dd><dt>${esc(D.gh.stars)}</dt><dd>${r.stars}</dd><dt>${esc(D.gh.updated)}</dt><dd>${esc(fdate(r.pushed, { day: 'numeric', month: 'long', year: 'numeric' }))}</dd></dl><a class="bl" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(T.openRepo)}</a></div>`;
   const projects = () => {
     const repos = D.repos || [];
@@ -39,8 +39,8 @@ export function createBrowser(S, D, reduce) {
   const all = () => `<h2 class="bh1">${esc(S.name)}</h2><p class="br">${esc(S.role)}</p><p class="bl0">${esc(S.lead)}</p>${S.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${links}
     <h2>${esc(S.tabs[0])}</h2>${S.exp.map((e) => `<div class="bit"><b>${esc(e.title)}</b><span>${esc(e.period)}</span><p>${esc(e.text)}</p></div>`).join('')}
     <h2>${esc(S.tabs[1])}</h2>${S.edu.map((e) => `<div class="bit"><b>${esc(e[0])}</b><p>${esc(e[1] || '')}</p></div>`).join('')}
-    <h2>${esc(S.tabs[2])}</h2>${S.skills.map((k) => `<div class="bit"><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div>`).join('')}
-    <h2>${esc(T.email)}</h2><dl class="bkv"><dt>${esc(T.email)}</dt><dd><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></dd></dl>`;
+    <h2>${esc(S.tabs[2])}</h2>${S.skills.map((k) => `<div class="bit"><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div>`).join('')}${S.men && S.men.length ? `<h2>${esc(S.menTitle)}</h2>` + S.men.map((e) => `<div class="bit"><b>${esc(e.title)}</b><span>${esc(e.period)}</span><p>${esc(e.text)}</p></div>`).join('') : ''}${S.certs && S.certs.length ? `<h2>${esc(S.certTitle)}</h2>` + S.certs.map((e) => `<div class="bit"><b>${esc(e.title)}</b><p>${esc(e.sub)}</p></div>`).join('') : ''}
+    <h2>${esc(T.email)}</h2><dl class="bkv"><dd><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></dd></dl>`;
   let view = 'info', cardIdx = [], cardTitle = '';
   const PAGES = { home: [all] };
   function render(id) {

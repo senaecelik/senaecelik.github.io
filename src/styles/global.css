@@ -483,6 +483,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .lamp>i{position:absolute;left:55%;top:82%;width:26px;height:26px;margin:-13px;border-radius:50%;border:2px solid #FFD9A0;opacity:.8;animation:lp 2.2s ease-out infinite}
   .lamp:hover i,.lamp:focus-visible i{opacity:1;border-color:#fff}
   .hs.nb .tg{bottom:auto;top:-16px}
+  #app-profile .lead,#app-profile .tabs,#app-profile .pan{display:none}
+  #app-profile .onleft{display:block;margin-top:18px;padding:16px;border-radius:16px;background:var(--pbg,#ffffff14);border:1px solid var(--pbd,#ffffff1f);font-size:14px;line-height:1.5}
+  #app-profile .onleft button{margin-top:10px;padding:8px 14px;border-radius:10px;background:#0A84FF;color:#fff;font:600 13px H,system-ui,sans-serif;cursor:pointer}
   .dlinks{display:flex;position:fixed;right:16px;bottom:12px;z-index:30;gap:4px;font:500 13px H,system-ui,sans-serif}
   .dlinks a{padding:5px 11px;border-radius:999px;background:#000000a6;color:#fff;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .dlinks a:hover,.dlinks a:focus-visible{background:#0A84FF}
@@ -497,6 +500,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .win,.hint{display:none}
   }
 
+.onleft{display:none}
 .nbo{display:none}
 @media(min-width:1260px){
   .nbo:not([hidden]){display:grid;position:fixed;inset:0;z-index:40;place-items:center;background:#000000b3;animation:nbfade .25s ease both}
