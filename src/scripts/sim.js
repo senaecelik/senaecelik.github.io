@@ -632,12 +632,15 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   };
   const nbClose = () => { shut(); $('nb').focus({ preventScroll: true }); };
   $('nb').addEventListener('click', () => {
-    $('nbl').innerHTML = (CTX.posts || []).map((x, i) => `<li><button type="button" data-p="${esc(x.id)}"><i>${i + 1}.</i><span>${esc(x.title)}</span><em>${esc(fdate(x.date, { month: 'short', year: 'numeric' }))}</em></button></li>`).join('');
+    const ps = CTX.posts || [], half = Math.ceil(ps.length / 2);
+    const li = (x, i) => `<li><button type="button" data-p="${esc(x.id)}"><span>${esc(x.title)}</span><em>${i + 1} · ${esc(fdate(x.date, { month: 'short', year: 'numeric' }))}</em></button></li>`;
+    $('nbl').innerHTML = ps.slice(0, half).map((x, i) => li(x, i)).join('');
+    $('nbl2').innerHTML = ps.slice(half).map((x, i) => li(x, i + half)).join('');
     nbo.hidden = false;
     beep(520, 0.05, 'triangle', 0.04);
     nbo.querySelector('button[data-p]')?.focus({ preventScroll: true });
   });
-  $('nbl').addEventListener('click', (e) => {
+  nbo.addEventListener('click', (e) => {
     const b = e.target.closest('[data-p]');
     if (!b) return;
     ide.pick('post', b.dataset.p);
