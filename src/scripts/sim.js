@@ -605,24 +605,45 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   const rig = $('rig'), scrim = $('pscrim'), phs = $('phs');
   const PX = 1563, PY = 870; // phone prop centre in scene space
   let open = false;
-  function fit() {
-    if (!mq.matches) { ph.style.removeProperty('--pk'); return; }
-    const vw = innerWidth, vh = innerHeight;
-    // always cover the window (crop the bottom instead of leaving bars); only very extreme shapes keep bars
-    const k = Math.min(Math.max(vw / 2000, vh / 1333), vw / 1900, vh / 850);
-    const visH = vh / k;
-    const top = visH >= 1333 ? (1333 - visH) / 2 : Math.max(0, Math.min(130, 1333 - visH));
-    const px = (vw - 2000 * k) / 2, py = -top * k;
-    ph.style.setProperty('--pk', k.toFixed(4));
-    ph.style.setProperty('--px', `${px.toFixed(1)}px`);
-    ph.style.setProperty('--py', `${py.toFixed(1)}px`);
+  let view = null, cur = 0, tgt = 0;
+  function apply() {
+    if (!view) return;
+    const { k, visH, lo, hi, vw } = view;
+    const top = visH >= 1333 ? (1333 - visH) / 2 : lo + (hi - lo) * cur;
+    ph.style.setProperty('--px', `${((vw - 2000 * k) / 2).toFixed(1)}px`);
+    ph.style.setProperty('--py', `${(-top * k).toFixed(1)}px`);
     const cx = 1000, cy = top + visH / 2;
     ph.style.setProperty('--rx', `${(cx - 180).toFixed(1)}px`);
     ph.style.setProperty('--ry', `${(cy - 370).toFixed(1)}px`);
     ph.style.setProperty('--cx', `${(PX - cx).toFixed(1)}px`);
     ph.style.setProperty('--cy', `${(PY - cy).toFixed(1)}px`);
-    ph.style.setProperty('--sc', Math.min(1.35, (visH * 0.9) / (740 * 0.88)).toFixed(3));
   }
+  function fit() {
+    if (!mq.matches) { ph.style.removeProperty('--pk'); view = null; return; }
+    const vw = innerWidth, vh = innerHeight;
+    // always cover the window; the mouse moves the view up and down over the cropped part
+    const k = Math.min(Math.max(vw / 2000, vh / 1333), vw / 1900, vh / 850);
+    const visH = vh / k;
+    view = { k, visH, vw, lo: Math.max(0, Math.min(100, 1333 - visH)), hi: Math.max(0, 1333 - visH) };
+    ph.style.setProperty('--pk', k.toFixed(4));
+    ph.style.setProperty('--sc', Math.min(1.35, (visH * 0.9) / (740 * 0.88)).toFixed(3));
+    apply();
+  }
+  let panRaf = 0;
+  const panStep = () => {
+    panRaf = 0;
+    if (!view) return;
+    cur = reduce ? tgt : cur + (tgt - cur) * 0.09;
+    if (Math.abs(tgt - cur) < 0.002) cur = tgt; else panRaf = requestAnimationFrame(panStep);
+    ph.classList.add('panning');
+    apply();
+    if (!panRaf) requestAnimationFrame(() => ph.classList.remove('panning'));
+  };
+  addEventListener('pointermove', (e) => {
+    if (!view || e.pointerType === 'touch' || ph.classList.contains('po') || !$('nbo').hidden) return;
+    tgt = Math.min(1, Math.max(0, (e.clientY / innerHeight - 0.12) / 0.76));
+    if (!panRaf) panRaf = requestAnimationFrame(panStep);
+  }, { passive: true });
   fit();
   addEventListener('resize', fit);
 
@@ -651,46 +672,8 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   scrim.addEventListener('click', () => setPhone(false));
   close.addEventListener('click', () => setPhone(false));
 
-  // notebook = sketchpad
-  const nbo = $('nbo'), cv = $('nbc'), cx = cv.getContext('2d');
-  const tools = nbo.querySelector('.nbt');
-  let ink = '#1f2a44', wd = 2.4, drawing = false, lx = 0, ly2 = 0;
-  const saveSketch = () => { try { sessionStorage.setItem('sketch', cv.toDataURL('image/png')); } catch (e) {} };
-  const sizeCv = () => {
-    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-    const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
-    if (!w || (cv.width === w && cv.height === h)) return;
-    const old = cv.width ? cv.toDataURL() : sessionStorage.getItem('sketch');
-    cv.width = w; cv.height = h;
-    cx.lineCap = cx.lineJoin = 'round';
-    if (old) { const im = new Image(); im.onload = () => cx.drawImage(im, 0, 0, w, h); im.src = old; }
-  };
-  const pt = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
-  cv.addEventListener('pointerdown', (e) => {
-    if (e.button > 0) return;
-    drawing = true; cv.setPointerCapture(e.pointerId);
-    [lx, ly2] = pt(e);
-    cx.strokeStyle = ink; cx.lineWidth = wd * (cv.width / cv.getBoundingClientRect().width);
-    cx.beginPath(); cx.moveTo(lx, ly2); cx.lineTo(lx + 0.01, ly2); cx.stroke();
-    e.preventDefault();
-  });
-  cv.addEventListener('pointermove', (e) => {
-    if (!drawing) return;
-    const [x, y] = pt(e);
-    cx.strokeStyle = ink;
-    cx.beginPath(); cx.moveTo(lx, ly2); cx.lineTo(x, y); cx.stroke();
-    lx = x; ly2 = y;
-  });
-  const endDraw = () => { if (drawing) { drawing = false; saveSketch(); } };
-  cv.addEventListener('pointerup', endDraw);
-  cv.addEventListener('pointercancel', endDraw);
-  tools.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    if (b.dataset.c) { ink = b.dataset.c; tools.querySelectorAll('[data-c]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }
-    else if (b.dataset.w) { wd = +b.dataset.w; tools.querySelectorAll('[data-w]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }
-    else if (b.dataset.clear !== undefined) { cx.clearRect(0, 0, cv.width, cv.height); try { sessionStorage.removeItem('sketch'); } catch (er) {} beep(260, 0.06, 'triangle', 0.04); }
-  });
+  // notebook (fixed doodles, no drawing)
+  const nbo = $('nbo');
   const shut = () => {
     aim();
     if (reduce) { nbo.hidden = true; return; }
@@ -708,11 +691,9 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   $('nb').addEventListener('click', () => {
     aim();
     nbo.hidden = false;
-    sizeCv();
     beep(520, 0.05, 'triangle', 0.04);
-    cv.focus({ preventScroll: true });
+    $('nbx').focus({ preventScroll: true });
   });
-  addEventListener('resize', () => { if (!nbo.hidden) sizeCv(); });
   $('nbx').addEventListener('click', nbClose);
   nbo.addEventListener('click', (e) => { if (e.target === nbo) nbClose(); });
   addEventListener('keydown', (e) => {
@@ -753,7 +734,7 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
     let raf = 0, tx = 0, ty = 0;
     addEventListener('pointermove', (e) => {
-      tx = (e.clientX / innerWidth - 0.5) * -14; ty = (e.clientY / innerHeight - 0.5) * -8;
+      tx = (e.clientX / innerWidth - 0.5) * -14; ty = 0;
       if (!raf) raf = requestAnimationFrame(() => { raf = 0; ph.style.setProperty('--ox', tx.toFixed(1) + 'px'); ph.style.setProperty('--oy', ty.toFixed(1) + 'px'); });
     }, { passive: true });
   }
