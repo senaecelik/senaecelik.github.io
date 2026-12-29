@@ -419,7 +419,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* IDE window */
 .studio,.ph,.scr{display:contents}
-.bgx,.steam,.ph .bg,.glare,.lamp,.hs,.nbo,.flash,.scr .bw,.mdock,.mlock{display:none}
+.bgx,.steam,.ph .bg,.glare,.lamp,.hs,.nbo,.flash,.scr .bw,.mlock{display:none}
 .bw{display:flex;flex-direction:column;width:100%;height:100%;background:var(--bwbg,#fff);color:var(--bwink,#1d1d1f);font:400 16px/1.55 H,system-ui,sans-serif}
 :root:not([data-theme=light]) .bw{--bwbg:#1c1c1e;--bwink:#ececf0;--bwmute:#9a9aa3;--bwline:#ffffff1c;--bwbar:#2a2a2d;--bwchip:#ffffff14}
 :root[data-theme=light] .bw{--bwmute:#6c6c74;--bwline:#0000001a;--bwbar:#ececee;--bwchip:#0000000d}
@@ -453,7 +453,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .glare{display:none}
   .ph .bg.d{opacity:0;transition:opacity .9s}
   :root[data-theme=light] .ph .bg.d{opacity:1}
-  .ph .rig{position:absolute;left:1110px;top:90px;width:360px;height:740px;margin:0;display:block;transform-origin:50% 50%;transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--sc,.92));transition:transform .75s cubic-bezier(.2,.8,.2,1);z-index:3}
+  .ph .rig{position:absolute;left:1110px;top:50px;width:360px;height:740px;margin:0;display:block;transform-origin:50% 50%;transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--sc,.92));transition:transform .75s cubic-bezier(.2,.8,.2,1);z-index:3}
   .scr .bw{display:flex}
   .mlock:not([hidden]){display:flex;flex-direction:column;align-items:center;position:absolute;left:386px;top:110px;width:1228px;height:700px;z-index:6;color:#fff;cursor:pointer;background:#0b0c0e url(/img/lock-night.webp) center/100% 100% no-repeat;font-family:H,system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease}
   :root[data-theme=light] .mlock:not([hidden]){background-image:url(/img/lock-day.webp);color:#1d1d1f}
@@ -466,18 +466,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .ml-p{margin-top:12px;display:flex;align-items:center;gap:10px;font:500 22px H,system-ui,sans-serif;opacity:.85}
   .ml-p svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .mlock:hover .ml-p,.mlock:focus-visible .ml-p{opacity:1;text-decoration:underline}
-  .mdock{display:flex;align-items:flex-end;gap:5px;position:absolute;left:775px;top:756px;transform:translateX(-50%);height:52px;padding:6px 10px;border-radius:16px;background:#ffffff22;box-shadow:0 0 0 1px #ffffff33 inset;z-index:4}
-  .mdock button{position:relative;flex:none;width:34px;height:34px;border-radius:10px;cursor:pointer;transform-origin:50% 100%;transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
-  .mdock button:hover,.mdock button:focus-visible{transform:scale(1.55) translateY(-3px);z-index:2}
-  .mdock button:hover+button,.mdock button:has(+button:hover){transform:scale(1.22)}
-  .mi{display:block;width:100%;height:100%;border-radius:22%;box-shadow:0 2px 6px #0006}.mi img{display:block;width:100%;height:100%;border-radius:22%;pointer-events:none}
-  .mi.cal{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#fff,#f1f1f3);border-radius:22%}.mi.cal b{font:700 7.5px/1 H,system-ui,sans-serif;color:#E5484D;text-transform:uppercase;letter-spacing:.02em;display:block;margin-top:1px}.mi.cal u{text-decoration:none;font:500 19px/1 H,system-ui,sans-serif;color:#1d1d1f;display:block}
-  .dsep{width:1px;height:30px;align-self:center;background:#ffffff55;margin:0 3px}
-  .mdock button.wob{animation:wob .5s ease}@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}}
-  .mdock em{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:3px 9px;border-radius:7px;background:#000000cc;color:#fff;font:600 13px H,system-ui,sans-serif;font-style:normal;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
-  .mdock button:hover em,.mdock button:focus-visible em{opacity:1}
-  .mdock button.on:after{content:"";position:absolute;left:50%;bottom:-6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff}
-  .mdock button.bounce{animation:dkb .55s ease}
   @keyframes dkb{0%,100%{transform:translateY(0)}35%{transform:translateY(-20px)}65%{transform:translateY(-4px)}}
   .hs{display:block;position:absolute;border-radius:14px;cursor:pointer;z-index:2;transition:background .2s,box-shadow .2s}.hs:hover,.hs:focus-visible{background:#ffffff1c;box-shadow:0 0 0 2px #ffffff66}
   .tg{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#000000b3;color:#fff;font:600 15px H,system-ui,sans-serif;white-space:nowrap;pointer-events:none;transition:background .2s,transform .2s}

@@ -570,7 +570,7 @@ cliIn.addEventListener('keydown', (e) => {
 // fit + tilt
 function fit() {
   if (mobile()) { phone.style.removeProperty('--s'); return; }
-  if (matchMedia('(min-width:1260px)').matches) { phone.style.setProperty('--s', '0.97'); return; }
+  if (matchMedia('(min-width:1260px)').matches) { phone.style.setProperty('--s', '0.88'); return; }
   phone.style.setProperty('--s', Math.min(1.12, Math.max(0.5, (innerHeight - 68 - 96) / 760)).toFixed(3));
 }
 fit();
@@ -669,33 +669,6 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     };
     ml.addEventListener('click', open);
   }
-  const dk = $('mdock');
-  const cn = new Date();
-  $('cal-d').textContent = new Intl.DateTimeFormat(CTX.locale, { weekday: 'short' }).format(cn).replace('.', '');
-  $('cal-n').textContent = String(cn.getDate());
-
-  const dkSet = (b) => { dk.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); };
-  dk.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-dk]');
-    if (!b) return;
-    const k = b.dataset.dk;
-    b.classList.remove('bounce');
-    void b.offsetWidth;
-    b.classList.add('bounce');
-    beep(460, 0.04, 'triangle', 0.03);
-    dkSet(b);
-    if (k === 'finder') ide.info();
-    else if (k === 'safari') openFromCli('projects');
-    else if (k === 'chrome') ide.medium();
-    else if (k === 'xcode') ide.card([0, 1], 'Xcode');
-    else if (k === 'launchpad') { if (locked) unlock(); else goHome(); }
-    else if (k === 'settings') openFromCli('settings');
-    else if (k === 'cal') ide.exp();
-    else if (k === 'notes') $('nb').click();
-    else if (k === 'cursor') ide.card([5], 'Cursor');
-    else if (k === 'claude') ide.card([5], 'Claude');
-    else if (k === 'trash') { b.classList.remove('wob'); void b.offsetWidth; b.classList.add('wob'); b.classList.remove('on'); }
-  });
   const flash = $('flash');
   $('lamp').addEventListener('click', () => {
     setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
