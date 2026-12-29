@@ -44,7 +44,7 @@ export function createBrowser(S, D, reduce) {
   let view = 'info', cardIdx = [], cardTitle = '';
   const PAGES = { home: [all] };
   function render(id) {
-    body.innerHTML = view === 'card' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button><h2 class="bh1">${esc(cardTitle)}</h2>` + cardIdx.map((i) => `<div class="bit"><b>${esc(S.skills[i].title)}</b><p>${esc(S.skills[i].text)}</p></div>`).join('') : view === 'medium' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button>` + writing() : all();
+    body.innerHTML = view === 'exp' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button><h2 class="bh1">${esc(S.tabs[0])}</h2>` + S.exp.map((e) => `<div class="bit"><b>${esc(e.title)}</b><span>${esc(e.period)}</span><p>${esc(e.text)}</p></div>`).join('') : view === 'card' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button><h2 class="bh1">${esc(cardTitle)}</h2>` + cardIdx.map((i) => `<div class="bit"><b>${esc(S.skills[i].title)}</b><p>${esc(S.skills[i].text)}</p></div>`).join('') : view === 'medium' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button>` + writing() : all();
     body.scrollTop = 0;
     urlEl.textContent = view === 'medium' ? 'medium.com/@senaecelik' : 'senaecelik.github.io';
     cur = id;
@@ -69,7 +69,8 @@ export function createBrowser(S, D, reduce) {
     const r = e.target.closest('[data-r]'); if (r) { pick('repo', r.dataset.r); return; }
     const p = e.target.closest('[data-p]'); if (p) pick('post', p.dataset.p);
   });
+  function exp() { view = 'exp'; render(); }
   function card(idx, title) { view = 'card'; cardIdx = idx; cardTitle = title; render(); }
   function medium(on) { view = on === false ? 'info' : 'medium'; render(); }
-  return { show, pick(kind, key) { if (kind === 'post') { selPost = key; medium(); } }, medium, card, info() { view = 'info'; render(); }, pane() {}, reload() {} };
+  return { show, pick(kind, key) { if (kind === 'post') { selPost = key; medium(); } }, medium, card, exp, info() { view = 'info'; render(); }, pane() {}, reload() {} };
 }

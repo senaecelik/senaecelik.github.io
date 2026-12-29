@@ -94,15 +94,20 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
     </section>
         <i class="glare"></i>
       </div>
-      <nav class="mdock" id="mdock" aria-label="Dock">
+      <nav class="mdock" id="mdock" aria-label="App">
         <button type="button" data-dk="finder" class="k-finder" aria-label="Finder"><span class="mi" set:html={ic('smile')} /><em>Finder</em></button>
-        <button type="button" data-dk="chrome" class="k-chrome" aria-label="Chrome"><span class="mi" set:html={brand('googlechrome')} /><em>Chrome</em></button>
-        <button type="button" data-dk="xcode" class="k-xcode" aria-label="Xcode"><span class="mi" set:html={brand('xcode')} /><em>Xcode</em></button>
-        <button type="button" data-dk="sim" class="k-sim" aria-label="Simulator"><span class="mi" set:html={ic('smartphone')} /><em>Simulator</em></button>
+        <button type="button" data-dk="settings" class="k-settings" aria-label="App"><span class="mi" set:html={ic('settings')} /><em>{lang === 'tr' ? 'Ayarlar' : 'Settings'}</em></button>
+        <button type="button" data-dk="launchpad" class="k-launchpad" aria-label="Launchpad"><span class="mi" set:html={ic('layout-grid')} /><em>Launchpad</em></button>
+        <button type="button" data-dk="safari" class="k-safari" aria-label="Safari"><span class="mi" set:html={ic('compass')} /><em>Safari</em></button>
         <button type="button" data-dk="cursor" class="k-cursor" aria-label="Cursor"><span class="mi" set:html={brand('cursor')} /><em>Cursor</em></button>
+        <button type="button" data-dk="mail" class="k-mail" aria-label="App"><span class="mi" set:html={ic('mail')} /><em>{lang === 'tr' ? 'İletişim' : 'Contact'}</em></button>
+        <button type="button" data-dk="cal" class="k-cal" aria-label="App"><span class="mi"><b id="cal-d"></b><u id="cal-n"></u></span><em>{lang === 'tr' ? 'Takvim' : 'Calendar'}</em></button>
+        <button type="button" data-dk="xcode" class="k-xcode" aria-label="Xcode"><span class="mi" set:html={brand('xcode')} /><em>Xcode</em></button>
+        <button type="button" data-dk="chrome" class="k-chrome" aria-label="Chrome"><span class="mi" set:html={brand('googlechrome')} /><em>Chrome</em></button>
+        <button type="button" data-dk="notes" class="k-notes" aria-label="App"><span class="mi" set:html={ic('sticky-note')} /><em>{lang === 'tr' ? 'Notlar' : 'Notes'}</em></button>
         <button type="button" data-dk="claude" class="k-claude" aria-label="Claude"><span class="mi" set:html={brand('claude')} /><em>Claude</em></button>
-        <button type="button" data-dk="figma" class="k-figma" aria-label="Figma"><span class="mi" set:html={brand('figma')} /><em>Figma</em></button>
-        <button type="button" data-dk="github" class="k-github" aria-label="GitHub"><span class="mi" set:html={brand('github')} /><em>GitHub</em></button>
+        <i class="dsep" aria-hidden="true"></i>
+        <button type="button" data-dk="trash" class="k-trash" aria-label="Trash"><span class="mi" set:html={ic('trash-2')} /><em>{lang === 'tr' ? 'Çöp Sepeti' : 'Trash'}</em></button>
       </nav>
       <button type="button" class="hs nb" id="nb" aria-label={c.bw.nb} title={c.bw.nb}><span class="tg">{c.bw.tagNb}</span></button>
       <button type="button" class="lamp" id="lamp" aria-label={c.bw.lamp} title={c.bw.lamp}><i></i><span class="tg"><b>{c.bw.tagLamp}</b><u class="lsw"><s></s></u></span></button>
