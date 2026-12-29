@@ -614,7 +614,7 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     const vw = innerWidth, vh = innerHeight;
     const k = vw / 2000;
     const visH = vh / k;
-    const top = visH >= 1120 ? Math.min(Math.max(715 - visH / 2, 0), Math.max(0, 1333 - visH)) : 155;
+    const top = visH >= 1120 ? Math.min(Math.max(715 - visH / 2, 0), Math.max(0, 1333 - visH)) : Math.min(235, Math.max(150, 1240 - visH));
     const px = 0, py = -top * k;
     ph.style.setProperty('--pk', k.toFixed(4));
     ph.style.setProperty('--px', `${px.toFixed(1)}px`);
