@@ -180,7 +180,7 @@ export function initMac({ ph, ide, CTX, root, relock, reduce }) {
   const dockAct = { about: () => show(ide.info), cc: toggleCC, phone: () => setFront('rig'), browser: openWin, proj: () => show(ide.projects), contact: () => show(ide.contact), exp: () => show(ide.exp), medium: () => show(ide.medium), nb: () => d.getElementById('nb').click(), resume: () => go(CTX.site.r.path), trash: closeWin };
   DOCK.forEach(([cx, id]) => {
     const b = mk('button', 'dk mx'); b.type = 'button'; b.dataset.l = M.dock[id]; b.setAttribute('aria-label', M.dock[id]);
-    b.style.left = cx - 22 + 'px'; b.style.backgroundPosition = `${-(cx - 22)}px -911px`;
+    b.style.left = cx - 23 + 'px';
     b.addEventListener('click', () => {
       closeAll(); b.classList.remove('bn'); void b.offsetWidth; if (!reduce) b.classList.add('bn');
       beep(480, 0.04, 'triangle', 0.03); dockAct[id]();
