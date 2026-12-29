@@ -570,6 +570,7 @@ cliIn.addEventListener('keydown', (e) => {
 // fit + tilt
 function fit() {
   if (mobile()) { phone.style.removeProperty('--s'); return; }
+  if (matchMedia('(min-width:1260px)').matches) { phone.style.setProperty('--s', '0.97'); return; }
   phone.style.setProperty('--s', Math.min(1.12, Math.max(0.5, (innerHeight - 68 - 96) / 760)).toFixed(3));
 }
 fit();
@@ -611,12 +612,8 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   function fit() {
     if (!mq.matches) { ph.style.removeProperty('--pk'); return; }
     const vw = innerWidth, vh = innerHeight;
-    const kmin = Math.max(vw / 2000, vh / 1125);
-    const k = Math.max(kmin, Math.min(vw / 1850, vh / 1000));
-    const visW = vw / k, visH = vh / k;
-    const cx = Math.min(Math.max(1000, visW / 2), 2000 - visW / 2);
-    const cy = Math.min(Math.max(615, visH / 2), 1125 - visH / 2);
-    const px = -(cx - visW / 2) * k, py = -(cy - visH / 2) * k;
+    const k = Math.min(vw / 2000, vh / 1125);
+    const px = (vw - 2000 * k) / 2, py = (vh - 1125 * k) / 2;
     ph.style.setProperty('--pk', k.toFixed(4));
     ph.style.setProperty('--px', `${px.toFixed(1)}px`);
     ph.style.setProperty('--py', `${py.toFixed(1)}px`);
