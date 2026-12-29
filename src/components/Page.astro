@@ -74,11 +74,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
 <Base lang={lang}>
   <a class="skip" href="#glass">{c.ui.skip}</a>
 
-  <header class="site">
-    <div class="wrap">
-      <h1 class="logo-h"><a class="logo" href={home}><span class="seal" aria-hidden="true">SÇ</span>Sena Ercihan Çelik<span class="vh"> — Flutter Developer</span></a></h1>
-    </div>
-  </header>
+  <h1 class="vh">Sena Ercihan Çelik — Flutter Developer</h1>
 
   <main class="stage" id="stage" data-lang={lang} data-locale={c.home.locale} data-hello={c.sim.hello} data-cli={JSON.stringify(c.cli)} data-hire-email={c.contact.email} data-links={JSON.stringify(c.links)}>
     <div class="win" aria-hidden="true">
@@ -110,6 +106,11 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
       </nav>
       <button type="button" class="hs nb" id="nb" aria-label={c.bw.nb} title={c.bw.nb}><span class="tg">{c.bw.tagNb}</span></button>
       <button type="button" class="lamp" id="lamp" aria-label={c.bw.lamp} title={c.bw.lamp}><i></i><span class="tg"><b>{c.bw.tagLamp}</b><u class="lsw"><s></s></u></span></button>
+      <button type="button" class="mlock" id="mlock" aria-label={c.bw.mlk}>
+        <span class="ml-t" id="ml-time"></span><span class="ml-d" id="ml-date"></span>
+        <span class="ml-av" aria-hidden="true">SÇ</span><b class="ml-n">Sena Ercihan Çelik</b>
+        <span class="ml-p"><span set:html={ic('lock')} />{c.bw.mlk}</span>
+      </button>
       <i class="flash" id="flash" aria-hidden="true"></i>
     <div class="rig" id="rig">
       <div class="phone" id="phone" data-toast-reload={c.sim.reloading} data-toast-done={c.sim.reloaded}>
@@ -293,11 +294,6 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
     </div>
 
     </div></div>
-
-    <div class="ctrls">
-      <button type="button" id="c-lock" aria-label={c.sim.ctrl.lock} title={c.sim.ctrl.lock} set:html={ic('lock')} />
-      <button type="button" id="c-reload" class="hot" aria-label={c.sim.ctrl.reload} title={c.sim.ctrl.reload} set:html={ic('zap')} />
-    </div>
 
     <div class="nbo" id="nbo" hidden><div class="nbp" role="dialog" aria-modal="true" aria-label={c.bw.nbh}><button type="button" class="nbx" id="nbx" aria-label={c.bw.nbx}>×</button><h3>{c.bw.nbh}</h3><ol id="nbl"></ol></div></div>
 

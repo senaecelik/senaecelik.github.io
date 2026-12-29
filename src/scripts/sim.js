@@ -302,7 +302,6 @@ function doLock() {
   logLine('screen = lock');
 }
 $('unlock').addEventListener('click', () => unlock());
-$('c-lock').addEventListener('click', doLock);
 let ly = null;
 lock.addEventListener('pointerdown', (e) => { ly = e.clientY; });
 lock.addEventListener('pointerup', (e) => {
@@ -495,7 +494,7 @@ function boot() {
   void d.body.offsetWidth;
   d.body.classList.add('booted');
 }
-$('c-reload').addEventListener('click', () => {
+function hotReload() {
   const toast = $('toast');
   toast.textContent = phone.dataset.toastReload;
   toast.classList.add('show');
@@ -506,7 +505,7 @@ $('c-reload').addEventListener('click', () => {
   boot();
   setTimeout(() => { toast.textContent = phone.dataset.toastDone; logLine('ok'); }, 900);
   setTimeout(() => toast.classList.remove('show'), 2000);
-});
+}
 
 
 // interactive console
@@ -539,7 +538,7 @@ function run(raw) {
   else if (apps.includes(cmd) || alias[cmd]) openFromCli(appId(cmd));
   else if (cmd === 'home') reveal(() => { if (sheetOpen()) closeSheet(true); closeApp(); });
   else if (cmd === 'lock') doLock();
-  else if (cmd === 'reload') $('c-reload').click();
+  else if (cmd === 'reload') hotReload();
   else if (cmd === 'clear') logEl.innerHTML = '';
   else if (cmd === 'theme') (arg === 'dark' || arg === 'light') ? setTheme(arg) : say(esc(cli.themeUsage));
   else if (cmd === 'lang') (arg === 'tr' || arg === 'en') ? (arg === lang ? say('ok') : (location.href = arg === 'tr' ? '/' : '/en/')) : say(esc(cli.langUsage));
@@ -647,6 +646,29 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   $('nbx').addEventListener('click', nbClose);
   nbo.addEventListener('click', (e) => { if (e.target === nbo) nbClose(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !nbo.hidden) { e.stopPropagation(); nbClose(); } }, true);
+  const ml = $('mlock');
+  if (ml) {
+    const tm = $('ml-time'), dt = $('ml-date');
+    const tick2 = () => {
+      const n = new Date();
+      tm.textContent = new Intl.DateTimeFormat(CTX.locale, { hour: '2-digit', minute: '2-digit', hour12: false }).format(n);
+      dt.textContent = new Intl.DateTimeFormat(CTX.locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(n);
+    };
+    tick2();
+    setInterval(tick2, 15000);
+    let seen = false;
+    try { seen = sessionStorage.getItem('mlock') === '1'; } catch (e) {}
+    if (seen) ml.hidden = true;
+    const open = () => {
+      if (ml.hidden) return;
+      try { sessionStorage.setItem('mlock', '1'); } catch (e) {}
+      ml.classList.add('out');
+      beep(560, 0.05, 'triangle', 0.04);
+      setTimeout(() => { ml.hidden = true; ml.classList.remove('out'); }, reduce ? 0 : 520);
+      if (locked) unlock();
+    };
+    ml.addEventListener('click', open);
+  }
   const dk = $('mdock');
   const dkSet = (b) => { dk.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); };
   dk.addEventListener('click', (e) => {
