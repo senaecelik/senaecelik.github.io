@@ -11,8 +11,8 @@ export function createBrowser(S, D, reduce) {
   const links = `<div class="bls">${S.links.map(link).join('')}</div>`;
   let cur = '', selRepo = null, selPost = null, timer = 0;
 
-  const intro = () => `<h1>${esc(S.name)}</h1><p class="br">${esc(S.role)}</p><p class="bl0">${esc(S.lead)}</p>${S.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${links}`;
-  const profile = () => `<h1>${esc(S.name)}</h1><p class="br">${esc(S.role)}</p>
+  const intro = () => `<h2 class="bh1">${esc(S.name)}</h2><p class="br">${esc(S.role)}</p><p class="bl0">${esc(S.lead)}</p>${S.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${links}`;
+  const profile = () => `<h2 class="bh1">${esc(S.name)}</h2><p class="br">${esc(S.role)}</p>
     <h2>${esc(S.tabs[0])}</h2>${S.exp.map((e) => `<div class="bit"><b>${esc(e.title)}</b><span>${esc(e.period)}</span><p>${esc(e.text)}</p></div>`).join('')}
     <h2>${esc(S.tabs[1])}</h2>${S.edu.map((e) => `<div class="bit"><b>${esc(e[0])}</b><p>${esc(e[1] || '')}</p></div>`).join('')}
     <h2>${esc(S.tabs[2])}</h2>${S.skills.map((k) => `<div class="bit"><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div>`).join('')}`;
@@ -24,7 +24,7 @@ export function createBrowser(S, D, reduce) {
     repos.forEach((x) => { const k = x.lang || '—'; by[k] = (by[k] || 0) + 1; });
     const list = Object.entries(by).sort((a, b) => b[1] - a[1]);
     const mx = list.length ? list[0][1] : 1;
-    return `<h1>GitHub</h1><p class="br">${esc(D.gh.count.replace('{n}', repos.length))}</p>` + (r ? repoDetail(r) : `<p class="bl0">${esc(T.pickGh)}</p>`) +
+    return `<h2 class="bh1">GitHub</h2><p class="br">${esc(D.gh.count.replace('{n}', repos.length))}</p>` + (r ? repoDetail(r) : `<p class="bl0">${esc(T.pickGh)}</p>`) +
       `<h2>${esc(D.gh.langs)}</h2>${list.map(([k, n]) => `<div class="bbar"><span>${esc(k)}</span><u style="--w:${(n / mx) * 100}%"></u><em>${n}</em></div>`).join('')}
       <h2>${esc(T.repos)}</h2><div class="blist">${repos.map((x) => `<button type="button" data-r="${esc(x.name)}"${x.name === selRepo ? ' class="on"' : ''}>${esc(x.name)}</button>`).join('')}</div>`;
   };
@@ -32,11 +32,11 @@ export function createBrowser(S, D, reduce) {
     const posts = D.posts || [];
     const p = posts.find((x) => x.id === selPost) || null;
     const art = p ? `<article class="bsel"><h2>${esc(p.title)}</h2><p class="bmeta">${esc(fdate(p.date, { day: 'numeric', month: 'long', year: 'numeric' }))} · ${p.min} ${esc(D.md.min)}${p.cats && p.cats.length ? ' · ' + p.cats.slice(0, 4).map(esc).join(', ') : ''}</p><p>${esc(p.text || '')}…</p><a class="bl" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(T.readOn)}</a></article>` : `<p class="bl0">${esc(T.pickMd)}</p>`;
-    return `<h1>Medium</h1><p class="br">${esc(D.md.count.replace('{n}', posts.length))}</p>${art}<h2>${esc(T.posts)}</h2><div class="blist bcol">${posts.map((x) => `<button type="button" data-p="${esc(x.id)}"${x.id === selPost ? ' class="on"' : ''}>${esc(x.title)}</button>`).join('')}</div>`;
+    return `<h2 class="bh1">Medium</h2><p class="br">${esc(D.md.count.replace('{n}', posts.length))}</p>${art}<h2>${esc(T.posts)}</h2><div class="blist bcol">${posts.map((x) => `<button type="button" data-p="${esc(x.id)}"${x.id === selPost ? ' class="on"' : ''}>${esc(x.title)}</button>`).join('')}</div>`;
   };
-  const contact = () => `<h1>${esc(S.name)}</h1><p class="br">${esc(S.role)}</p><dl class="bkv"><dt>${esc(T.email)}</dt><dd><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></dd></dl>${links}`;
+  const contact = () => `<h2 class="bh1">${esc(S.name)}</h2><p class="br">${esc(S.role)}</p><dl class="bkv"><dt>${esc(T.email)}</dt><dd><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></dd></dl>${links}`;
 
-  const all = () => `<h1>${esc(S.name)}</h1><p class="br">${esc(S.role)}</p><p class="bl0">${esc(S.lead)}</p>${S.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${links}
+  const all = () => `<h2 class="bh1">${esc(S.name)}</h2><p class="br">${esc(S.role)}</p><p class="bl0">${esc(S.lead)}</p>${S.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${links}
     <h2>${esc(S.tabs[0])}</h2>${S.exp.map((e) => `<div class="bit"><b>${esc(e.title)}</b><span>${esc(e.period)}</span><p>${esc(e.text)}</p></div>`).join('')}
     <h2>${esc(S.tabs[1])}</h2>${S.edu.map((e) => `<div class="bit"><b>${esc(e[0])}</b><p>${esc(e[1] || '')}</p></div>`).join('')}
     <h2>${esc(S.tabs[2])}</h2>${S.skills.map((k) => `<div class="bit"><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div>`).join('')}
@@ -44,7 +44,7 @@ export function createBrowser(S, D, reduce) {
   let view = 'info', cardIdx = [], cardTitle = '';
   const PAGES = { home: [all] };
   function render(id) {
-    body.innerHTML = view === 'card' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button><h1>${esc(cardTitle)}</h1>` + cardIdx.map((i) => `<div class="bit"><b>${esc(S.skills[i].title)}</b><p>${esc(S.skills[i].text)}</p></div>`).join('') : view === 'medium' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button>` + writing() : all();
+    body.innerHTML = view === 'card' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button><h2 class="bh1">${esc(cardTitle)}</h2>` + cardIdx.map((i) => `<div class="bit"><b>${esc(S.skills[i].title)}</b><p>${esc(S.skills[i].text)}</p></div>`).join('') : view === 'medium' ? `<button type="button" class="bl bback" data-back>${esc(T.back)}</button>` + writing() : all();
     body.scrollTop = 0;
     urlEl.textContent = view === 'medium' ? 'medium.com/@senaecelik' : 'senaecelik.github.io';
     cur = id;
