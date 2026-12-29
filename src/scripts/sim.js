@@ -685,6 +685,14 @@ logLine(`locale = ${locale.replace('-', '_')}`);
     setTimeout(() => { nbo.hidden = true; nbo.classList.remove('out'); }, 300);
   };
   const nbClose = () => { shut(); $('nb').focus({ preventScroll: true }); };
+  const nbd = nbo.querySelector('.nbd');
+  $('nbh-bug').addEventListener('click', () => { nbd.classList.toggle('fixed'); beep(nbd.classList.contains('fixed') ? 880 : 330, 0.07, 'sine', 0.04); });
+  $('nbh-rk').addEventListener('click', () => {
+    if (nbd.classList.contains('go')) return;
+    nbd.classList.add('go');
+    [330, 440, 587, 784, 988].forEach((f, i) => setTimeout(() => beep(f, 0.07, 'triangle', 0.03), i * 90));
+    setTimeout(() => nbd.classList.remove('go'), 2600);
+  });
   const aim = () => {
     // grow out of (and shrink back into) the notebook on the desk
     const r = $('nb').getBoundingClientRect(), p = nbo.querySelector('.nbp');
@@ -693,6 +701,7 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   };
   $('nb').addEventListener('click', () => {
     aim();
+    nbd.classList.remove('fixed', 'go');
     nbo.hidden = false;
     beep(520, 0.05, 'triangle', 0.04);
     $('nbx').focus({ preventScroll: true });
