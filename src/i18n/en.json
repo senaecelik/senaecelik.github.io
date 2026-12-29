@@ -725,11 +725,9 @@
       "m3d": "ongoing",
       "flag": "goals",
       "goals": "goals",
-      "g1": "Senior Flutter engineer",
-      "g2": "Open-source contributions",
-      "g3": "Writing and talks",
-      "g4": "Master's thesis",
-      "g5": "Mentoring",
+      "g1": "Technical writing and talks",
+      "g2": "Master's term project",
+      "g3": "Mentoring",
       "dep": "deployed!"
     }
   },
