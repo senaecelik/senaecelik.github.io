@@ -725,11 +725,9 @@
       "m3d": "devam ediyor",
       "flag": "hedefler",
       "goals": "hedefler",
-      "g1": "Kıdemli Flutter mühendisi",
-      "g2": "Açık kaynağa katkı",
-      "g3": "Teknik yazı ve konuşma",
-      "g4": "Yüksek lisans tezi",
-      "g5": "Mentorluk",
+      "g1": "Teknik yazı ve konuşma",
+      "g2": "Yüksek lisans dönem projesi",
+      "g3": "Mentorluk",
       "dep": "yayında!"
     }
   },
