@@ -433,7 +433,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .ph .bg.d{opacity:0;transition:opacity .9s}
   :root[data-theme=light] .ph .bg.d{opacity:1}
   .ph .rig{position:absolute;left:var(--rx,820px);top:var(--ry,300px);width:360px;height:740px;margin:0;display:block;transform-origin:50% 50%;transform:scale(var(--sc,1));transition:transform .8s cubic-bezier(.2,.85,.2,1),opacity .45s,visibility 0s;z-index:6}
-  .ph:not(.po) .rig{transform:translate(var(--cx,0px),var(--cy,0px)) scale(.425);pointer-events:none;transition:transform .55s cubic-bezier(.5,0,.8,.4)}
+  .ph:not(.po) .rig{transform:translate(var(--cx,0px),var(--cy,0px)) perspective(1100px) rotateY(-5deg) rotate(3.2deg) scale(.425);pointer-events:none;transition:transform .55s cubic-bezier(.5,0,.8,.4)}
   .ph:not(.po) .rig .phone{background:none;box-shadow:none}.ph:not(.po) .rig .phone:before,.ph:not(.po) .rig .phone:after{display:none}
   .ph:not(.po) .rig .glass{filter:brightness(.92)}.ph:not(.po) .rig .pclose{display:none}
   @keyframes dkb{0%,100%{transform:translateY(0)}35%{transform:translateY(-20px)}65%{transform:translateY(-4px)}}
