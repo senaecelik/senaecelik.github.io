@@ -18,6 +18,7 @@ const repos = await getRepos();
 const mediumIndex = posts.map((p) => ({ id: p.id, title: p.title, date: p.date, url: p.url }));
 const ctxData = {
   ...c.ctx,
+  mac: c.mac,
   locale: c.home.locale,
   site: {
     name: 'Sena Ercihan Çelik',

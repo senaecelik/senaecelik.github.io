@@ -1,5 +1,6 @@
 import { createBrowser } from './browser.js';
 import { setVolume, beep } from './audio.js';
+import { initMac } from './macos.js';
 const d = document;
 const root = d.documentElement;
 const $ = (id) => d.getElementById(id);
@@ -648,6 +649,7 @@ logLine(`locale = ${locale.replace('-', '_')}`);
   $('nbx').addEventListener('click', nbClose);
   nbo.addEventListener('click', (e) => { if (e.target === nbo) nbClose(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !nbo.hidden) { e.stopPropagation(); nbClose(); } }, true);
+  let relock = () => {};
   const ml = $('mlock');
   if (ml) {
     const tm = $('ml-time'), dt = $('ml-date');
@@ -673,9 +675,14 @@ logLine(`locale = ${locale.replace('-', '_')}`);
       setTimeout(() => { ml.hidden = true; ml.classList.remove('out'); }, reduce ? 0 : 520);
       if (locked) unlock();
     };
+    relock = () => { try { sessionStorage.removeItem('mlock'); } catch (e) {} ml.hidden = false; ml.classList.remove('out'); d.querySelector('.scr')?.setAttribute('inert', ''); ml.focus({ preventScroll: true }); };
     ml.addEventListener('click', open);
   }
   $('onleft-btn')?.addEventListener('click', () => ide.info());
+  let macOn = false;
+  const startMac = () => { if (macOn || !mq.matches) return; macOn = true; initMac({ ph, ide, CTX, root, relock, reduce }); };
+  startMac();
+  mq.addEventListener('change', startMac);
   const flash = $('flash');
   $('lamp').addEventListener('click', () => {
     setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
