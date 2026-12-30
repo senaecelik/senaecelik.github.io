@@ -255,7 +255,7 @@ const latestDate = latest ? new Intl.DateTimeFormat(c.home.locale, { day: 'numer
             <div class="body">
               <p class="sub">{c.store.sub}</p>
               {c.store.items.map((a) => (
-                <a class="row plain store" href={a.url} target="_blank" rel="noopener">
+                <a class="row plain store" href={a.url} target="_blank" rel="noopener" data-title={a.name} data-desc={a.desc}>
                   <img class="stic" src={a.icon} alt="" width="46" height="46" loading="lazy" decoding="async" />
                   <span class="rt"><b>{a.name}</b><em>{a.desc}</em><small>{c.store.open}</small></span><span class="ext" set:html={ic('arrow-up-right')} />
                 </a>
